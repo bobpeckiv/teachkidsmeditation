@@ -1,0 +1,19 @@
+name: Welcome emails
+
+on:
+  schedule:
+    - cron: "7 15 * * *"   # every day, 9:07 am Central
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send welcome steps
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: python automation/welcome.py
