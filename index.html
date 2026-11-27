@@ -208,7 +208,7 @@ footer a{text-decoration:none;font-weight:600}
       <p class="lede">Plain, secular mindfulness lessons for children and the adults who teach them. No apps, no gurus, no jargon. Just breathing, noticing, and kindness, taught one short practice at a time.</p>
       <div class="btns">
         <a class="btn solid" href="#programs">See the programs</a>
-        <a class="btn ghost" href="#gift">Get the free poster</a>
+        <a class="btn ghost" href="#gift">Get the free booklet</a>
       </div>
     </div>
     <div class="breathe">
@@ -403,11 +403,11 @@ footer a{text-decoration:none;font-weight:600}
 <section class="wash" id="gift">
   <div class="wrap gift">
     <div class="eyebrow fade">Free for your wall</div>
-    <h2 class="fade">The Take Five poster.</h2>
-    <p class="sub fade">A free printable poster with five breaths kids can take anywhere. Leave an email and it comes straight to your inbox.</p>
+    <h2 class="fade">The Take Five booklet.</h2>
+    <p class="sub fade">Five calming breaths kids can take anywhere, each with its own illustrated page, plus a poster to hang. Free. Leave an email and it comes straight to your inbox.</p>
     <form class="fade" id="giftForm" action="https://app.kit.com/forms/10249374/subscriptions" method="post">
       <input type="email" name="email_address" placeholder="you@school.org" required aria-label="Email address">
-      <button class="btn solid" type="submit">Send me the poster</button>
+      <button class="btn solid" type="submit">Send me the booklet</button>
     </form>
     <p class="gift-msg" id="giftMsg" role="status" aria-live="polite" hidden></p>
     <small class="fade">A few short emails on using it, then only when there's something new. Unsubscribe any time.</small>
@@ -457,8 +457,8 @@ footer a{text-decoration:none;font-weight:600}
 (function(){var f=document.getElementById('giftForm'),m=document.getElementById('giftMsg');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
 fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
-.then(function(){f.hidden=true;m.hidden=false;m.textContent='Check your inbox. Tap the button in that email and the poster downloads.';})
-.catch(function(){b.disabled=false;b.textContent='Send me the poster';m.hidden=false;m.textContent='That didn\u2019t go through. Try again in a moment.';});});})();
+.then(function(){f.hidden=true;m.hidden=false;m.textContent='Check your inbox. Tap the button in that email and the booklet downloads.';})
+.catch(function(){b.disabled=false;b.textContent='Send me the booklet';m.hidden=false;m.textContent='That didn\u2019t go through. Try again in a moment.';});});})();
 </script>
 </body>
 </html>
