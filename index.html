@@ -110,7 +110,7 @@ h2{font-size:clamp(32px,4.4vw,46px);line-height:1.08;letter-spacing:-.03em;font-
 .prog li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--leaf);opacity:.7}
 .formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
 .chip{font-size:13px;font-weight:700;border:1.5px solid var(--hair);border-radius:999px;padding:6px 12px;background:var(--wash)}
-.chip.price{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.price{background:var(--ink);color:var(--paper);border-color:var(--ink);text-decoration:none}
 
 /* lessons strip */
 .lessons{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -207,8 +207,8 @@ footer a{text-decoration:none;font-weight:600}
       <h1>Small pauses. <em>Steady kids.</em></h1>
       <p class="lede">Plain, secular mindfulness lessons for children and the adults who teach them. No apps, no gurus, no jargon. Just breathing, noticing, and kindness, taught one short practice at a time.</p>
       <div class="btns">
-        <a class="btn solid" href="#programs">See the programs</a>
-        <a class="btn ghost" href="#gift">Get the free booklet</a>
+        <a class="btn solid" href="#gift">Get the free booklet</a>
+        <a class="btn ghost" href="#programs">See the programs</a>
       </div>
     </div>
     <div class="breathe">
@@ -253,20 +253,20 @@ footer a{text-decoration:none;font-weight:600}
             <li>Read-aloud meditation scripts for the adult leading</li>
             <li>Works for a classroom, a counselor's group, or a kitchen table</li>
           </ul>
-          <div class="formats"><span class="chip">Student workbook</span><span class="chip">Print + PDF</span><span class="chip price">Coming soon</span></div>
+          <div class="formats"><span class="chip">Student workbook</span><span class="chip">Print + PDF</span><a class="chip price" href="#gift">Coming soon · get notified →</a></div>
         </div>
       </article>
 
       <article class="prog ae fade">
         <div class="cover"><span class="tag">For teachers + staff</span><h3>The Aware<br>Educator</h3></div>
         <div class="body">
-          <p>A 22-lesson training for educators who want to practice mindfulness themselves and bring it into their classrooms with confidence.</p>
+          <p>A fourteen-lesson training for educators who want to practice mindfulness themselves and bring it into their classrooms with confidence.</p>
           <ul>
             <li>Participant workbook with practices, reflections, and lesson plans</li>
             <li>Facilitator guide for running it as a staff cohort or PD series</li>
             <li>Classroom-ready scripts teachers can use the next morning</li>
           </ul>
-          <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><span class="chip price">Coming soon</span></div>
+          <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><a class="chip price" href="#gift">Coming soon · get notified →</a></div>
         </div>
       </article>
     </div>
@@ -410,7 +410,7 @@ footer a{text-decoration:none;font-weight:600}
       <button class="btn solid" type="submit">Send me the booklet</button>
     </form>
     <p class="gift-msg" id="giftMsg" role="status" aria-live="polite" hidden></p>
-    <small class="fade">A few short emails on using it, then only when there's something new. Unsubscribe any time.</small>
+    <small class="fade">A few short emails on using it, then only when there's something new, like the day Mind Muscle and The Aware Educator launch. Unsubscribe any time.</small>
   </div>
 </section>
 
