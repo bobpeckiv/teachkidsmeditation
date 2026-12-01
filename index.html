@@ -286,7 +286,7 @@ footer a{text-decoration:none;font-weight:600}
             <li>Read-aloud meditation scripts for the adult leading</li>
             <li>Works for a classroom, a counselor's group, or a kitchen table</li>
           </ul>
-          <div class="formats"><span class="chip">Student workbook</span><span class="chip">Print + PDF</span><a class="chip price" href="#gift">Coming soon · get notified →</a></div>
+          <div class="formats"><span class="chip">Student workbook</span><span class="chip">Print + PDF</span><span class="chip price">Coming December 15</span></div>
         </div>
       </article>
 
@@ -299,7 +299,7 @@ footer a{text-decoration:none;font-weight:600}
             <li>Facilitator guide for running it as a staff cohort or PD series</li>
             <li>Classroom-ready scripts teachers can use the next morning</li>
           </ul>
-          <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><a class="chip price" href="#gift">Coming soon · get notified →</a></div>
+          <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><span class="chip price">Coming December 15</span></div>
         </div>
       </article>
     </div>
@@ -432,7 +432,7 @@ footer a{text-decoration:none;font-weight:600}
           <li>Facilitator guide for staff PD</li>
           <li>Purchase orders welcome</li>
         </ul>
-        <div class="btns"><a class="btn solid" href="#gift">Hear when it opens</a><a class="btn ghost" href="mailto:hello@teachkidsmeditation.com?subject=School%20license">Ask a question</a></div>
+        <div class="btns"><a class="btn solid" href="mailto:hello@teachkidsmeditation.com?subject=School%20license">Ask a question</a></div>
       </div>
       <div class="schools-photo"><img src="img/photos/storytime.jpg" alt="Children sitting on a classroom rug listening to their teacher read" loading="lazy" width="1200" height="900"></div>
     </div>
@@ -443,15 +443,11 @@ footer a{text-decoration:none;font-weight:600}
   <div class="wrap gift-row">
     <div class="gift-photo fade"><img src="img/photos/forest.jpg" alt="A grown-up and a small child walking hand in hand down a sunlit forest path" loading="lazy" width="1000" height="1250"></div>
     <div class="gift">
-    <div class="eyebrow fade">Free for your wall</div>
+    <div class="eyebrow fade">Free download</div>
     <h2 class="fade">The Take Five booklet.</h2>
-    <p class="sub fade">Five calming breaths for ages 4 to 10, each with its own illustrated page, plus a poster to hang. Free. Leave an email and it comes straight to your inbox.</p>
-    <form class="fade" id="giftForm" action="https://app.kit.com/forms/10249374/subscriptions" method="post">
-      <input type="email" name="email_address" placeholder="you@school.org" required aria-label="Email address">
-      <button class="btn solid" type="submit">Send me the booklet</button>
-    </form>
-    <p class="gift-msg" id="giftMsg" role="status" aria-live="polite" hidden></p>
-    <small class="fade">We only write when there's something new, like the day Mind Muscle and The Aware Educator launch. Unsubscribe any time. We never sell or share your email. <a href="privacy.html">Privacy</a></small>
+    <p class="sub fade">Five calming breaths for ages 4 to 10, each with its own illustrated page, plus a poster to hang. Free, no email needed. Download it, print it, use it tomorrow.</p>
+    <div class="btns fade"><a class="btn solid" href="downloads/Take-Five-Booklet.pdf" download>Download the booklet (PDF)</a></div>
+    <small class="fade">Nine pages · prints on letter or A4 · free to copy for your classroom or home.</small>
   </div>
   </div>
 </section>
@@ -494,13 +490,6 @@ footer a{text-decoration:none;font-weight:600}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 })();
-</script>
-<script>
-(function(){var f=document.getElementById('giftForm'),m=document.getElementById('giftMsg');if(!f)return;
-f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending…';
-fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
-.then(function(){f.hidden=true;m.hidden=false;m.textContent='Check your inbox. Tap the button in that email and the booklet downloads.';})
-.catch(function(){b.disabled=false;b.textContent='Send me the booklet';m.hidden=false;m.textContent='That didn\u2019t go through. Try again in a moment.';});});})();
 </script>
 </body>
 </html>
