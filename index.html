@@ -157,6 +157,28 @@ a.item{color:inherit;text-decoration:none;transition:transform .2s}a.item:hover{
 .schools ul{list-style:none;display:grid;gap:12px;font-weight:600}
 .schools li{background:rgba(255,253,248,.78);border-radius:14px;padding:14px 18px}
 
+/* photos */
+.photo-band{padding:0 0 8px}
+.photo-band figure{border-radius:32px;overflow:hidden;aspect-ratio:21/9;background:var(--wash)}
+.photo-band img,.moments img,.schools-photo img,.gift-photo img,.meadow img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.photo-band figure{aspect-ratio:4/3}}
+.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:700px){.moments{grid-template-columns:1fr}}
+.moments figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative}
+.moments figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,253,248,.9);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.meadow{position:relative;height:clamp(220px,28vw,340px);overflow:hidden}
+.meadow::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,36,51,.05),rgba(29,36,51,.28))}
+.meadow p{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fffdf8;font-family:var(--font-body);font-style:italic;font-size:clamp(26px,3.6vw,40px);text-shadow:0 2px 18px rgba(29,36,51,.45)}
+.schools-photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.schools ul.coming{margin-top:24px;grid-template-columns:1fr 1fr;font-size:15.5px}
+@media(max-width:520px){.schools ul.coming{grid-template-columns:1fr}}
+.soon{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.gift-row{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;max-width:1000px;margin:0 auto}
+@media(max-width:820px){.gift-row{grid-template-columns:1fr}.gift-photo{max-width:380px;margin:0 auto}}
+.gift-photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.gift-row .gift{text-align:left;margin:0}.gift-row .gift .sub{margin:0}.gift-row .gift form{justify-content:flex-start}
+@media(max-width:820px){.gift-row .gift{text-align:center}.gift-row .gift .sub{margin:0 auto}.gift-row .gift form{justify-content:center}}
+
 /* gift */
 .gift{text-align:center;max-width:720px;margin:0 auto}
 .gift .sub{margin:0 auto}
@@ -223,6 +245,12 @@ footer a{text-decoration:none;font-weight:600}
   </div>
 </header>
 
+<div class="photo-band">
+  <div class="wrap">
+    <figure class="fade"><img src="img/photos/hillside.jpg" alt="A child sitting cross-legged on a grassy hill at sunset" width="1800" height="771"></figure>
+  </div>
+</div>
+
 <section id="approach">
   <div class="wrap">
     <div class="eyebrow fade">The approach</div>
@@ -233,6 +261,11 @@ footer a{text-decoration:none;font-weight:600}
       <div class="pr fade"><div class="dot" style="background:var(--peach)"></div><h3>Short</h3><p>Most practices take one to five minutes. Built for real schedules and real attention spans.</p></div>
       <div class="pr fade"><div class="dot" style="background:var(--sky)"></div><h3>Scripted</h3><p>Every meditation is printed as a read-aloud script. Nothing to stream, nothing to log into.</p></div>
       <div class="pr fade"><div class="dot" style="background:var(--mint)"></div><h3>Adult first</h3><p>Teachers practice too. Calm grown-ups are the most reliable lesson a child gets.</p></div>
+    </div>
+    <div class="moments">
+      <figure class="fade"><img src="img/photos/grass.jpg" alt="A child lying face down on a wide green lawn" loading="lazy" width="900" height="1125"><figcaption>Lying down counts.</figcaption></figure>
+      <figure class="fade"><img src="img/photos/shore.jpg" alt="A boy sitting on a rock watching the waves" loading="lazy" width="900" height="1125"><figcaption>So does listening to waves.</figcaption></figure>
+      <figure class="fade"><img src="img/photos/porch.jpg" alt="An adult sitting still on a wooden porch in morning light" loading="lazy" width="900" height="1125"><figcaption>Grown-ups go first.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -369,6 +402,11 @@ footer a{text-decoration:none;font-weight:600}
   </div>
 </section>
 
+<div class="meadow" role="img" aria-label="Dewy grass in early morning sun">
+  <img src="img/photos/meadow.jpg" alt="" loading="lazy" width="1800" height="600">
+  <p>Breathe in. Breathe out.</p>
+</div>
+
 <section class="wash">
   <div class="wrap">
     <div class="eyebrow fade">Where to find it</div>
@@ -385,23 +423,26 @@ footer a{text-decoration:none;font-weight:600}
   <div class="wrap">
     <div class="schools fade">
       <div>
-        <div class="eyebrow">For schools and districts</div>
+        <div class="eyebrow">For schools and districts <span class="soon">Coming soon</span></div>
         <h2>Bring it to a whole building.</h2>
-        <p class="sub">Site licenses let every teacher on a campus print and use the materials. The Aware Educator can run as a staff cohort over a semester, led by your own counselor or instructional coach with the facilitator guide.</p>
-        <div class="btns"><a class="btn solid" href="mailto:hello@teachkidsmeditation.com?subject=School%20license">Ask about a site license</a></div>
+        <p class="sub">Site licenses are on the way. They'll let every teacher on a campus print and use the materials, and The Aware Educator will run as a staff cohort over a semester, led by your own counselor or instructional coach.</p>
+        <ul class="coming">
+          <li>Campus-wide print rights</li>
+          <li>Bulk workbooks at school pricing</li>
+          <li>Facilitator guide for staff PD</li>
+          <li>Purchase orders welcome</li>
+        </ul>
+        <div class="btns"><a class="btn solid" href="#gift">Hear when it opens</a><a class="btn ghost" href="mailto:hello@teachkidsmeditation.com?subject=School%20license">Ask a question</a></div>
       </div>
-      <ul>
-        <li>Campus-wide print rights</li>
-        <li>Bulk workbooks at school pricing</li>
-        <li>Facilitator guide for staff PD</li>
-        <li>Purchase orders welcome</li>
-      </ul>
+      <div class="schools-photo"><img src="img/photos/storytime.jpg" alt="Children sitting on a classroom rug listening to their teacher read" loading="lazy" width="1200" height="900"></div>
     </div>
   </div>
 </section>
 
 <section class="wash" id="gift">
-  <div class="wrap gift">
+  <div class="wrap gift-row">
+    <div class="gift-photo fade"><img src="img/photos/forest.jpg" alt="A grown-up and a small child walking hand in hand down a sunlit forest path" loading="lazy" width="1000" height="1250"></div>
+    <div class="gift">
     <div class="eyebrow fade">Free for your wall</div>
     <h2 class="fade">The Take Five booklet.</h2>
     <p class="sub fade">Five calming breaths for ages 4 to 10, each with its own illustrated page, plus a poster to hang. Free. Leave an email and it comes straight to your inbox.</p>
@@ -410,7 +451,8 @@ footer a{text-decoration:none;font-weight:600}
       <button class="btn solid" type="submit">Send me the booklet</button>
     </form>
     <p class="gift-msg" id="giftMsg" role="status" aria-live="polite" hidden></p>
-    <small class="fade">A few short emails on using it, then only when there's something new, like the day Mind Muscle and The Aware Educator launch. Unsubscribe any time. We never sell or share your email. <a href="privacy.html">Privacy</a></small>
+    <small class="fade">We only write when there's something new, like the day Mind Muscle and The Aware Educator launch. Unsubscribe any time. We never sell or share your email. <a href="privacy.html">Privacy</a></small>
+  </div>
   </div>
 </section>
 
@@ -423,7 +465,7 @@ footer a{text-decoration:none;font-weight:600}
       <details><summary>Do I need meditation experience to teach it?</summary><p>No. Every practice is printed as a script you can read aloud. The Aware Educator is there for adults who want to build a practice of their own first, and that tends to make the teaching easier.</p></details>
       <details><summary>What ages is this for?</summary><p>Mind Muscle is written for ages 8 to 11, and most of the printables work from pre-K through middle school. The Aware Educator is for adults.</p></details>
       <details><summary>Is mindfulness a replacement for counseling or therapy?</summary><p>No. These are everyday tools for attention and calm. A child who is struggling deserves the support of a school counselor, doctor, or licensed therapist.</p></details>
-      <details><summary>Can I share the PDFs with other teachers?</summary><p>A personal purchase covers one classroom or one household. For a whole grade, building, or district, a site license covers everyone.</p></details>
+      <details><summary>Can I share the PDFs with other teachers?</summary><p>A personal purchase covers one classroom or one household. Site licenses for a whole grade, building, or district are coming soon.</p></details>
     </div>
   </div>
 </section>
@@ -431,7 +473,7 @@ footer a{text-decoration:none;font-weight:600}
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#top"><span>teach kids <b>meditation</b></span></a><p style="margin-top:8px">Simple, secular mindfulness for classrooms and homes.</p></div>
-    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="privacy.html">Privacy</a></p></div>
+    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
   </div>
 </footer>
 
