@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teach Kids Meditation — Simple, secular mindfulness for classrooms and homes</title>
-<meta name="description" content="Simple, secular mindfulness lessons for kids and the adults who teach them. Two core programs, Mind Muscle and The Aware Educator, plus small printable tools for classrooms and homes.">
+<meta name="description" content="Simple, secular mindfulness lessons for kids and the adults who teach them. Three core programs, Mind Muscle, The Aware Educator and The Mindful Parent, plus small printable tools for classrooms and homes.">
 <meta property="og:title" content="Teach Kids Meditation">
 <meta property="og:description" content="Simple, secular mindfulness for classrooms and homes.">
 <meta property="og:url" content="https://teachkidsmeditation.com">
@@ -105,12 +105,14 @@ h2{font-size:clamp(32px,4.4vw,46px);line-height:1.08;letter-spacing:-.03em;font-
 .pr p{font-size:15.5px;color:var(--ink-soft);line-height:1.55}
 
 /* programs */
-.programs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px}
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+@media(max-width:1080px){.programs{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.programs{grid-template-columns:1fr}}
 .prog{border-radius:28px;overflow:hidden;border:1px solid var(--hair);background:var(--paper);display:flex;flex-direction:column}
 .prog .cover{height:230px;position:relative;display:flex;align-items:flex-end;padding:26px}
 .prog.mm .cover{background:linear-gradient(135deg,var(--butter),var(--peach) 60%,#f4b0a0)}
 .prog.ae .cover{background:linear-gradient(135deg,var(--mint),var(--sky) 60%,var(--lilac))}
+.prog.mp .cover{background:linear-gradient(135deg,var(--peach),#ecc9d3 55%,var(--lilac))}
 .prog .cover .tag{position:absolute;top:22px;left:26px;background:var(--paper);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 .prog .cover h3{font-size:40px;letter-spacing:-.035em;line-height:1;font-weight:800}
 .prog .body{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}
@@ -292,8 +294,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <section class="wash" id="programs">
   <div class="wrap">
     <div class="eyebrow fade">Core programs</div>
-    <h2 class="fade">Two programs. One for kids, one for the grown-ups who teach them.</h2>
-    <p class="sub fade">Both were first taught as full video courses in classrooms in Texas and New York. They now live as printed workbooks with read-aloud scripts, so they work anywhere.</p>
+    <h2 class="fade">Three programs. One for kids, one for teachers, one for parents.</h2>
+    <p class="sub fade">Mind Muscle and The Aware Educator were first taught as full video courses in classrooms in Texas and New York. All three now live as workbooks with read-aloud scripts, so they work anywhere.</p>
 
     <div class="programs">
       <article class="prog mm fade">
@@ -319,6 +321,19 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
             <li>Classroom-ready scripts teachers can use the next morning</li>
           </ul>
           <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><span class="chip">Paperback December 15</span><a class="chip price" href="https://payhip.com/b/pFI3n" target="_blank" rel="noopener">PDF bundle $49 →</a></div>
+        </div>
+      </article>
+
+      <article class="prog mp fade">
+        <div class="cover"><span class="tag">For parents + caregivers</span><h3>The Mindful<br>Parent</h3></div>
+        <div class="body">
+          <p>The home companion to The Aware Educator: fourteen short lessons for the grown-up first, then five simple ways to bring the practice to your child.</p>
+          <ul>
+            <li>A guided practice of three to five minutes in every lesson</li>
+            <li>Journal pages, and one small thing to try with your child each week</li>
+            <li>Methods for the morning, the table, a walk, listening and bedtime</li>
+          </ul>
+          <div class="formats"><span class="chip">Workbook</span><span class="chip">Group guide</span><a class="chip price" href="https://payhip.com/b/r7xyB" target="_blank" rel="noopener">Workbook PDF $24.99 →</a><a class="chip price" href="https://payhip.com/b/N2yjP" target="_blank" rel="noopener">PDF bundle $49 →</a></div>
         </div>
       </article>
     </div>
@@ -366,6 +381,22 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="art"><img src="img/shelf/calm-corner-cards.jpg" alt="" loading="lazy" width="800" height="600"></div>
         <div class="meta"><div class="kind">Card deck · Print or PDF</div><h3>Calm Corner Cards</h3><p>Twenty-four practice cards for a classroom calm corner. Kids pick one and try it on their own.</p><div class="row"><span class="cost">$9</span><span class="where">Buy →</span></div></div>
       </a>
+      <a class="item fade" href="https://payhip.com/b/R4zbi" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/morning-minute-slides.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Slide deck · PowerPoint + PDF</div><h3>Morning Minute Slides</h3><p>Thirty one-minute openers as a ready-to-project deck, with the script in the notes.</p><div class="row"><span class="cost">$8</span><span class="where">Buy →</span></div></div>
+      </a>
+      <a class="item fade" href="https://payhip.com/b/jSsV0" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/brain-break-cards.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Card deck · PDF</div><h3>Brain Break Cards</h3><p>Thirty-two quick movement and calm-down breaks to print, cut and draw from.</p><div class="row"><span class="cost">$5</span><span class="where">Buy →</span></div></div>
+      </a>
+      <a class="item fade" href="https://payhip.com/b/A6zQv" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/calm-corner-extras.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Printable pack · English + Spanish</div><h3>Calm Corner Extras</h3><p>Reflection sheets, break passes, check-in slips and labels that help a calm corner run itself.</p><div class="row"><span class="cost">$6</span><span class="where">Buy →</span></div></div>
+      </a>
+      <a class="item fade" href="https://payhip.com/b/4Kjxl" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/mind-muscle-small-group.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Counselor plan · PDF</div><h3>Mind Muscle Small Group</h3><p>A six-week small group for grades 3 to 5, planned and scripted, with the paperwork done.</p><div class="row"><span class="cost">$18</span><span class="where">Buy →</span></div></div>
+      </a>
       <a class="item fade" href="https://payhip.com/b/3w2OM" target="_blank" rel="noopener">
         <div class="art"><img src="img/shelf/calm-corner-kit.jpg" alt="" loading="lazy" width="800" height="600"></div>
         <div class="meta"><div class="kind">Kit · PDF</div><h3>Calm Corner Kit</h3><p>Five posters and twenty-four practice cards. Everything a calm corner needs on paper.</p><div class="row"><span class="cost">$12</span><span class="where">Buy →</span></div></div>
@@ -378,8 +409,16 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="art"><img src="img/shelf/aware-educator-bundle.jpg" alt="" loading="lazy" width="800" height="600"></div>
         <div class="meta"><div class="kind">Complete bundle · PDF</div><h3>The Aware Educator Bundle</h3><p>The full teacher course and facilitator guide, the Mind Muscle workbook, every printable and all twelve posters.</p><div class="row"><span class="cost">$49</span><span class="where">Buy →</span></div></div>
       </a>
+      <a class="item fade" href="https://payhip.com/b/r7xyB" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/mindful-parent-workbook.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Workbook · PDF</div><h3>The Mindful Parent Workbook</h3><p>A fourteen-lesson mindfulness course for parents and caregivers, with guided practices and journal pages.</p><div class="row"><span class="cost">$24.99</span><span class="where">Buy →</span></div></div>
+      </a>
+      <a class="item fade" href="https://payhip.com/b/N2yjP" target="_blank" rel="noopener">
+        <div class="art"><img src="img/shelf/mindful-parent-bundle.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><div class="kind">Complete bundle · PDF</div><h3>The Mindful Parent Bundle</h3><p>The parent workbook and group guide, the Mind Muscle workbook, Home Scripts, printables and all twelve posters.</p><div class="row"><span class="cost">$49</span><span class="where">Buy →</span></div></div>
+      </a>
     </div>
-    <p class="corner-more fade">All twenty downloads, including the nine newest posters, are in <a href="https://payhip.com/teachkidsmeditation" target="_blank" rel="noopener">our download store</a>. Buying for a classroom? The same printables are on <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>, including the <a href="https://www.teacherspayteachers.com/Product/Aware-Educator-Complete-Bundle-Teacher-Mindfulness-Course-Kids-SEL-Workbook-18623107" target="_blank" rel="noopener">Aware Educator bundle</a>. Want it printed and shipped? See the <a href="/calmcorner/#printed">posters and cards</a>.</p>
+    <p class="corner-more fade">All twenty-six downloads, including every poster, are in <a href="https://payhip.com/teachkidsmeditation" target="_blank" rel="noopener">our download store</a>. Buying for a classroom? The same printables are on <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>, including the <a href="https://www.teacherspayteachers.com/Product/Aware-Educator-Complete-Bundle-Teacher-Mindfulness-Course-Kids-SEL-Workbook-18623107" target="_blank" rel="noopener">Aware Educator bundle</a>. Want it printed and shipped? See the <a href="/calmcorner/#printed">posters and cards</a>.</p>
   </div>
 </section>
 
