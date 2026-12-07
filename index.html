@@ -210,6 +210,19 @@ details[open] summary::after{content:"–"}
 details p{font-family:var(--font-body);color:var(--ink-soft);margin-top:12px;max-width:44em}
 .faq{max-width:820px;margin-top:28px}
 
+/* fork */
+.fork{padding:0 0 56px}
+.fork .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.fork .wrap{grid-template-columns:1fr}}
+.fork a{display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:28px;padding:30px 32px;text-decoration:none;border:1px solid var(--hair);transition:transform .2s}
+.fork a:hover{transform:translateY(-3px)}
+.fork .t{background:linear-gradient(120deg,var(--butter),var(--mint) 55%,var(--sky))}
+.fork .p{background:linear-gradient(120deg,var(--peach),#ecc9d3 55%,var(--lilac))}
+.fork small{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.fork b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.1;margin-top:6px}
+.fork span.go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:22px;font-weight:700}
+.more{font-weight:700;font-size:15.5px}
+
 footer{padding:56px 0 64px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink-soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{text-decoration:none;font-weight:600}
@@ -266,6 +279,13 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </header>
 
+<div class="fork">
+  <div class="wrap">
+    <a class="t" href="/educators/"><div><small>I teach</small><b>The Aware Educator, for teachers and school staff</b></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="p" href="/parents/"><div><small>I’m a parent</small><b>The Mindful Parent, for parents and caregivers</b></div><span class="go" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
 <div class="photo-band">
   <div class="wrap">
     <figure class="fade"><img src="img/photos/hillside.jpg" alt="A child sitting cross-legged on a grassy hill at sunset" width="1800" height="771"></figure>
@@ -320,6 +340,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
             <li>Facilitator guide for running it as a staff cohort or PD series</li>
             <li>Classroom-ready scripts teachers can use the next morning</li>
           </ul>
+          <a class="more" href="/educators/">Watch the two-minute overview →</a>
           <div class="formats"><span class="chip">Participant workbook</span><span class="chip">Facilitator guide</span><span class="chip">Paperback December 15</span><a class="chip price" href="https://payhip.com/b/pFI3n" target="_blank" rel="noopener">PDF bundle $49 →</a></div>
         </div>
       </article>
@@ -333,6 +354,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
             <li>Journal pages, and one small thing to try with your child each week</li>
             <li>Methods for the morning, the table, a walk, listening and bedtime</li>
           </ul>
+          <a class="more" href="/parents/">Watch the two-minute overview →</a>
           <div class="formats"><span class="chip">Workbook</span><span class="chip">Group guide</span><a class="chip price" href="https://payhip.com/b/r7xyB" target="_blank" rel="noopener">Workbook PDF $24.99 →</a><a class="chip price" href="https://payhip.com/b/N2yjP" target="_blank" rel="noopener">PDF bundle $49 →</a></div>
         </div>
       </article>
