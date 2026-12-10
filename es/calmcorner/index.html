@@ -257,6 +257,7 @@ nav ul a[aria-current]{color:var(--ink)}
 .jar ol{list-style:none;display:grid;gap:12px;font-weight:600;counter-reset:s}
 .jar li{background:rgba(255,253,248,.8);border-radius:14px;padding:14px 18px 14px 52px;position:relative;counter-increment:s;font-size:16px}
 .jar li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:14px}
+.langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
 </style>
 </head>
 <body id="top">
@@ -274,7 +275,7 @@ nav ul a[aria-current]{color:var(--ink)}
       <li><a href="/app/es/">App de práctica</a></li>
       <li><a href="/es/#schools">Para escuelas</a></li>
       <li><a href="/es/#faq">Preguntas</a></li>
-      <li><a href="/calmcorner/" lang="en" hreflang="en">English</a></li>
+      <li><a class="langtg" href="/calmcorner/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a></li>
     </ul>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
