@@ -232,9 +232,69 @@ details p{font-family:var(--font-body);color:var(--ink-soft);margin-top:12px;max
 footer{padding:56px 0 64px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink-soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer a{text-decoration:none;font-weight:600}
+
+/* app feature */
+.appfeat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.appfeat{grid-template-columns:1fr}}
+.feats{display:grid;gap:14px;margin-top:28px}
+.feat{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--hair);border-radius:18px;padding:18px 20px}
+.feat .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.feat .ic svg{width:22px;height:22px}
+.feat h3{font-size:18px;letter-spacing:-.01em;margin-bottom:2px}
+.feat p{font-size:15px;color:var(--ink-soft);line-height:1.5}
+.phone{justify-self:center;width:min(340px,86vw);aspect-ratio:9/16;border-radius:40px;background:var(--ink);padding:12px;box-shadow:0 30px 60px -30px rgba(29,36,51,.45)}
+.phone .scr{height:100%;border-radius:30px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
+.phone .scr::before{content:"";position:absolute;inset:0;background:var(--dawn);opacity:.35}
+.phone .pt{position:relative;font-weight:800;font-size:15px;letter-spacing:.02em}
+.phone .viz{position:relative;width:68%;aspect-ratio:1;display:grid;place-items:center}
+.phone .viz span{position:absolute;border-radius:50%;inset:0;animation:tkmbreath 10s ease-in-out infinite}
+.phone .viz span:nth-child(1){background:var(--butter)}
+.phone .viz span:nth-child(2){inset:16%;background:var(--mint);animation-delay:.15s}
+.phone .viz span:nth-child(3){inset:32%;background:var(--sky);animation-delay:.3s}
+.phone .ph{position:relative;font-weight:800;font-size:22px}
+.phone .chips{position:relative;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 14px}
+.phone .chips i{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;background:var(--paper);border:1.5px solid var(--hair)}
+.phone .chips i.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@keyframes tkmbreath{0%,100%{transform:scale(.72)}40%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.phone .viz span{animation:none}}
+@media(max-width:900px){.phone{width:min(250px,64vw)}}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.plist span{font-size:13.5px;font-weight:700;border-radius:999px;padding:7px 13px}
+.appnote{margin-top:18px;font-size:14.5px;color:var(--ink-soft)}
+
+/* science */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--paper);border:1px solid var(--hair);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
+.stat b{font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:800}
+.stat .u{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.stat p{font-size:15.5px;line-height:1.5}
+.stat cite{font-style:normal;font-size:13px;color:var(--ink-soft);margin-top:auto}
+.stat cite a{font-weight:700}
+.honest{margin-top:28px;font-family:var(--font-body);color:var(--ink-soft);max-width:46em}
+
+/* voices */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+.quote{border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px}
+.quote.a{background:linear-gradient(135deg,var(--mint),var(--sky))}
+.quote.b{background:linear-gradient(135deg,var(--butter),var(--peach))}
+.quote blockquote{font-family:var(--font-body);font-size:21px;line-height:1.5}
+.quote .who{font-weight:800;font-size:16px}.quote .who small{display:block;font-weight:600;font-size:14px;color:var(--ink-soft);margin-top:2px}
+.maker{margin-top:28px;border:1px solid var(--hair);border-radius:28px;padding:32px 36px;background:var(--paper);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:700px){.maker{grid-template-columns:1fr}}
+.maker svg{width:72px;height:72px}
+.maker h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.maker p{font-family:var(--font-body);color:var(--ink-soft);font-size:17px}
+.moreshelf{margin-top:28px}
+.moreshelf[hidden]{display:none}
+.showall{margin-top:28px;font:inherit;font-weight:700;font-size:16px;background:none;border:2px solid var(--ink);border-radius:999px;padding:12px 22px;cursor:pointer}
 .fade{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .fade.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}}
+.langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
+.logo{white-space:nowrap;flex:none}nav ul a{white-space:nowrap}@media(min-width:981px) and (max-width:1280px){nav ul{gap:16px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -246,13 +306,13 @@ footer a{text-decoration:none;font-weight:600}
       <span>teach kids <b>meditation</b></span>
     </a>
     <ul>
+      <li><a href="#app">App de práctica</a></li>
       <li><a href="#programs">Programas</a></li>
-      <li><a href="#shelf">Imprimibles</a></li>
+      <li><a href="/es/ciencia/">La ciencia</a></li>
       <li><a href="/es/calmcorner/">Rincón de la Calma</a></li>
-      <li><a href="/app/es/">App de práctica</a></li>
+      <li><a href="#shelf">Imprimibles</a></li>
       <li><a href="#schools">Para escuelas</a></li>
-      <li><a href="#faq">Preguntas</a></li>
-      <li><a href="/" lang="en" hreflang="en">English</a></li>
+      <li><a class="langtg" href="/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a></li>
     </ul>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -268,9 +328,9 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div>
       <div class="eyebrow">Atención plena para salones y hogares</div>
       <h1>Pausas breves. <em>Niños en calma.</em></h1>
-      <p class="lede">Lecciones sencillas y laicas de atención plena para niños y para los adultos que les enseñan. Sin gurús y sin jerga. Solo respirar, observar y ser amables, una práctica corta a la vez.</p>
+      <p class="lede">Atención plena sencilla y laica para niños y para los adultos que les enseñan. Respirar, observar y ser amables, una práctica corta a la vez, con base en lo que dos décadas de investigación en el aula encontraron de verdad. Sin gurús, sin jerga, sin registro.</p>
       <div class="btns">
-        <a class="btn solid" href="#gift">Descarga el folleto gratis</a>
+        <a class="btn solid" href="/app/es/">Abre la app de práctica gratis</a>
         <a class="btn ghost" href="#programs">Mira los programas</a>
       </div>
     </div>
@@ -282,6 +342,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <span class="core" id="cue">toca</span>
       </button>
       <p id="hint">Pruébalo ahora. Toca el círculo y respira con él.</p>
+      <a class="more" href="/app/es/">Nueve prácticas más en la app →</a>
     </div>
   </div>
 </header>
@@ -292,6 +353,36 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <a class="p" href="/parents/" hreflang="en"><div><small>Soy mamá o papá · En inglés</small><b>The Mindful Parent, para mamás, papás y quienes cuidan</b></div><span class="go" aria-hidden="true">→</span></a>
   </div>
 </div>
+
+
+<section id="app">
+  <div class="wrap appfeat">
+    <div>
+      <div class="eyebrow fade">La app de práctica gratis</div>
+      <h2 class="fade">Una respiración que se ve, se oye y se mide.</h2>
+      <p class="sub fade">Ponla en la pantalla del salón o en un teléfono a la hora de dormir. Elige una práctica, presiona empezar y todo el grupo sigue la misma respiración.</p>
+      <div class="feats">
+        <div class="feat fade"><div class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></div><div><h3>Visualizadores</h3><p>Un círculo que crece y se calma, un punto que recorre el cuadrado, una mano para seguir dedo por dedo. Los niños miran la respiración en lugar de contarla.</p></div></div>
+        <div class="feat fade"><div class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><div><h3>Temporizadores</h3><p>De uno a cinco minutos para cada respiración, o el temporizador tranquilo de hasta diez, con una campana suave al empezar y otra al terminar.</p></div></div>
+        <div class="feat fade"><div class="ic" style="background:var(--peach)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div><div><h3>Sonidos</h3><p>Lluvia, mar, viento o un tono suave de fondo, o solo las campanas. Cada sonido se crea en el navegador.</p></div></div>
+      </div>
+      <div class="plist fade">
+        <span style="background:var(--butter)">Globo</span><span style="background:var(--sky)">Respiración cuadrada</span><span style="background:var(--peach)">Cinco dedos</span><span style="background:var(--lilac)">La flor y la vela</span><span style="background:var(--butter)">Abeja</span><span style="background:var(--mint)">Serpiente</span><span style="background:var(--lilac)">Oso dormilón</span><span style="background:var(--sky)">5-4-3-2-1</span><span style="background:var(--mint)">Temporizador tranquilo</span>
+      </div>
+      <div class="btns fade"><a class="btn solid" href="/app/es/">Abre la app</a><a class="btn ghost" href="/app/" lang="en">In English</a></div>
+      <p class="appnote fade">Gratis. Sin registro, sin anuncios, nada se guarda ni se envía. Funciona en cualquier teléfono, tableta, laptop o pizarra digital.</p>
+    </div>
+    <div class="phone fade" aria-hidden="true">
+      <div class="scr">
+        <div class="pt">Respiración del globo</div>
+        <div class="viz"><span></span><span></span><span></span></div>
+        <div class="ph">Inhala</div>
+        <div class="chips"><i>1 min</i><i class="on">3 min</i><i>5 min</i></div>
+        <div class="chips"><i class="on">Lluvia</i><i>Mar</i><i>Viento</i><i>Tono suave</i></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <div class="photo-band">
   <div class="wrap">
@@ -318,7 +409,39 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
-<section class="wash" id="programs">
+<section class="wash" id="science">
+  <div class="wrap">
+    <div class="eyebrow fade">Lo que dice la investigación</div>
+    <h2 class="fade">Efectos pequeños y reales. Y los más fuertes empiezan con los adultos.</h2>
+    <p class="sub fade">La atención plena en las escuelas se ha estudiado en cientos de ensayos. Esto es lo que encontraron los más cuidadosos.</p>
+    <div class="stats">
+      <div class="stat fade"><b>66</b><span class="u">ensayos · 20,138 niños</span><p>Los programas de atención plena mejoraron la atención, el estrés, las funciones ejecutivas y la conducta frente a no tener programa. Las mejoras fueron pequeñas y reales.</p><cite>Dunning et al., 2022, <a href="https://doi.org/10.1136/ebmental-2022-300464" target="_blank" rel="noopener">BMJ Mental Health</a></cite></div>
+      <div class="stat fade"><b>113</b><span class="u">docentes</span><p>Los docentes que se formaron en atención plena reportaron menos estrés laboral y agotamiento, y el cambio seguía ahí tres meses después.</p><cite>Roeser et al., 2013, <a href="https://doi.org/10.1037/a0032093" target="_blank" rel="noopener">J. of Educational Psychology</a></cite></div>
+      <div class="stat fade"><b>36</b><span class="u">escuelas · 224 docentes</span><p>La formación de docentes en atención plena bajó su malestar y subió el apoyo emocional que los observadores vieron en sus salones.</p><cite>Jennings et al., 2017, <a href="https://doi.org/10.1037/edu0000187" target="_blank" rel="noopener">J. of Educational Psychology</a></cite></div>
+      <div class="stat fade"><b>99</b><span class="u">alumnos de 4.º y 5.º</span><p>Los niños de un programa de atención plena mostraron mejor concentración, más empatía y optimismo, menos agresión y mejores calificaciones en matemáticas.</p><cite>Schonert-Reichl et al., 2015, <a href="https://doi.org/10.1037/a0038454" target="_blank" rel="noopener">Developmental Psychology</a></cite></div>
+    </div>
+    <p class="honest fade">La parte honesta: en los niños los efectos son modestos, casi no hay seguimientos, y un ensayo grande de un curso de diez lecciones para jóvenes de 11 a 14 años no funcionó mejor que las clases socioemocionales de siempre. Por eso todo aquí es breve, empieza por los adultos y se practica, no solo se enseña.</p>
+    <div class="btns fade"><a class="btn solid" href="/es/ciencia/">Lee la investigación, estudio por estudio</a></div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <div class="eyebrow fade">Desde las escuelas</div>
+    <h2 class="fade">Lo que vieron los directores.</h2>
+    <div class="quotes">
+      <figure class="quote a fade"><blockquote>“The Aware Educator ha creado una resiliencia de fondo en mi equipo. … Recomiendo mucho su programa a cualquier líder escolar que quiera conectar con su personal y crear un clima escolar de conciencia y presencia.”</blockquote><figcaption class="who">Dr. Daniel P. Gonzalez<small>Director, IDEA Bluff Springs College Preparatory, Austin, Texas</small></figcaption></figure>
+      <figure class="quote b fade"><blockquote>“Escuché a los maestros decir que lo esperaban con ganas. … Era como una despedida hacia el resto de su día, con más equilibrio, algo de calma, sintiéndose relajados.”</blockquote><figcaption class="who">Jose Luis Jimenez<small>Director, PS 290, Queens, Nueva York</small></figcaption></figure>
+    </div>
+    <p class="appnote fade">Citas traducidas del inglés.</p>
+    <div class="maker fade">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fbe9a6"/><circle cx="32" cy="32" r="21" fill="#b8e4cc"/><circle cx="32" cy="32" r="12" fill="#9fd3ec"/><circle cx="32" cy="32" r="4" fill="#1d2433"/></svg>
+      <div><h3>Quién lo hace</h3><p>Teach Kids Meditation lo escribe un maestro certificado de atención plena con estudios en religiones comparadas, que codirigió un programa global de atención plena para empleados en una gran empresa de tecnología, ha dado charlas en SXSW EDU y ha formado a docentes de escuelas públicas en Texas y Nueva York. The Aware Educator forma parte de un estudio doctoral de 2025 sobre el estrés de los directores escolares en la University of Southern California.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
   <div class="wrap">
     <div class="eyebrow fade">Programas principales</div>
     <h2 class="fade">Tres programas. Uno para los niños, otro para los docentes y otro para las familias.</h2>
@@ -373,8 +496,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 
 <section id="shelf">
   <div class="wrap">
-    <div class="eyebrow fade">El estante de imprimibles</div>
-    <h2 class="fade">Herramientas pequeñas para los momentos de en medio.</h2>
+    <div class="eyebrow fade">Imprimibles</div>
+    <h2 class="fade">¿Lo quieres también en papel?</h2>
     <p class="sub fade">Guiones, pósters y tarjetas imprimibles para la fila, después del recreo, antes de un examen o a la hora de dormir. Descarga, imprime y úsalos hoy.</p>
 
     <div class="shelf">
@@ -402,6 +525,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="art"><img src="/img/es/shelf/bedtime-body-scan.jpg" alt="" loading="lazy" width="800" height="600"></div>
         <div class="meta"><div class="kind">Paquete de guiones · PDF</div><h3>Recorrido del Cuerpo para Dormir</h3><p>Siete guiones suaves para que los adultos los lean en voz alta al apagar la luz.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
       </a>
+    </div>
+    <div class="shelf moreshelf" id="moreshelf" hidden>
       <div class="item fade">
         <div class="art" style="background:linear-gradient(135deg,var(--butter),var(--mint))"><svg viewBox="0 0 100 100"><rect x="26" y="20" width="48" height="62" rx="5" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M36 38 H64 M36 50 H64 M36 62 H54" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg></div>
         <div class="meta"><div class="kind">Libro impreso · En inglés</div><h3>My Noticing Journal</h3><p>Un diario guiado para niños: una cosa pequeña que notar y otra que alegra, cada día.</p><div class="row"><span class="cost">$12.99</span><span class="where">Próximamente</span></div></div>
@@ -451,6 +576,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="meta"><div class="kind">Paquete completo · PDF · En inglés</div><h3>The Mindful Parent Bundle</h3><p>El cuaderno para familias y la guía para grupos, el cuaderno de Mind Muscle, Home Scripts, imprimibles y los doce pósters.</p><div class="row"><span class="cost">$49</span><span class="where">Comprar →</span></div></div>
       </a>
     </div>
+    <button class="showall fade" id="showall" aria-controls="moreshelf" aria-expanded="false">Ver los 18 imprimibles</button>
     <p class="corner-more fade">Las diecinueve descargas en español, incluidos todos los pósters, están en <a href="https://payhip.com/teachkidsmeditation" target="_blank" rel="noopener">nuestra tienda de descargas</a>, junto con las veintisiete en inglés. ¿Compras para un salón? Los imprimibles en inglés también están en <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>, incluido el <a href="https://www.teacherspayteachers.com/Product/Aware-Educator-Complete-Bundle-Teacher-Mindfulness-Course-Kids-SEL-Workbook-18623107" target="_blank" rel="noopener">paquete Aware Educator</a>. ¿Lo quieres impreso y enviado? Mira los <a href="/es/calmcorner/#printed">pósters y tarjetas</a>.</p>
   </div>
 </section>
@@ -463,44 +589,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="corner-steps">
 <div class="wcard fade"><div class="step-n">1</div><h3>Elige un lugar</h3><p>Un puf, una alfombra, un rincón del cuarto. Un sitio un poco aparte, nunca un castigo.</p></div><div class="wcard fade"><div class="step-n">2</div><h3>Pon una práctica en la pared</h3><p>Un póster de respiración a la altura de los ojos, para que los niños lo sigan sin leer una página.</p></div><div class="wcard fade"><div class="step-n">3</div><h3>Ten las tarjetas a la mano</h3><p>Unas cuantas tarjetas del rincón de la calma en una canasta. Los niños eligen una y la prueban por su cuenta.</p></div><div class="wcard fade"><div class="step-n">4</div><h3>Que sea breve</h3><p>De tres a cinco minutos y de vuelta al grupo. El rincón es para reiniciarse, no para esconderse.</p></div>
     </div>
-    <h3 class="corner-h fade">Impresos y enviados para tu rincón</h3>
-    <p class="sub fade" style="margin-top:8px">Por ahora, los pósters y tarjetas impresos están en inglés.</p>
-    <div class="shelf">
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/square-breathing.jpg" alt="Póster Respiración Cuadrada" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén, exhala en cuatro, sostén.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462174" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/five-finger.jpg" alt="Póster Respiración de los Cinco Dedos" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respiración de los Cinco Dedos</h3><p>Sube por un dedo para inhalar, baja para exhalar.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462173" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/take-five.jpg" alt="Póster Respira Cinco" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respira Cinco</h3><p>Cinco respiraciones que los niños pueden hacer en cualquier lugar, del Globo al Oso Dormilón.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462175" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/feelings-weather.jpg" alt="Póster El Clima de mis Emociones" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>El Clima de mis Emociones</h3><p>Una tabla de revisión para nombrar lo que va pasando por dentro.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462177" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/morning-minute.jpg" alt="Póster El Minuto de la Mañana" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>El Minuto de la Mañana</h3><p>Un minuto para llegar. Para la puerta o la alfombra de la reunión de la mañana.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462176" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/sleepy-body.jpg" alt="Póster Cuerpo Dormilón" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Cuerpo Dormilón</h3><p>Un recorrido del cuerpo de la cabeza a los pies para la pared del cuarto.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/cards.jpg" alt="Tarjetas impresas del Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Tarjetas impresas · Juego de 5 · En inglés</div><h3>Tarjetas del Rincón de la Calma</h3><p>Cinco tarjetas dobladas. La práctica al frente y los pasos adentro.</p><div class="row"><span class="cost">$26</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-      <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462178" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/stickers.jpg" alt="Hoja de calcomanías del Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Hoja de calcomanías · En inglés</div><h3>Calcomanías del Rincón de la Calma</h3><p>Cuatro recordatorios troquelados para cuadernos, escritorios y botellas de agua.</p><div class="row"><span class="cost">$12</span><span class="where">Nuestra tienda →</span></div></div>
-      </a>
-    </div>
     <div class="btns fade"><a class="btn solid" href="/es/calmcorner/">Mira la guía completa del rincón de la calma</a></div>
-    <p class="corner-more fade">¿Prefieres imprimir en casa? Los pósters de respiración, la tabla de emociones y el juego completo de 24 tarjetas también son <a href="#shelf">descargas instantáneas</a>, en español.</p>
+    <p class="corner-more fade">¿Quieres pósters para la pared? Los impresos se envían desde <a href="https://shop.teachkidsmeditation.com" target="_blank" rel="noopener">nuestra tienda</a>, y los mismos diseños son <a href="#shelf">descargas instantáneas</a> en español.</p>
   </div>
 </section>
 
@@ -590,6 +680,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   function start(){breaths=0;step();timer=setInterval(step,4000);}
   function stop(done){clearInterval(timer);timer=null;orb.classList.remove('in');cue.textContent=done?'bien':'toca';hint.textContent=done?'Cinco respiraciones. Esa es toda la práctica.':'Pruébalo ahora. Toca el círculo y respira con él.';}
   orb.addEventListener('click',function(){timer?stop(false):start();});
+  var sa=document.getElementById('showall'),ms=document.getElementById('moreshelf');
+  if(sa&&ms)sa.addEventListener('click',function(){var o=ms.hidden;ms.hidden=!o;sa.setAttribute('aria-expanded',o);sa.textContent=o?'Ver menos':'Ver los 18 imprimibles';if(o)ms.querySelectorAll('.fade').forEach(function(el){el.classList.add('on');});});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 })();
