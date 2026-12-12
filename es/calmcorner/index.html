@@ -258,6 +258,32 @@ nav ul a[aria-current]{color:var(--ink)}
 .jar li{background:rgba(255,253,248,.8);border-radius:14px;padding:14px 18px 14px 52px;position:relative;counter-increment:s;font-size:16px}
 .jar li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:14px}
 .langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
+
+/* lanes: printable (mint) vs printed & shipped (peach) */
+.lane{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.5}
+.lane.pdf{background:var(--mint)}.lane.ship{background:var(--peach)}
+.lanes{display:flex;flex-wrap:wrap;gap:6px}
+.item .row{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.item .go{display:inline-block;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.3}
+.item .go.pdf{background:var(--mint)}.item .go.ship{background:var(--peach)}.item .go.later{background:var(--wash);color:var(--ink-soft)}
+.item a.go{transition:transform .15s}.item a.go:hover{transform:translateY(-2px)}
+
+.start2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+@media(max-width:860px){.start2{grid-template-columns:1fr}}
+.scard{border-radius:28px;padding:36px;border:1px solid var(--hair);display:flex;flex-direction:column;gap:14px}
+.scard.pdf{background:linear-gradient(150deg,#e6f5ec,var(--paper) 70%)}
+.scard.ship{background:linear-gradient(150deg,#fdeadc,var(--paper) 70%)}
+.scard h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}
+.scard p{color:var(--ink-soft)}
+.scard .kitimg{width:100%;height:auto;border-radius:18px;border:1px solid var(--hair);display:block}
+.scard .btns{margin-top:auto;padding-top:6px}
+.scard .also{font-size:15px;color:var(--ink-soft)}.scard .also a{color:var(--ink);font-weight:700}
+.scard ol{list-style:none;display:grid;gap:10px;counter-reset:k}
+.scard li{counter-increment:k}
+.scard li a{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:14px 18px 14px 58px;position:relative;text-decoration:none;color:inherit;transition:transform .2s}
+.scard li a:hover{transform:translateY(-2px)}
+.scard li a::before{content:counter(k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:800}
+.scard li b{font-size:17px;letter-spacing:-.01em}.scard li span{font-size:14px;color:var(--ink-soft)}
 </style>
 </head>
 <body id="top">
@@ -269,12 +295,11 @@ nav ul a[aria-current]{color:var(--ink)}
       <span>teach kids <b>meditation</b></span>
     </a>
     <ul>
-      <li><a href="/es/#programs">Programas</a></li>
-      <li><a href="/es/#shelf">Imprimibles</a></li>
-      <li><a href="/es/calmcorner/" aria-current="page">Rincón de la Calma</a></li>
       <li><a href="/app/es/">App de práctica</a></li>
-      <li><a href="/es/#schools">Para escuelas</a></li>
-      <li><a href="/es/#faq">Preguntas</a></li>
+      <li><a href="/es/#programs">Programas</a></li>
+      <li><a href="/es/ciencia/">La ciencia</a></li>
+      <li><a href="/es/calmcorner/">Rincón de la Calma</a></li>
+      <li><a href="/es/#shelf">Imprimibles</a></li>
       <li><a class="langtg" href="/calmcorner/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a></li>
     </ul>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -311,18 +336,28 @@ nav ul a[aria-current]{color:var(--ink)}
 
 <section id="starter" style="padding-top:0">
   <div class="wrap">
-    <div class="kit fade">
-      <div>
-        <div class="eyebrow">Empieza aquí</div>
-        <h2>El rincón de cuatro piezas.</h2>
-        <p class="sub">Si no compras nada más, estas cuatro piezas forman un rincón de la calma que funciona: el letrero que lo explica, una respiración para seguir, tarjetas para elegir y un reloj para voltear.</p>
+    <div class="eyebrow fade">Empieza aquí</div>
+    <h2 class="fade">Dos maneras de armar un rincón.</h2>
+    <div class="start2">
+      <div class="scard pdf fade">
+        <span class="lane pdf">Imprimible · PDF al instante</span>
+        <h3>Imprímelo tú: Kit del Rincón de la Calma, $13</h3>
+        <p>Un PDF al instante con 5 pósters y 24 tarjetas de práctica, en español. Imprímelo esta noche y cuélgalo mañana.</p>
+        <img class="kitimg" src="/img/es/shelf/calm-corner-kit.jpg" alt="El Kit del Rincón de la Calma: cinco pósters y un montón de tarjetas de práctica" loading="lazy" width="800" height="600">
+        <p class="also">¿Lo necesitas en inglés? El kit también está <a href="https://payhip.com/b/3w2OM" target="_blank" rel="noopener">en inglés</a>.</p>
+        <div class="btns"><a class="btn solid" href="https://payhip.com/b/EniAx" target="_blank" rel="noopener">Descargar · $13</a></div>
       </div>
-      <ol>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener"><b>Bienvenidos al Rincón de la Calma</b><span>El letrero · impreso en inglés · desde $19</span></a></li>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener"><b>Respiración Cuadrada</b><span>La práctica en la pared · impreso en inglés · desde $19</span></a></li>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener"><b>Tarjetas del Rincón de la Calma</b><span>La canasta · impresas en inglés · $26</span></a></li>
-        <li><a href="https://www.amazon.com/s?k=5+minute+sand+timer+plastic+kids&tag=teachkidsmeditation-20" target="_blank" rel="noopener sponsored"><b>Un reloj de arena</b><span>El turno · de tres a cinco minutos · en Amazon (enlace de afiliado)</span></a></li>
-      </ol>
+      <div class="scard ship fade">
+        <span class="lane ship">Impreso y enviado</span>
+        <h3>Que te lo enviemos: el rincón impreso, desde $64</h3>
+        <p>El letrero, un póster de respiración y un juego de tarjetas, impresos y enviados a tu puerta. Por ahora, los impresos están en inglés.</p>
+        <ol>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener"><b>Bienvenidos al Rincón de la Calma</b><span>El letrero · Pedir impreso · desde $19</span></a></li>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener"><b>Respiración Cuadrada</b><span>La práctica en la pared · Pedir impreso · desde $19</span></a></li>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener"><b>Juego de tarjetas del Rincón de la Calma: 5 tarjetas impresas</b><span>La canasta · Pedir impreso · $26</span></a></li>
+          <li><a href="https://www.amazon.com/s?k=5+minute+sand+timer+plastic+kids&amp;tag=teachkidsmeditation-20" target="_blank" rel="noopener sponsored"><b>Un reloj de arena</b><span>El turno · de tres a cinco minutos · en Amazon (enlace de afiliado)</span></a></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -335,59 +370,59 @@ nav ul a[aria-current]{color:var(--ink)}
     <div class="shelf">
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/welcome-sign.jpg" alt="Póster Bienvenidos al Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Bienvenidos al Rincón de la Calma</h3><p>El letrero que explica el rincón: ven, voltea el reloj, elige una práctica, regresa.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Bienvenidos al Rincón de la Calma</h3><p>El letrero que explica el rincón: ven, voltea el reloj, elige una práctica, regresa.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/square-breathing.jpg" alt="Póster Respiración Cuadrada" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén, exhala en cuatro, sostén.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén, exhala en cuatro, sostén.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462174" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/five-finger.jpg" alt="Póster Respiración de los Cinco Dedos" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respiración de los Cinco Dedos</h3><p>Sube por un dedo para inhalar, baja para exhalar.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Respiración de los Cinco Dedos</h3><p>Sube por un dedo para inhalar, baja para exhalar.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462173" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/take-five.jpg" alt="Póster Respira Cinco" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Respira Cinco</h3><p>Cinco respiraciones que los niños pueden hacer en cualquier lugar, del Globo al Oso Dormilón.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Respira Cinco</h3><p>Cinco respiraciones que los niños pueden hacer en cualquier lugar, del Globo al Oso Dormilón.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462175" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feelings-weather.jpg" alt="Póster El Clima de mis Emociones" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>El Clima de mis Emociones</h3><p>Una tabla de revisión para nombrar lo que va pasando por dentro.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>El Clima de mis Emociones</h3><p>Una tabla de revisión para nombrar lo que va pasando por dentro.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462897" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/grounding.jpg" alt="Póster 5, 4, 3, 2, 1 para volver al presente" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>5·4·3·2·1</h3><p>Cinco cosas que ves, cuatro que tocas, hasta llegar a una respiración lenta.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>5·4·3·2·1</h3><p>Cinco cosas que ves, cuatro que tocas, hasta llegar a una respiración lenta.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462898" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feelings-thermometer.jpg" alt="Póster ¿Qué tan grande es la emoción?" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>¿Qué tan grande es la emoción?</h3><p>Un termómetro de emociones del 1 al 5, con algo para probar en cada número.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>¿Qué tan grande es la emoción?</h3><p>Un termómetro de emociones del 1 al 5, con algo para probar en cada número.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462899" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/routine-chart.jpg" alt="Póster de la rutina de la mañana y la noche" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Mi mañana, mi noche</h3><p>Siete pasos para empezar el día y siete para terminarlo, cada uno con una pausa pequeña.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Mi mañana, mi noche</h3><p>Siete pasos para empezar el día y siete para terminarlo, cada uno con una pausa pequeña.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463367" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/choice-board.jpg" alt="Póster ¿Qué me ayuda ahora?" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>¿Qué me ayuda ahora?</h3><p>Un tablero con seis cosas para probar: respirar, apretar y soltar, contar, estirarse, dibujar, tomar agua.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>¿Qué me ayuda ahora?</h3><p>Un tablero con seis cosas para probar: respirar, apretar y soltar, contar, estirarse, dibujar, tomar agua.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463368" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/kind-words.jpg" alt="Póster Palabras amables para mí" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Palabras amables para mí</h3><p>Cinco cosas amables que un niño puede decirse cuando una emoción es grande.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Palabras amables para mí</h3><p>Cinco cosas amables que un niño puede decirse cuando una emoción es grande.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462177" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/morning-minute.jpg" alt="Póster El Minuto de la Mañana" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>El Minuto de la Mañana</h3><p>Un minuto para llegar. Para la puerta o la alfombra de la reunión de la mañana.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>El Minuto de la Mañana</h3><p>Un minuto para llegar. Para la puerta o la alfombra de la reunión de la mañana.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462176" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/sleepy-body.jpg" alt="Póster Cuerpo Dormilón" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Cuerpo Dormilón</h3><p>Un recorrido del cuerpo de la cabeza a los pies para la pared del cuarto.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Cuerpo Dormilón</h3><p>Un recorrido del cuerpo de la cabeza a los pies para la pared del cuarto.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/cards.jpg" alt="Tarjetas impresas del Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Tarjetas impresas · Juego de 5 · En inglés</div><h3>Tarjetas del Rincón de la Calma</h3><p>Cinco tarjetas dobladas. La práctica al frente y los pasos adentro.</p><div class="row"><span class="cost">$26</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Tarjetas impresas · Juego de 5 · En inglés</div><h3>Juego de tarjetas del Rincón de la Calma: 5 tarjetas impresas</h3><p>Cinco tarjetas dobladas. La práctica al frente y los pasos adentro.</p><div class="row"><span class="go ship">Pedir impreso · $26</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462178" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/stickers.jpg" alt="Hoja de calcomanías del Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Hoja de calcomanías · En inglés</div><h3>Calcomanías del Rincón de la Calma</h3><p>Cuatro recordatorios troquelados para cuadernos, escritorios y botellas de agua.</p><div class="row"><span class="cost">$12</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Hoja de calcomanías · En inglés</div><h3>Calcomanías del Rincón de la Calma</h3><p>Cuatro recordatorios troquelados para cuadernos, escritorios y botellas de agua.</p><div class="row"><span class="go ship">Pedir impreso · $12</span></div></div>
       </a>
     </div>
     <h3 class="corner-h fade">Para niños mayores, oficinas de consejeros y salas de bienestar</h3>
@@ -395,15 +430,15 @@ nav ul a[aria-current]{color:var(--ink)}
     <div class="shelf">
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463369" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/breathe-in-out.jpg" alt="Póster Inhala, exhala" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Inhala. Exhala.</h3><p>Círculos suaves y una sola frase. Nada más que leer.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Inhala. Exhala.</h3><p>Círculos suaves y una sola frase. Nada más que leer.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463371" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feeling-will-pass.jpg" alt="Póster Esta emoción va a pasar" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Esta emoción va a pasar.</h3><p>Una frase firme para la oficina de un consejero o una sala de bienestar.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Esta emoción va a pasar.</h3><p>Una frase firme para la oficina de un consejero o una sala de bienestar.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463373" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/one-thing.jpg" alt="Póster Una cosa a la vez" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · Impresión mate · En inglés</div><h3>Una cosa a la vez.</h3><p>Para escritorios, rincones de estudio y cualquiera con demasiadas cosas encima.</p><div class="row"><span class="cost">desde $19</span><span class="where">Nuestra tienda →</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Póster · Papel mate · En inglés</div><h3>Una cosa a la vez.</h3><p>Para escritorios, rincones de estudio y cualquiera con demasiadas cosas encima.</p><div class="row"><span class="go ship">Pedir impreso · desde $19</span></div></div>
       </a>
     </div>
     <h3 class="corner-h fade" id="espanol">En español, para imprimir en casa</h3>
@@ -411,51 +446,51 @@ nav ul a[aria-current]{color:var(--ink)}
     <div class="shelf">
       <a class="item fade" href="https://payhip.com/b/wA87W" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/nine-posters.jpg" alt="Los nueve pósters en español" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete · PDF</div><h3>Los nueve pósters de la calma</h3><p>Los nueve pósters más nuevos, del letrero de bienvenida a Una cosa a la vez, en una sola descarga.</p><div class="row"><span class="cost">$5</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete · PDF</div><h3>Los nueve pósters de la calma</h3><p>Los nueve pósters más nuevos, del letrero de bienvenida a Una cosa a la vez, en una sola descarga.</p><div class="row"><span class="go pdf">Descargar · $5</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/16nqY" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/welcome-sign.jpg" alt="Póster Bienvenidos al Rincón de la Calma" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Bienvenidos al Rincón de la Calma</h3><p>El letrero que explica el rincón: ven, voltea el reloj, elige una práctica, regresa.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Bienvenidos al Rincón de la Calma</h3><p>El letrero que explica el rincón: ven, voltea el reloj, elige una práctica, regresa.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/a7zjt" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/grounding.jpg" alt="Póster 5, 4, 3, 2, 1 para volver al presente" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>5·4·3·2·1</h3><p>Cinco cosas que ves, cuatro que tocas, hasta llegar a una respiración lenta.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>5·4·3·2·1</h3><p>Cinco cosas que ves, cuatro que tocas, hasta llegar a una respiración lenta.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/ji5cy" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/feelings-thermometer.jpg" alt="Póster ¿Qué tan grande es la emoción?" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>¿Qué tan grande es la emoción?</h3><p>Un termómetro de emociones del 1 al 5, con algo para probar en cada número.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>¿Qué tan grande es la emoción?</h3><p>Un termómetro de emociones del 1 al 5, con algo para probar en cada número.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/6kbgA" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/routine-chart.jpg" alt="Póster de la rutina de la mañana y la noche" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Mi mañana, mi noche</h3><p>Siete pasos para empezar el día y siete para terminarlo, cada uno con una pausa pequeña.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Mi mañana, mi noche</h3><p>Siete pasos para empezar el día y siete para terminarlo, cada uno con una pausa pequeña.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/LmYk3" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/choice-board.jpg" alt="Póster ¿Qué me ayuda ahora?" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>¿Qué me ayuda ahora?</h3><p>Un tablero con seis cosas para probar: respirar, apretar y soltar, contar, estirarse, dibujar, tomar agua.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>¿Qué me ayuda ahora?</h3><p>Un tablero con seis cosas para probar: respirar, apretar y soltar, contar, estirarse, dibujar, tomar agua.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/0UkzG" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/kind-words.jpg" alt="Póster Palabras amables para mí" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Palabras amables para mí</h3><p>Cinco cosas amables que decirte cuando una emoción es grande.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Palabras amables para mí</h3><p>Cinco cosas amables que decirte cuando una emoción es grande.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/AdCSb" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/breathe-in-out.jpg" alt="Póster Inhala, exhala" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Inhala. Exhala.</h3><p>Círculos suaves y una sola frase. Nada más que leer.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Inhala. Exhala.</h3><p>Círculos suaves y una sola frase. Nada más que leer.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/EskCA" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/feeling-will-pass.jpg" alt="Póster Esta emoción va a pasar" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Esta emoción va a pasar.</h3><p>Una frase firme para la oficina de un consejero o una sala de bienestar.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Esta emoción va a pasar.</h3><p>Una frase firme para la oficina de un consejero o una sala de bienestar.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/7y8g2" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/one-thing.jpg" alt="Póster Una cosa a la vez" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Una cosa a la vez.</h3><p>Para escritorios, rincones de estudio y cualquiera con demasiadas cosas encima.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Una cosa a la vez.</h3><p>Para escritorios, rincones de estudio y cualquiera con demasiadas cosas encima.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/5d8yv" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/square-breathing.jpg" alt="Póster Respiración Cuadrada" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén, exhala en cuatro, sostén.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén, exhala en cuatro, sostén.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/QFXqS" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/corner/five-finger.jpg" alt="Póster Respiración de los Cinco Dedos" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Respiración de los Cinco Dedos</h3><p>Sube por un dedo para inhalar, baja para exhalar.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Respiración de los Cinco Dedos</h3><p>Sube por un dedo para inhalar, baja para exhalar.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
     </div>
     <p class="corner-more fade">¿Buscas más? La tabla de emociones, el juego completo de 24 tarjetas y el kit del rincón también son <a href="/es/#shelf">descargas instantáneas en español</a>, y el <a href="/es/#gift">folleto Respira Cinco</a> es gratis.</p>
@@ -593,5 +628,6 @@ nav ul a[aria-current]{color:var(--ink)}
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

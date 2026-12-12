@@ -256,6 +256,32 @@ nav ul a[aria-current]{color:var(--ink)}
 .jar li{background:rgba(255,253,248,.8);border-radius:14px;padding:14px 18px 14px 52px;position:relative;counter-increment:s;font-size:16px}
 .jar li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:14px}
 .langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
+
+/* lanes: printable (mint) vs printed & shipped (peach) */
+.lane{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.5}
+.lane.pdf{background:var(--mint)}.lane.ship{background:var(--peach)}
+.lanes{display:flex;flex-wrap:wrap;gap:6px}
+.item .row{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.item .go{display:inline-block;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.3}
+.item .go.pdf{background:var(--mint)}.item .go.ship{background:var(--peach)}.item .go.later{background:var(--wash);color:var(--ink-soft)}
+.item a.go{transition:transform .15s}.item a.go:hover{transform:translateY(-2px)}
+
+.start2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+@media(max-width:860px){.start2{grid-template-columns:1fr}}
+.scard{border-radius:28px;padding:36px;border:1px solid var(--hair);display:flex;flex-direction:column;gap:14px}
+.scard.pdf{background:linear-gradient(150deg,#e6f5ec,var(--paper) 70%)}
+.scard.ship{background:linear-gradient(150deg,#fdeadc,var(--paper) 70%)}
+.scard h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}
+.scard p{color:var(--ink-soft)}
+.scard .kitimg{width:100%;height:auto;border-radius:18px;border:1px solid var(--hair);display:block}
+.scard .btns{margin-top:auto;padding-top:6px}
+.scard .also{font-size:15px;color:var(--ink-soft)}.scard .also a{color:var(--ink);font-weight:700}
+.scard ol{list-style:none;display:grid;gap:10px;counter-reset:k}
+.scard li{counter-increment:k}
+.scard li a{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:14px 18px 14px 58px;position:relative;text-decoration:none;color:inherit;transition:transform .2s}
+.scard li a:hover{transform:translateY(-2px)}
+.scard li a::before{content:counter(k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:800}
+.scard li b{font-size:17px;letter-spacing:-.01em}.scard li span{font-size:14px;color:var(--ink-soft)}
 </style>
 </head>
 <body id="top">
@@ -267,12 +293,11 @@ nav ul a[aria-current]{color:var(--ink)}
       <span>teach kids <b>meditation</b></span>
     </a>
     <ul>
-      <li><a href="/#programs">Programs</a></li>
-      <li><a href="/#shelf">Printables</a></li>
-      <li><a href="/calmcorner/">Calm Corner</a></li>
       <li><a href="/app/">Practice App</a></li>
-      <li><a href="/#schools">For Schools</a></li>
-      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/#programs">Programs</a></li>
+      <li><a href="/science/">The Science</a></li>
+      <li><a href="/calmcorner/">Calm Corner</a></li>
+      <li><a href="/#shelf">Printables</a></li>
       <li><a class="langtg" href="/es/calmcorner/" lang="es" hreflang="es" aria-label="Ver esta página en español"><b>EN</b><i>ES</i></a></li>
     </ul>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -309,18 +334,28 @@ nav ul a[aria-current]{color:var(--ink)}
 
 <section id="starter" style="padding-top:0">
   <div class="wrap">
-    <div class="kit fade">
-      <div>
-        <div class="eyebrow">Start here</div>
-        <h2>The four-piece corner.</h2>
-        <p class="sub">If you buy nothing else, these four make a working calm corner: the sign that explains it, one breath to follow, cards to choose from, and a timer to flip.</p>
+    <div class="eyebrow fade">Start here</div>
+    <h2 class="fade">Two ways to set up a corner.</h2>
+    <div class="start2">
+      <div class="scard pdf fade">
+        <span class="lane pdf">Printable · Instant PDF</span>
+        <h3>Print it yourself: Calm Corner Kit, $13</h3>
+        <p>An instant PDF with 5 posters and 24 practice cards, each poster in five sizes. Print tonight, hang it tomorrow.</p>
+        <img class="kitimg" src="/img/shelf/calm-corner-kit.jpg" alt="The Calm Corner Kit: five posters and a stack of practice cards" loading="lazy" width="800" height="600">
+        <p class="also">Teaching in Spanish? The kit also comes <a href="https://payhip.com/b/EniAx" target="_blank" rel="noopener">in Spanish</a>.</p>
+        <div class="btns"><a class="btn solid" href="https://payhip.com/b/3w2OM" target="_blank" rel="noopener">Download · $13</a></div>
       </div>
-      <ol>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener"><b>Welcome to the Calm Corner</b><span>The sign · from $19</span></a></li>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener"><b>Square Breathing</b><span>The practice on the wall · from $19</span></a></li>
-        <li><a href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener"><b>Calm Corner Cards</b><span>The basket · $26</span></a></li>
-        <li><a href="https://www.amazon.com/s?k=5+minute+sand+timer+plastic+kids&tag=teachkidsmeditation-20" target="_blank" rel="noopener sponsored"><b>A sand timer</b><span>The turn · three to five minutes · on Amazon (affiliate link)</span></a></li>
-      </ol>
+      <div class="scard ship fade">
+        <span class="lane ship">Printed &amp; shipped</span>
+        <h3>Have it shipped: the printed corner, from $64</h3>
+        <p>The sign, a breathing poster and a card set, printed and mailed to your door. Add a sand timer and it works.</p>
+        <ol>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener"><b>Welcome to the Calm Corner</b><span>The sign · Order print · from $19</span></a></li>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener"><b>Square Breathing</b><span>The practice on the wall · Order print · from $19</span></a></li>
+          <li><a href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener"><b>Calm Corner Card Set: 5 Printed Cards</b><span>The basket · Order print · $26</span></a></li>
+          <li><a href="https://www.amazon.com/s?k=5+minute+sand+timer+plastic+kids&amp;tag=teachkidsmeditation-20" target="_blank" rel="noopener sponsored"><b>A sand timer</b><span>The turn · three to five minutes · on Amazon (affiliate link)</span></a></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -333,59 +368,59 @@ nav ul a[aria-current]{color:var(--ink)}
     <div class="shelf">
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462896" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/welcome-sign.jpg" alt="Welcome to the Calm Corner poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Welcome to the Calm Corner</h3><p>The sign that explains the corner: come, flip the timer, pick a practice, come back.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Welcome to the Calm Corner</h3><p>The sign that explains the corner: come, flip the timer, pick a practice, come back.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462172" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/square-breathing.jpg" alt="Square Breathing poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Square Breathing</h3><p>Trace the square: in for four, hold, out for four, hold.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Square Breathing</h3><p>Trace the square: in for four, hold, out for four, hold.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462174" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/five-finger.jpg" alt="Five Finger Breathing poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Five Finger Breathing</h3><p>Slide up a finger to breathe in, down to breathe out.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Five Finger Breathing</h3><p>Slide up a finger to breathe in, down to breathe out.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462173" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/take-five.jpg" alt="Take Five poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Take Five</h3><p>Five breaths kids can take anywhere, from Balloon to Sleepy Bear.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Take Five</h3><p>Five breaths kids can take anywhere, from Balloon to Sleepy Bear.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462175" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feelings-weather.jpg" alt="Feelings Weather Report poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Feelings Weather Report</h3><p>A check-in chart for naming what is passing through.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Feelings Weather Report</h3><p>A check-in chart for naming what is passing through.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462897" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/grounding.jpg" alt="5-4-3-2-1 grounding poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>5·4·3·2·1</h3><p>Five things you see, four you touch, down to one slow breath.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>5·4·3·2·1</h3><p>Five things you see, four you touch, down to one slow breath.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462898" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feelings-thermometer.jpg" alt="Feelings thermometer poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>How Big Is the Feeling?</h3><p>A feelings thermometer from 1 to 5, with one thing to try at each number.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>How Big Is the Feeling?</h3><p>A feelings thermometer from 1 to 5, with one thing to try at each number.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462899" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/routine-chart.jpg" alt="Morning and night routine chart poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>My Morning, My Night</h3><p>Seven steps to start the day and seven to end it, each with one small pause.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>My Morning, My Night</h3><p>Seven steps to start the day and seven to end it, each with one small pause.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463367" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/choice-board.jpg" alt="What helps right now choice board poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>What Helps Right Now?</h3><p>A choice board with six things to try: breathe, squeeze, count, stretch, draw, sip.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>What Helps Right Now?</h3><p>A choice board with six things to try: breathe, squeeze, count, stretch, draw, sip.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463368" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/kind-words.jpg" alt="Kind words for myself poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Kind Words for Myself</h3><p>Five kind things a kid can say when a feeling is big.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Kind Words for Myself</h3><p>Five kind things a kid can say when a feeling is big.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462177" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/morning-minute.jpg" alt="The Morning Minute poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>The Morning Minute</h3><p>One minute to arrive. For the door or the morning meeting rug.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>The Morning Minute</h3><p>One minute to arrive. For the door or the morning meeting rug.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462176" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/sleepy-body.jpg" alt="Sleepy Body poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Sleepy Body</h3><p>A head-to-toes body scan for the bedroom wall.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Sleepy Body</h3><p>A head-to-toes body scan for the bedroom wall.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462179" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/corner/cards.jpg" alt="Calm Corner Cards printed cards" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Printed cards · Set of 5</div><h3>Calm Corner Cards</h3><p>Five folded cards. The practice on the front, the steps inside.</p><div class="row"><span class="cost">$26</span><span class="where">Our shop →</span></div></div>
+        <div class="art"><img src="/img/corner/cards.jpg" alt="Calm Corner Card Set, five printed cards" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Printed cards · Set of 5</div><h3>Calm Corner Card Set: 5 Printed Cards</h3><p>Five folded cards. The practice on the front, the steps inside.</p><div class="row"><span class="go ship">Order print · $26</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35462178" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/stickers.jpg" alt="Calm Corner Stickers sticker sheet" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Sticker sheet</div><h3>Calm Corner Stickers</h3><p>Four die-cut reminders for notebooks, desks and water bottles.</p><div class="row"><span class="cost">$12</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Sticker sheet</div><h3>Calm Corner Stickers</h3><p>Four die-cut reminders for notebooks, desks and water bottles.</p><div class="row"><span class="go ship">Order print · $12</span></div></div>
       </a>
     </div>
     <h3 class="corner-h fade">For older kids, counselor offices and wellness rooms</h3>
@@ -393,18 +428,18 @@ nav ul a[aria-current]{color:var(--ink)}
     <div class="shelf">
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463369" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/breathe-in-out.jpg" alt="Breathe in, breathe out poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>Breathe In. Breathe Out.</h3><p>Soft circles and one line. Nothing else to read.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>Breathe In. Breathe Out.</h3><p>Soft circles and one line. Nothing else to read.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463371" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/feeling-will-pass.jpg" alt="This feeling will pass poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>This Feeling Will Pass.</h3><p>A steady line for a counselor office or a wellness room.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>This Feeling Will Pass.</h3><p>A steady line for a counselor office or a wellness room.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
       <a class="item fade" href="https://shop.teachkidsmeditation.com/product/35463373" target="_blank" rel="noopener">
         <div class="art"><img src="/img/corner/one-thing.jpg" alt="One thing at a time poster" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Poster · Matte print</div><h3>One Thing at a Time.</h3><p>For desks, study corners and anyone with too much on their plate.</p><div class="row"><span class="cost">from $19</span><span class="where">Our shop →</span></div></div>
+        <div class="meta"><span class="lane ship">Printed &amp; shipped</span><div class="kind">Poster · Matte paper</div><h3>One Thing at a Time.</h3><p>For desks, study corners and anyone with too much on their plate.</p><div class="row"><span class="go ship">Order print · from $19</span></div></div>
       </a>
     </div>
-    <p class="corner-more fade">Rather print at home? The breathing posters, the feelings chart and the full 24-card deck are also <a href="/#shelf">instant downloads</a>, and the <a href="/#gift">Take Five booklet</a> is free.</p>
+    <p class="corner-more fade">Rather print at home? The breathing posters, the feelings chart and Calm Corner Cards: 24 Printable Cards are also <a href="/#shelf">instant downloads</a>, and the <a href="/#gift">Take Five booklet</a> is free.</p>
   </div>
 </section>
 
@@ -551,5 +586,6 @@ nav ul a[aria-current]{color:var(--ink)}
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

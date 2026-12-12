@@ -295,6 +295,15 @@ footer a{text-decoration:none;font-weight:600}
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none}}
 .langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
 .logo{white-space:nowrap;flex:none}nav ul a{white-space:nowrap}@media(min-width:981px) and (max-width:1280px){nav ul{gap:16px;font-size:14px}}
+
+/* lanes: printable (mint) vs printed & shipped (peach) */
+.lane{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.5}
+.lane.pdf{background:var(--mint)}.lane.ship{background:var(--peach)}
+.lanes{display:flex;flex-wrap:wrap;gap:6px}
+.item .row{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.item .go{display:inline-block;border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.3}
+.item .go.pdf{background:var(--mint)}.item .go.ship{background:var(--peach)}.item .go.later{background:var(--wash);color:var(--ink-soft)}
+.item a.go{transition:transform .15s}.item a.go:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -311,7 +320,6 @@ footer a{text-decoration:none;font-weight:600}
       <li><a href="/es/ciencia/">La ciencia</a></li>
       <li><a href="/es/calmcorner/">Rincón de la Calma</a></li>
       <li><a href="#shelf">Imprimibles</a></li>
-      <li><a href="#schools">Para escuelas</a></li>
       <li><a class="langtg" href="/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a></li>
     </ul>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -503,77 +511,77 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="shelf">
       <a class="item fade" href="https://payhip.com/b/Ak32E" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/morning-minute.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete de guiones · PDF</div><h3>El Minuto de la Mañana</h3><p>Treinta aperturas de un minuto para empezar el día escolar con calma y presencia.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete de guiones · PDF</div><h3>El Minuto de la Mañana</h3><p>Treinta aperturas de un minuto para empezar el día escolar con calma y presencia.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/MdLvs" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/mindful-transitions.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete de guiones · PDF</div><h3>Transiciones con Calma</h3><p>Guiones para los momentos más difíciles del día: el pasillo, después del recreo, después del almuerzo, antes de un examen.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete de guiones · PDF</div><h3>Transiciones con Calma</h3><p>Guiones para los momentos más difíciles del día: el pasillo, después del recreo, después del almuerzo, antes de un examen.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/5d8yv" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/square-breathing.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén en cuatro, exhala en cuatro, sostén en cuatro.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén en cuatro, exhala en cuatro, sostén en cuatro.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/QFXqS" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/five-finger-breathing.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Póster · PDF</div><h3>Respiración de los Cinco Dedos</h3><p>Sube y baja por cada dedo, una respiración por línea. La práctica más sencilla que existe.</p><div class="row"><span class="cost">$3</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Póster · PDF</div><h3>Respiración de los Cinco Dedos</h3><p>Sube y baja por cada dedo, una respiración por línea. La práctica más sencilla que existe.</p><div class="row"><span class="go pdf">Descargar · $3</span></div></div>
       </a>
-      <a class="item fade" href="https://payhip.com/b/lRTzZ" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/es/shelf/feelings-weather-report.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Tabla · PDF</div><h3>El Clima de mis Emociones</h3><p>Soleado, nublado, tormentoso, con niebla. Una tabla de revisión que ayuda a los niños a nombrar lo que va pasando por dentro.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+      <a class="item fade" href="https://payhip.com/b/EniAx" target="_blank" rel="noopener">
+        <div class="art"><img src="/img/es/shelf/calm-corner-kit.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Kit · PDF</div><h3>Kit del Rincón de la Calma</h3><p>Cinco pósters y veinticuatro tarjetas de práctica. Todo lo que un rincón de la calma necesita en papel.</p><div class="row"><span class="go pdf">Descargar · $13</span></div></div>
       </a>
-      <a class="item fade" href="https://payhip.com/b/EJ6ca" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/es/shelf/bedtime-body-scan.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete de guiones · PDF</div><h3>Recorrido del Cuerpo para Dormir</h3><p>Siete guiones suaves para que los adultos los lean en voz alta al apagar la luz.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+      <a class="item fade" href="https://payhip.com/b/6Fwdg" target="_blank" rel="noopener">
+        <div class="art"><img src="/img/es/shelf/whole-shelf.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete · PDF</div><h3>El Estante Completo</h3><p>Todos los guiones, juegos de tarjetas y pósters en una sola descarga, más todo lo nuevo que se agregue este año escolar.</p><div class="row"><span class="go pdf">Descargar · $29</span></div></div>
       </a>
     </div>
     <div class="shelf moreshelf" id="moreshelf" hidden>
       <div class="item fade">
         <div class="art" style="background:linear-gradient(135deg,var(--butter),var(--mint))"><svg viewBox="0 0 100 100"><rect x="26" y="20" width="48" height="62" rx="5" fill="none" stroke="#1d2433" stroke-width="3"/><path d="M36 38 H64 M36 50 H64 M36 62 H54" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg></div>
-        <div class="meta"><div class="kind">Libro impreso · En inglés</div><h3>My Noticing Journal</h3><p>Un diario guiado para niños: una cosa pequeña que notar y otra que alegra, cada día.</p><div class="row"><span class="cost">$12.99</span><span class="where">Próximamente</span></div></div>
+        <div class="meta"><span class="lane ship">Impreso y enviado</span><div class="kind">Libro impreso · En inglés</div><h3>My Noticing Journal</h3><p>Un diario guiado para niños: una cosa pequeña que notar y otra que alegra, cada día.</p><div class="row"><span class="go later">$12.99 · Llega este invierno</span></div></div>
       </div>
       <a class="item fade" href="https://payhip.com/b/C9x68" target="_blank" rel="noopener">
         <div class="art"><img src="/img/es/shelf/calm-corner-cards.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Juego de tarjetas · PDF</div><h3>Tarjetas del Rincón de la Calma</h3><p>Veinticuatro tarjetas de práctica para un rincón de la calma en el salón. Los niños eligen una y la prueban por su cuenta.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Juego de tarjetas · PDF</div><h3>Tarjetas del Rincón de la Calma: 24 tarjetas imprimibles</h3><p>Veinticuatro tarjetas de práctica para un rincón de la calma en el salón. Los niños eligen una y la prueban por su cuenta.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/R4zbi" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/morning-minute-slides.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Presentación · PowerPoint + PDF · En inglés</div><h3>Morning Minute Slides</h3><p>Las treinta aperturas de un minuto, listas para proyectar, con el guion en las notas.</p><div class="row"><span class="cost">$5</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Presentación · PowerPoint + PDF · En inglés</div><h3>Morning Minute Slides</h3><p>Las treinta aperturas de un minuto, listas para proyectar, con el guion en las notas.</p><div class="row"><span class="go pdf">Descargar · $5</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/jSsV0" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/brain-break-cards.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Juego de tarjetas · PDF · En inglés</div><h3>Brain Break Cards</h3><p>Treinta y dos pausas rápidas, para moverse o para calmarse. Se imprimen, se recortan y se sacan al azar.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Juego de tarjetas · PDF · En inglés</div><h3>Brain Break Cards</h3><p>Treinta y dos pausas rápidas, para moverse o para calmarse. Se imprimen, se recortan y se sacan al azar.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/6Ucnk" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/mindful-coloring-pages.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Páginas para colorear · PDF · En inglés</div><h3>Mindful Coloring Pages</h3><p>Doce páginas tranquilas para colorear, cada una con una cosa pequeña que notar.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Páginas para colorear · PDF · En inglés</div><h3>Mindful Coloring Pages</h3><p>Doce páginas tranquilas para colorear, cada una con una cosa pequeña que notar.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/A6zQv" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/calm-corner-extras.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete imprimible · Inglés y español</div><h3>Calm Corner Extras</h3><p>Hojas de reflexión, pases de descanso, notas para registrar cómo se sienten y etiquetas para que el rincón de la calma funcione solo.</p><div class="row"><span class="cost">$4</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete imprimible · Inglés y español</div><h3>Calm Corner Extras</h3><p>Hojas de reflexión, pases de descanso, notas para registrar cómo se sienten y etiquetas para que el rincón de la calma funcione solo.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/4Kjxl" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/mind-muscle-small-group.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Plan para consejeros · PDF · En inglés</div><h3>Mind Muscle Small Group</h3><p>Un grupo pequeño de seis semanas para 3.º a 5.º grado, planeado y con guion, con el papeleo ya hecho.</p><div class="row"><span class="cost">$9</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Plan para consejeros · PDF · En inglés</div><h3>Mind Muscle Small Group</h3><p>Un grupo pequeño de seis semanas para 3.º a 5.º grado, planeado y con guion, con el papeleo ya hecho.</p><div class="row"><span class="go pdf">Descargar · $9</span></div></div>
       </a>
-      <a class="item fade" href="https://payhip.com/b/EniAx" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/es/shelf/calm-corner-kit.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Kit · PDF</div><h3>Kit del Rincón de la Calma</h3><p>Cinco pósters y veinticuatro tarjetas de práctica. Todo lo que un rincón de la calma necesita en papel.</p><div class="row"><span class="cost">$6</span><span class="where">Comprar →</span></div></div>
+      <a class="item fade" href="https://payhip.com/b/lRTzZ" target="_blank" rel="noopener">
+        <div class="art"><img src="/img/es/shelf/feelings-weather-report.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Tabla · PDF</div><h3>El Clima de mis Emociones</h3><p>Soleado, nublado, tormentoso, con niebla. Una tabla de revisión que ayuda a los niños a nombrar lo que va pasando por dentro.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
-      <a class="item fade" href="https://payhip.com/b/6Fwdg" target="_blank" rel="noopener">
-        <div class="art"><img src="/img/es/shelf/whole-shelf.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete</div><h3>El Estante Completo</h3><p>Todos los guiones, juegos de tarjetas y pósters en una sola descarga, más todo lo nuevo que se agregue este año escolar.</p><div class="row"><span class="cost">$29</span><span class="where">Comprar →</span></div></div>
+      <a class="item fade" href="https://payhip.com/b/EJ6ca" target="_blank" rel="noopener">
+        <div class="art"><img src="/img/es/shelf/bedtime-body-scan.jpg" alt="" loading="lazy" width="800" height="600"></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete de guiones · PDF</div><h3>Recorrido del Cuerpo para Dormir</h3><p>Siete guiones suaves para que los adultos los lean en voz alta al apagar la luz.</p><div class="row"><span class="go pdf">Descargar · $4</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/pFI3n" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/aware-educator-bundle.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete completo · PDF · En inglés</div><h3>The Aware Educator Bundle</h3><p>El curso completo para docentes y la guía del facilitador, el cuaderno de Mind Muscle, todos los imprimibles y los doce pósters.</p><div class="row"><span class="cost">$49</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete completo · PDF · En inglés</div><h3>The Aware Educator Bundle</h3><p>El curso completo para docentes y la guía del facilitador, el cuaderno de Mind Muscle, todos los imprimibles y los doce pósters.</p><div class="row"><span class="go pdf">Descargar · $49</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/r7xyB" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/mindful-parent-workbook.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Cuaderno · PDF · En inglés</div><h3>The Mindful Parent Workbook</h3><p>Un curso de atención plena de catorce lecciones para mamás, papás y quienes cuidan, con prácticas guiadas y páginas de diario.</p><div class="row"><span class="cost">$19</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Cuaderno · PDF · En inglés</div><h3>The Mindful Parent Workbook</h3><p>Un curso de atención plena de catorce lecciones para mamás, papás y quienes cuidan, con prácticas guiadas y páginas de diario.</p><div class="row"><span class="go pdf">Descargar · $19</span></div></div>
       </a>
       <a class="item fade" href="https://payhip.com/b/N2yjP" target="_blank" rel="noopener">
         <div class="art"><img src="/img/shelf/mindful-parent-bundle.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><div class="kind">Paquete completo · PDF · En inglés</div><h3>The Mindful Parent Bundle</h3><p>El cuaderno para familias y la guía para grupos, el cuaderno de Mind Muscle, Home Scripts, imprimibles y los doce pósters.</p><div class="row"><span class="cost">$49</span><span class="where">Comprar →</span></div></div>
+        <div class="meta"><span class="lane pdf">Imprimible · PDF al instante</span><div class="kind">Paquete completo · PDF · En inglés</div><h3>The Mindful Parent Bundle</h3><p>El cuaderno para familias y la guía para grupos, el cuaderno de Mind Muscle, Home Scripts, imprimibles y los doce pósters.</p><div class="row"><span class="go pdf">Descargar · $49</span></div></div>
       </a>
     </div>
     <button class="showall fade" id="showall" aria-controls="moreshelf" aria-expanded="false">Ver los 18 imprimibles</button>
@@ -612,25 +620,6 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
-<section id="schools">
-  <div class="wrap">
-    <div class="schools fade">
-      <div>
-        <div class="eyebrow">Para escuelas y distritos <span class="soon">Próximamente</span></div>
-        <h2>Llévalo a todo un plantel.</h2>
-        <p class="sub">Las licencias para escuelas están en camino. Permitirán que cada maestro de un plantel imprima y use los materiales, y The Aware Educator se llevará como grupo de personal durante un semestre, dirigido por el consejero escolar o el asesor pedagógico de tu escuela.</p>
-        <ul class="coming">
-          <li>Derechos de impresión para todo el plantel</li>
-          <li>Cuadernos al por mayor a precio escolar</li>
-          <li>Guía del facilitador para el desarrollo profesional del personal</li>
-          <li>Se aceptan órdenes de compra</li>
-        </ul>
-        <div class="btns"><a class="btn solid" href="mailto:hello@teachkidsmeditation.com?subject=Licencia%20escolar">Haz una pregunta</a></div>
-      </div>
-      <div class="schools-photo"><img src="/img/photos/storytime.jpg" alt="Niños sentados en la alfombra de un salón, escuchando un cuento" loading="lazy" width="1200" height="900"></div>
-    </div>
-  </div>
-</section>
 
 <section class="wash" id="gift">
   <div class="wrap gift-row">
@@ -654,7 +643,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <details><summary>¿Necesito experiencia en meditación para enseñarlo?</summary><p>No. Cada práctica está impresa como un guion que puedes leer en voz alta. The Aware Educator es para los adultos que quieren construir primero una práctica propia, y eso suele hacer más fácil la enseñanza.</p></details>
       <details><summary>¿Para qué edades es?</summary><p>Mind Muscle está escrito para niños de 8 a 11 años, y la mayoría de los imprimibles sirven desde preescolar hasta secundaria. The Aware Educator es para adultos.</p></details>
       <details><summary>¿La atención plena sustituye la consejería o la terapia?</summary><p>No. Son herramientas cotidianas para la atención y la calma. Un niño que la está pasando mal merece el apoyo de un consejero escolar, un médico o un terapeuta con licencia.</p></details>
-      <details><summary>¿Puedo compartir los PDF con otros maestros?</summary><p>Una compra personal cubre un salón o un hogar. Las licencias para todo un grado, plantel o distrito llegan pronto.</p></details>
+      <details><summary>¿Puedo compartir los PDF con otros maestros?</summary><p>Una compra cubre un salón o un hogar. ¿Lo compartes con un colega? Las licencias adicionales tienen descuento en <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>.</p></details>
     </div>
   </div>
 </section>
@@ -686,5 +675,6 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
