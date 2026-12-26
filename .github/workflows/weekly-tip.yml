@@ -1,0 +1,21 @@
+name: Weekly tip email
+
+on:
+  schedule:
+    - cron: "7 14 * * 2,3"   # Tuesdays, 8:07 am Central (Wednesday only catches a missed Tuesday)
+  workflow_dispatch:
+
+concurrency: weekly-tip
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Schedule this week's email
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: python automation/newsletter/newsletter.py
