@@ -8,6 +8,12 @@
 <meta property="og:title" content="Teach Kids Meditation">
 <meta property="og:description" content="Simple, secular mindfulness for classrooms and homes.">
 <meta property="og:url" content="https://teachkidsmeditation.com">
+<meta property="og:image" content="https://teachkidsmeditation.com/img/share/en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teach Kids Meditation: small pauses, steady kids">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://teachkidsmeditation.com/">
 <link rel="alternate" hreflang="en" href="https://teachkidsmeditation.com/">
 <link rel="alternate" hreflang="es" href="https://teachkidsmeditation.com/es/">
 <link rel="alternate" hreflang="x-default" href="https://teachkidsmeditation.com/">
@@ -326,7 +332,7 @@ footer a{text-decoration:none;font-weight:600}
 <script>
 (function(){var n=document.querySelector('nav'),b=n.querySelector('.menu-btn');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
-n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
 <header class="hero" id="top">
@@ -408,7 +414,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="pr fade"><div class="dot" style="background:var(--mint)"></div><h3>Adult first</h3><p>Teachers practice too. Calm grown-ups are the most reliable lesson a child gets.</p></div>
     </div>
     <div class="moments">
-      <figure class="fade"><img src="img/photos/grass.jpg" alt="A child lying face down on a wide green lawn" loading="lazy" width="900" height="1125"><figcaption>Lying down counts.</figcaption></figure>
+      <figure class="fade"><img src="img/photos/grass.jpg" alt="A grown-up lying on their back on a wide green lawn, hands resting on their chest" loading="lazy" width="900" height="1125"><figcaption>Lying down counts.</figcaption></figure>
       <figure class="fade"><img src="img/photos/shore.jpg" alt="A boy sitting on a rock watching the waves" loading="lazy" width="900" height="1125"><figcaption>So does listening to waves.</figcaption></figure>
       <figure class="fade"><img src="img/photos/porch.jpg" alt="An adult sitting still on a wooden porch in morning light" loading="lazy" width="900" height="1125"><figcaption>Grown-ups go first.</figcaption></figure>
     </div>
@@ -657,11 +663,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   var orb=document.getElementById('orb'),cue=document.getElementById('cue'),hint=document.getElementById('hint');
   var timer=null,count=0,breaths=0;
   function step(){
+    if(breaths>=5){stop(true);return;}
     var inhale=orb.classList.toggle('in');
     cue.textContent=inhale?'in':'out';
-    if(!inhale){breaths++;}
-    if(breaths>=5){stop(true);return;}
     hint.textContent='Breath '+(breaths+1)+' of 5. Tap to stop.';
+    if(!inhale){breaths++;}
   }
   function start(){breaths=0;step();timer=setInterval(step,4000);}
   function stop(done){clearInterval(timer);timer=null;orb.classList.remove('in');cue.textContent=done?'nice':'tap';hint.textContent=done?'Five breaths. That is the whole practice.':'Try it now. Tap the circle and breathe with it.';}
