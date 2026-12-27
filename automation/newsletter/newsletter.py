@@ -1,14 +1,17 @@
 """Twice-a-week tips for teachers, counselors and parents, run by GitHub Actions.
 
 Everyone starts at week 1 on the first Tuesday after they sign up, then gets a
-Tuesday and a Friday email until the eight weeks run out. Kit's free plan has no
+Tuesday and a Friday email. Weeks 1 to 8 are written for teachers, counselors or
+parents. After that everybody shares the "bank" emails. Kit's free plan has no
 sequences, so on each sending day this works out which email each person is due,
 tags the people due the same email, and schedules a broadcast to that tag.
 
 The signup form tags people Teacher, Counselor or Parent. Subjects and previews
-live in emails.json, and bodies in emails/<audience>-<week>-<day>.html.
+live in emails.json, and bodies in emails/<audience>-<week>-<day>.html or
+emails/bank-<week>-<day>.html. Links in the bodies are names like {{cards}}, and
+links.json says where each name goes, so moving a product is a one-line change.
 """
-import json, os, sys, time
+import html, json, os, re, sys, time
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -53,6 +56,16 @@ def retag(tid, people):
         time.sleep(0.6)
 
 
+def body(key, links):
+    """The email's HTML with each {{name}} swapped for its address and a campaign tag."""
+    def fill(m):
+        address, _, spot = links[m[1]].partition("#")
+        address += f"?utm_source=newsletter&utm_medium=email&utm_campaign={key}"
+        return html.escape(address + (f"#{spot}" if spot else ""))
+    with open(os.path.join(HERE, "emails", f"{key}.html")) as f:
+        return re.sub(r"\{\{([\w-]+)\}\}", fill, f.read())
+
+
 def main():
     now = datetime.now(timezone.utc)
     day = send_day(now.astimezone(CENTRAL).date())
@@ -61,39 +74,49 @@ def main():
         return
     with open(os.path.join(HERE, "emails.json")) as f:
         emails = json.load(f)
+    with open(os.path.join(HERE, "links.json")) as f:
+        links = json.load(f)
     done = {b.get("description") for b in pages("/broadcasts", "broadcasts")}
 
+    due, joined = defaultdict(set), {}
     for audience, audience_tag in AUDIENCES.items():
-        due, finished = defaultdict(set), 0
         for s in pages(f"/tags/{audience_tag}/subscribers?status=active", "subscribers"):
-            n = step(local_date(s["tagged_at"]), day)
-            if n and f"{audience}-{n}" in emails:
-                due[f"{audience}-{n}"].add(s["id"])
-            elif n:
-                finished += 1
-        if finished:
-            print(f"::warning::{finished} {audience} have had all their emails. Time to write more.")
+            start = local_date(s["tagged_at"])
+            joined[s["id"]] = min(start, joined.get(s["id"], start))
+            key = f"{audience}-{step(start, day)}"
+            if key in emails:
+                due[key].add(s["id"])
 
-        for key, people in sorted(due.items()):
-            name = f"Tips {key} {day}"
-            if name in done:
-                print(f"{name}: already scheduled")
-                continue
-            print(f"{name}: {len(people)} people")
-            if DRY:
-                continue
-            tid = tag_id(f"tips-{key}")
-            retag(tid, people)
-            with open(os.path.join(HERE, "emails", f"{key}.html")) as f:
-                html = f.read()
-            send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
-            call("POST", "/broadcasts", {
-                "subject": emails[key]["subject"], "preview_text": emails[key]["preview"], "content": html,
-                "description": name, "public": False,
-                "published_at": send_at, "send_at": send_at, "email_address": None,
-                "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
-            })
-            print(f"{name}: scheduled for {send_at}")
+    # The bank is shared, so someone with two tags goes by their earliest and gets each email once.
+    last_week = max(key[5:7] for key in emails if key.startswith("bank-"))
+    finished = 0
+    for sid, start in joined.items():
+        n = step(start, day)
+        if n and f"bank-{n}" in emails:
+            due[f"bank-{n}"].add(sid)
+        elif n and n[:2] > last_week:
+            finished += 1
+    if finished:
+        print(f"::warning::{finished} people have had all their emails. Time to write more.")
+
+    for key, people in sorted(due.items()):
+        name = f"Tips {key} {day}"
+        if name in done:
+            print(f"{name}: already scheduled")
+            continue
+        print(f"{name}: {len(people)} people")
+        if DRY:
+            continue
+        tid = tag_id(f"tips-{key}")
+        retag(tid, people)
+        send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        call("POST", "/broadcasts", {
+            "subject": emails[key]["subject"], "preview_text": emails[key]["preview"], "content": body(key, links),
+            "description": name, "public": False,
+            "published_at": send_at, "send_at": send_at, "email_address": None,
+            "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
+        })
+        print(f"{name}: scheduled for {send_at}")
 
 
 if __name__ == "__main__":
