@@ -1,67 +1,99 @@
-"""Weekly tip email, run on Tuesday mornings by GitHub Actions.
+"""Twice-a-week tips for teachers, counselors and parents, run by GitHub Actions.
 
-Kit locks a broadcast's recipients when it is scheduled, so an email scheduled
-weeks ahead would miss everyone who signs up in between. This schedules each
-one the morning it goes out instead. The emails live in schedule.json and
-emails/. Only people who joined through the weekly tip signup (on or after
-SIGNUP_OPENED) get them; earlier signups were promised occasional news only.
+Everyone starts at week 1 on the first Tuesday after they sign up, then gets a
+Tuesday and a Friday email until the eight weeks run out. Kit's free plan has no
+sequences, so on each sending day this works out which email each person is due,
+tags the people due the same email, and schedules a broadcast to that tag.
+
+The signup form tags people Teacher, Counselor or Parent. Subjects and previews
+live in emails.json, and bodies in emails/<audience>-<week>-<day>.html.
 """
-import json, os, sys
+import json, os, sys, time
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from welcome import FORM_ID, call, pages, tag_id
+from welcome import call, pages, tag_id
 
-SIGNUP_OPENED = "2026-12-27"
-TAG = "weekly-tip"
+AUDIENCES = {"teachers": 27894277, "counselors": 27894288, "parents": 27894296}  # tags set by Kit form 10387690
+TUESDAY, FRIDAY = 1, 4
+CENTRAL = ZoneInfo("America/Chicago")
 DRY = "--dry-run" in sys.argv
 
 
-def due(schedule, today):
-    """The email dated today, or yesterday if Tuesday's run was missed."""
-    for e in schedule:
-        if 0 <= (today - date.fromisoformat(e["date"])).days <= 1:
-            return e
+def send_day(today):
+    """Today if it's a Tuesday or Friday, or yesterday to catch a missed run."""
+    for d in (today, today - timedelta(days=1)):
+        if d.weekday() in (TUESDAY, FRIDAY):
+            return d
+
+
+def step(joined, day):
+    """Which email someone is due on a sending day, like "03-fri". None before week 1."""
+    first = joined + timedelta(days=(TUESDAY - joined.weekday() - 1) % 7 + 1)
+    if day < first:
+        return None
+    return f"{(day - first).days // 7 + 1:02d}-{'tue' if day.weekday() == TUESDAY else 'fri'}"
+
+
+def local_date(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(CENTRAL).date()
+
+
+def retag(tid, people):
+    """Make the tag hold exactly these people. Past broadcasts keep their own recipients."""
+    have = {s["id"] for s in pages(f"/tags/{tid}/subscribers?status=all", "subscribers")}
+    for sid in have - people:
+        call("DELETE", f"/tags/{tid}/subscribers/{sid}")
+        time.sleep(0.6)  # Kit allows 120 requests a minute
+    for sid in people - have:
+        call("POST", f"/tags/{tid}/subscribers/{sid}", {})
+        time.sleep(0.6)
 
 
 def main():
     now = datetime.now(timezone.utc)
-    today = now.astimezone(ZoneInfo("America/Chicago")).date()
-    with open(os.path.join(HERE, "schedule.json")) as f:
-        schedule = json.load(f)
-    left = sum(e["date"] > today.isoformat() for e in schedule)
-    print(f"{left} emails left after today")
-    if left <= 2:
-        print("::warning::Two or fewer weekly tips left. Time to write more.")
-    email = due(schedule, today)
-    if not email:
-        print("Nothing due today")
+    day = send_day(now.astimezone(CENTRAL).date())
+    if not day:
+        print("Not a sending day")
         return
-    name = f"Weekly tip {email['date']}"
-    if any(b.get("description") == name for b in pages("/broadcasts", "broadcasts")):
-        print(f"{name}: already scheduled")
-        return
-    readers = [s for s in pages(f"/forms/{FORM_ID}/subscribers?status=active&added_after={SIGNUP_OPENED}",
-                                "subscribers")
-               if (s.get("added_at") or "")[:10] >= SIGNUP_OPENED]
-    print(f"{name}: {len(readers)} readers")
-    if not readers or DRY:
-        return
-    tid = tag_id(TAG)
-    for s in readers:
-        call("POST", f"/tags/{tid}/subscribers/{s['id']}", {})
-    with open(os.path.join(HERE, "emails", email["file"])) as f:
-        html = f.read()
-    send_at = (now + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    call("POST", "/broadcasts", {
-        "subject": email["subject"], "preview_text": email["preview"], "content": html,
-        "description": name, "public": False,
-        "published_at": send_at, "send_at": send_at, "email_address": None,
-        "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
-    })
-    print(f"{name}: scheduled for {send_at}")
+    with open(os.path.join(HERE, "emails.json")) as f:
+        emails = json.load(f)
+    done = {b.get("description") for b in pages("/broadcasts", "broadcasts")}
+
+    for audience, audience_tag in AUDIENCES.items():
+        due, finished = defaultdict(set), 0
+        for s in pages(f"/tags/{audience_tag}/subscribers?status=active", "subscribers"):
+            n = step(local_date(s["tagged_at"]), day)
+            if n and f"{audience}-{n}" in emails:
+                due[f"{audience}-{n}"].add(s["id"])
+            elif n:
+                finished += 1
+        if finished:
+            print(f"::warning::{finished} {audience} have had all their emails. Time to write more.")
+
+        for key, people in sorted(due.items()):
+            name = f"Tips {key} {day}"
+            if name in done:
+                print(f"{name}: already scheduled")
+                continue
+            print(f"{name}: {len(people)} people")
+            if DRY:
+                continue
+            tid = tag_id(f"tips-{key}")
+            retag(tid, people)
+            with open(os.path.join(HERE, "emails", f"{key}.html")) as f:
+                html = f.read()
+            send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            call("POST", "/broadcasts", {
+                "subject": emails[key]["subject"], "preview_text": emails[key]["preview"], "content": html,
+                "description": name, "public": False,
+                "published_at": send_at, "send_at": send_at, "email_address": None,
+                "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
+            })
+            print(f"{name}: scheduled for {send_at}")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-name: Weekly tip email
+name: Tuesday and Friday tips
 
 on:
   schedule:
-    - cron: "7 14 * * 2,3"   # Tuesdays, 8:07 am Central (Wednesday only catches a missed Tuesday)
+    - cron: "7 14 * * 2,3,5,6"   # Tuesdays and Fridays, 8:07 am Central (the day after only catches a missed run)
   workflow_dispatch:
 
-concurrency: weekly-tip
+concurrency: tips
 
 jobs:
   send:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Schedule this week's email
+      - name: Schedule today's emails
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
         run: python automation/newsletter/newsletter.py
