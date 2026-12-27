@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made to sit inside school websites. It loads nothing else, stores nothing and sends nothing. The next line makes the browser enforce that, so keep analytics, web fonts and outside files off this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Breathing circle | Teach Kids Meditation</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://teachkidsmeditation.com/breathing-circle/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbe9a6'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23b8e4cc'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%239fd3ec'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231d2433'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1d2433;--soft:#4a5468;--paper:#fffdf8;--s:max(150px,min(92vw,100vh - 92px,440px))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;background:var(--paper);color:var(--ink);font-family:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center}
+button{position:relative;width:var(--s);height:var(--s);flex:none;display:grid;place-items:center;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.rings{position:absolute;inset:0;transform:scale(.66);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+.in .rings{transform:scale(1);transition-duration:3s}
+.rings i{position:absolute;inset:0;border-radius:50%;background:#fbe9a6}
+.rings i:nth-child(2){inset:10%;background:#f8c9a8}
+.rings i:nth-child(3){inset:20%;background:#cfc8ee}
+.rings i:nth-child(4){inset:30%;background:#9fd3ec}
+.core{position:relative;width:34%;height:34%;padding:0 5%;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-weight:800;font-size:max(12px,calc(var(--s)*.056));line-height:1.15;box-shadow:0 6px 24px rgba(29,36,51,.12)}
+p{font-size:15px;line-height:1.4;color:var(--soft)}
+a{display:inline-block;padding:5px 8px;font-size:14px;font-weight:600;color:var(--soft)}
+a:focus-visible{outline:3px solid var(--ink);border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.rings,.in .rings{transform:scale(.9);transition:opacity 1s}.rings{opacity:.5}.in .rings{opacity:1}}
+</style>
+</head>
+<body>
+<button id="orb" type="button" aria-label="Start five slow breaths"><span class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="core" id="cue" aria-hidden="true">Start</span></button>
+<p id="count">Press the circle for five slow breaths.</p>
+<div class="sr" id="say" aria-live="polite"></div>
+<a href="https://teachkidsmeditation.com/" target="_blank" rel="noopener">From teachkidsmeditation.com</a>
+<script>
+(function(){
+  var orb=document.getElementById('orb'),cue=document.getElementById('cue'),count=document.getElementById('count'),say=document.getElementById('say'),t=null,n=0;
+  function show(c){cue.textContent=c;say.textContent=c;}
+  function stop(msg){clearTimeout(t);t=null;orb.classList.remove('in');cue.textContent='Again';count.textContent=msg;say.textContent=msg;orb.setAttribute('aria-label','Start five slow breaths');}
+  function breathe(){
+    if(n===5){stop('That was five. How do you feel?');return;}
+    n++;orb.classList.add('in');show('Breathe in');count.textContent='Breath # of 5. Press to stop.'.replace('#',n);
+    t=setTimeout(function(){orb.classList.remove('in');show('Breathe out');t=setTimeout(breathe,4000);},3000);
+  }
+  orb.addEventListener('click',function(){
+    if(t){stop('Stopped. Start again any time.');return;}
+    n=0;orb.setAttribute('aria-label','Stop the breathing circle');breathe();
+  });
+})();
+</script>
+</body>
+</html>
