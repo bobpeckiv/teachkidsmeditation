@@ -1,0 +1,194 @@
+{
+ "teachers-01-tue": {
+  "subject": "12:40 p.m.",
+  "preview": "You know exactly what the hallway sounds like."
+ },
+ "teachers-01-fri": {
+  "subject": "The room after they leave",
+  "preview": "One minute, before you pick up a single pencil."
+ },
+ "teachers-02-tue": {
+  "subject": "The first sixty seconds",
+  "preview": "Before attendance, before the lunch count."
+ },
+ "teachers-02-fri": {
+  "subject": "Before you start the car",
+  "preview": "Three breaths in the parking lot."
+ },
+ "teachers-03-tue": {
+  "subject": "“Fine.”",
+  "preview": "A better question for the start of the day."
+ },
+ "teachers-03-fri": {
+  "subject": "For Sunday night",
+  "preview": "Save this one for about 8 p.m."
+ },
+ "teachers-04-tue": {
+  "subject": "The pencil that won’t stop tapping",
+  "preview": "Something you can do without saying a word."
+ },
+ "teachers-04-fri": {
+  "subject": "Three things that went okay",
+  "preview": "They don’t have to be big."
+ },
+ "teachers-05-tue": {
+  "subject": "Where do they go?",
+  "preview": "When the feeling gets big and there’s nowhere to put it."
+ },
+ "teachers-05-fri": {
+  "subject": "Two minutes of setup for Monday",
+  "preview": "Open one tab before you go."
+ },
+ "teachers-06-tue": {
+  "subject": "2:15",
+  "preview": "The clock says 2:15. Their legs say recess."
+ },
+ "teachers-06-fri": {
+  "subject": "Hum in an empty room",
+  "preview": "Check the hallway first."
+ },
+ "teachers-07-tue": {
+  "subject": "Let a kid run it",
+  "preview": "One less thing for you to do at 8 a.m."
+ },
+ "teachers-07-fri": {
+  "subject": "This one’s about you",
+  "preview": "What happened when 113 teachers tried it."
+ },
+ "teachers-08-tue": {
+  "subject": "They’re watching you do it",
+  "preview": "The lesson nobody writes on the board."
+ },
+ "teachers-08-fri": {
+  "subject": "Hold up your hand",
+  "preview": "One to try on yourself, then teach on Monday."
+ },
+ "counselors-01-tue": {
+  "subject": "“I couldn’t stop thinking”",
+  "preview": "What to say when a kid tells you they did it wrong."
+ },
+ "counselors-01-fri": {
+  "subject": "The kid in your doorway",
+  "preview": "For when “what happened?” is too big a question."
+ },
+ "counselors-02-tue": {
+  "subject": "“What would help?”",
+  "preview": "Why they shrug, and what to ask instead."
+ },
+ "counselors-02-fri": {
+  "subject": "Between one kid and the next",
+  "preview": "Before you open the door again."
+ },
+ "counselors-03-tue": {
+  "subject": "The kid who won’t ask",
+  "preview": "They needed a break an hour ago. Nobody knew."
+ },
+ "counselors-03-fri": {
+  "subject": "A quiet way to be mad",
+  "preview": "Hissing is allowed in this one."
+ },
+ "counselors-04-tue": {
+  "subject": "Color first, talk later",
+  "preview": "For the ones who go quiet when you look at them."
+ },
+ "counselors-04-fri": {
+  "subject": "The walk back to class",
+  "preview": "A quiet hum for a long hallway."
+ },
+ "counselors-05-tue": {
+  "subject": "“Where do you feel it?”",
+  "preview": "When they don’t have a word for it yet."
+ },
+ "counselors-05-fri": {
+  "subject": "For your littlest ones",
+  "preview": "No reading, no counting, about a minute."
+ },
+ "counselors-06-tue": {
+  "subject": "What to send home",
+  "preview": "One sentence beats a handout."
+ },
+ "counselors-06-fri": {
+  "subject": "Something to forward",
+  "preview": "For the teacher who keeps asking what they can do."
+ },
+ "counselors-07-tue": {
+  "subject": "Teach it on a boring day",
+  "preview": "The worst time to learn a new skill."
+ },
+ "counselors-07-fri": {
+  "subject": "The four-step calm corner",
+  "preview": "A free guide for the next person who asks."
+ },
+ "counselors-08-tue": {
+  "subject": "A beanbag and good intentions",
+  "preview": "What a corner needs besides a place to sit."
+ },
+ "counselors-08-fri": {
+  "subject": "En español",
+  "preview": "The same practices, for more of your families."
+ },
+ "parents-01-tue": {
+  "subject": "One more drink of water",
+  "preview": "For the part of bedtime that never ends."
+ },
+ "parents-01-fri": {
+  "subject": "Give a stuffed animal a ride",
+  "preview": "Two minutes on the living room floor."
+ },
+ "parents-02-tue": {
+  "subject": "One shoe",
+  "preview": "It’s 7:41 and there is only one shoe."
+ },
+ "parents-02-fri": {
+  "subject": "The quietest sound outside",
+  "preview": "One minute, wherever you happen to be."
+ },
+ "parents-03-tue": {
+  "subject": "“How was school?” “Fine.”",
+  "preview": "A question that gets a better answer."
+ },
+ "parents-03-fri": {
+  "subject": "Hum in the car",
+  "preview": "For whoever is buzzing in the back seat."
+ },
+ "parents-04-tue": {
+  "subject": "The food is taking forever",
+  "preview": "Something for the table that isn’t your phone."
+ },
+ "parents-04-fri": {
+  "subject": "Five things in the checkout line",
+  "preview": "A game with no pieces to lose."
+ },
+ "parents-05-tue": {
+  "subject": "A spot that isn’t time-out",
+  "preview": "Ten minutes, one corner of the bedroom."
+ },
+ "parents-05-fri": {
+  "subject": "Send somebody a kind wish",
+  "preview": "It takes a minute and you don’t need a stamp."
+ },
+ "parents-06-tue": {
+  "subject": "It’s been raining for three days",
+  "preview": "For when the couch has become a trampoline."
+ },
+ "parents-06-fri": {
+  "subject": "Be a sleepy bear",
+  "preview": "The slowest breath we know."
+ },
+ "parents-07-tue": {
+  "subject": "You yelled",
+  "preview": "It happens in every house. Here’s the next part."
+ },
+ "parents-07-fri": {
+  "subject": "Cool the cocoa",
+  "preview": "The breathing practice that comes with a snack."
+ },
+ "parents-08-tue": {
+  "subject": "“Five more minutes”",
+  "preview": "What to say when the tablet goes off."
+ },
+ "parents-08-fri": {
+  "subject": "Let your kid be the teacher",
+  "preview": "Your only job is to do what you’re told."
+ }
+}
