@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classroom Timers for Kids: 1 to 5 Quiet Minutes, Free | Teach Kids Meditation</title>
-<meta name="description" content="Free classroom timers from 1 to 5 minutes. A rainy sky clears a little with each slow breath. No talking, no ads and no sign-up. Works full screen on a classroom board.">
+<title>Classroom Timers for Kids: 1 to 20 Quiet Minutes, Free | Teach Kids Meditation</title>
+<meta name="description" content="Free weather timers from 1 to 20 minutes for breathing, clean-up, quiet reading and tests. No talking, no ads and no sign-up. Works full screen on a classroom board.">
 <meta property="og:title" content="Classroom timers with a breath built in">
-<meta property="og:description" content="One to five quiet minutes. A rainy sky clears a little with each slow breath. Free, no sign-up.">
+<meta property="og:description" content="Rain for breathing, wind for clean-up, snow for quiet reading and fog for tests. One to twenty minutes. Free, no sign-up.">
 <meta property="og:url" content="https://teachkidsmeditation.com/timers/">
 <meta property="og:image" content="https://teachkidsmeditation.com/img/share/timers.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Classroom timers, 1 to 5 minutes: a white cloud in front of the sun over green hills and flowers">
+<meta property="og:image:alt" content="Classroom timers, 1 to 20 minutes: a white cloud in front of the sun over green hills and flowers">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://teachkidsmeditation.com/timers/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,9 +149,15 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .good span{margin-top:auto;padding-top:10px;font-weight:800;font-size:15px}
 .steps a{color:var(--ink);font-weight:600}
 
-.shero{padding:44px 0 64px}
+.shero{padding:32px 0 64px}
 .shero h1{margin:10px 0 14px}
-.picks{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 0;max-width:760px}
+.kind{font:inherit;font-size:15px;line-height:1.3;text-align:left;color:var(--ink);background:var(--paper);border:2px solid var(--hair);border-radius:16px;padding:10px 16px;cursor:pointer}
+.kind b{font-size:17px;margin-right:4px;font-weight:800;letter-spacing:-.01em}
+.kind[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:700px){.kinds{grid-template-columns:1fr 1fr}.kind b{display:block}}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.pick[hidden]{display:none}
 .pick{font:inherit;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:11px 20px;cursor:pointer}
 .pick[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .stage{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;scroll-margin:84px 0 18px;background:#bcc4d0;box-shadow:0 18px 50px rgba(29,36,51,.14)}
@@ -168,7 +174,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .stage[data-state="running"] .bar:focus-within:has(:focus-visible){opacity:1}
 .bar button{font:inherit;font-weight:700;font-size:15px;line-height:1.2;color:var(--ink);background:rgba(255,253,248,.94);border:0;border-radius:999px;padding:12px 18px;cursor:pointer}
 .stage[data-state="running"]:not(.awake){cursor:none}
-.pick:focus-visible,.play:focus-visible,.bar button:focus-visible,.when button:focus-visible{outline:3px solid #2f6fb0;outline-offset:3px}
+.pick:focus-visible,.kind:focus-visible,.play:focus-visible,.bar button:focus-visible,.when button:focus-visible{outline:3px solid #2f6fb0;outline-offset:3px}
 .under{margin-top:18px;font-size:16px;color:var(--ink-soft);max-width:52em}
 .under a{color:var(--ink);font-weight:600}
 .said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -176,6 +182,8 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(max-width:1000px){.when{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.when{grid-template-columns:1fr}}
 .when li{display:flex;flex-direction:column;border-radius:var(--r);padding:24px 22px}
+@media(min-width:1001px){.when.three{grid-template-columns:repeat(3,1fr)}}
+.more{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.15;margin:56px 0 10px}
 .when b{font-size:26px;letter-spacing:-.03em;line-height:1.1}
 .when p{font-size:16px;line-height:1.5;margin:10px 0 18px}
 .when button{margin-top:auto;align-self:flex-start;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;cursor:pointer}
@@ -214,13 +222,22 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <div class="eyebrow">Free classroom timers</div>
     <h1>A timer with <em>a breath built in.</em></h1>
-    <p class="lede">A rainy sky clears a little with every slow breath. Pick a length, press start, and let the room settle.</p>
+    <p class="lede">The rain clears a little with every slow breath. For the rest of the day there's wind for clean-up, snow for quiet reading and fog for tests.</p>
+    <div class="kinds" role="group" aria-label="What the timer is for">
+      <button class="kind" type="button" data-look="rain" aria-pressed="true"><b>Breathe</b> Rain</button>
+      <button class="kind" type="button" data-look="cleanup" aria-pressed="false"><b>Clean up</b> Wind</button>
+      <button class="kind" type="button" data-look="reading" aria-pressed="false"><b>Read</b> Snow</button>
+      <button class="kind" type="button" data-look="test" aria-pressed="false"><b>Take a test</b> Fog</button>
+    </div>
     <div class="picks" role="group" aria-label="Timer length">
       <button class="pick" type="button" data-min="1" aria-pressed="true">1 minute</button>
       <button class="pick" type="button" data-min="2" aria-pressed="false">2 minutes</button>
       <button class="pick" type="button" data-min="3" aria-pressed="false">3 minutes</button>
       <button class="pick" type="button" data-min="4" aria-pressed="false">4 minutes</button>
       <button class="pick" type="button" data-min="5" aria-pressed="false">5 minutes</button>
+      <button class="pick" type="button" data-min="10" aria-pressed="false" hidden>10 minutes</button>
+      <button class="pick" type="button" data-min="15" aria-pressed="false" hidden>15 minutes</button>
+      <button class="pick" type="button" data-min="20" aria-pressed="false" hidden>20 minutes</button>
     </div>
     <div class="stage awake" id="stage" data-state="ready">
       <canvas id="sky" width="1280" height="720" role="img" aria-label="A gray, rainy sky over green hills. A cloud grows as you breathe in and drifts away as you breathe out, until the sky is blue."></canvas>
@@ -233,7 +250,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       </div>
       <p class="said" id="said" role="status"></p>
     </div>
-    <p class="under">The timers play right here on the page, with no ads and no sign-up. There's no talking, just a soft bell at each end and a quiet hum with each breath. Prefer a video? Look for Moment to Arrive on <a href="https://www.youtube.com/@teachkidsmeditation5421" target="_blank" rel="noopener">our YouTube channel</a>.</p>
+    <p class="under">The timers play right here on the page, with no ads and no sign-up. There's no talking, just a soft bell at each end. The rain timers add a quiet hum with each breath, and the others stay silent in between. Prefer a video? Look for Moment to Arrive on <a href="https://www.youtube.com/@teachkidsmeditation5421" target="_blank" rel="noopener">our YouTube channel</a>.</p>
     <noscript><p class="under">The timers need JavaScript turned on.</p></noscript>
   </div>
 </header>
@@ -242,13 +259,20 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <div class="eyebrow fade">Which one?</div>
     <h2 class="fade">Match the minutes to the moment.</h2>
-    <p class="sub fade">These are our suggestions, so use whichever fits your day. If your class is new to this, start with one minute.</p>
+    <p class="sub fade">These are our suggestions, so use whichever fits your day. The rain timers have the breathing. If your class is new to it, start with one minute.</p>
     <ul class="when">
-      <li class="fade" style="background:var(--butter)"><b>1 minute</b><p>Before a test, or when the room needs to land.</p><button type="button" data-min="1" data-jump aria-label="Choose the 1 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--peach)"><b>2 minutes</b><p>Coming in from recess, or switching subjects.</p><button type="button" data-min="2" data-jump aria-label="Choose the 2 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--lilac)"><b>3 minutes</b><p>The start of the day, or a reset after lunch.</p><button type="button" data-min="3" data-jump aria-label="Choose the 3 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--sky)"><b>4 minutes</b><p>Morning arrival, or a visit to the calm corner.</p><button type="button" data-min="4" data-jump aria-label="Choose the 4 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--mint)"><b>5 minutes</b><p>Morning meeting, quiet time, or the end of the day.</p><button type="button" data-min="5" data-jump aria-label="Choose the 5 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--butter)"><b>1 minute</b><p>Before a test, or when the room needs to land.</p><button type="button" data-look="rain" data-min="1" data-jump aria-label="Choose the 1 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--peach)"><b>2 minutes</b><p>Coming in from recess, or switching subjects.</p><button type="button" data-look="rain" data-min="2" data-jump aria-label="Choose the 2 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--lilac)"><b>3 minutes</b><p>The start of the day, or a reset after lunch.</p><button type="button" data-look="rain" data-min="3" data-jump aria-label="Choose the 3 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--sky)"><b>4 minutes</b><p>Morning arrival, or a visit to the calm corner.</p><button type="button" data-look="rain" data-min="4" data-jump aria-label="Choose the 4 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--mint)"><b>5 minutes</b><p>Morning meeting, quiet time, or the end of the day.</p><button type="button" data-look="rain" data-min="5" data-jump aria-label="Choose the 5 minute timer">Choose this one</button></li>
+    </ul>
+    <h3 class="more fade">And three for getting things done.</h3>
+    <p class="sub fade">These have a big clock and no breathing to follow. Kids can see how much is left from the weather alone.</p>
+    <ul class="when three">
+      <li class="fade" style="background:var(--peach)"><b>Wind, for clean-up</b><p>Leaves blow off the hills until the last one is gone. Two, five or ten minutes.</p><button type="button" data-look="cleanup" data-min="5" data-jump aria-label="Choose the 5 minute clean-up timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--sky)"><b>Snow, for quiet reading</b><p>The hills turn white while a snowman slowly grows. Two to twenty minutes.</p><button type="button" data-look="reading" data-min="10" data-jump aria-label="Choose the 10 minute quiet reading timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--lilac)"><b>Fog, for tests</b><p>The fog lifts to show trees, then mountains, then the sun. It barely moves, so it's easy to ignore. Two to twenty minutes.</p><button type="button" data-look="test" data-min="10" data-jump aria-label="Choose the 10 minute test timer">Choose this one</button></li>
     </ul>
   </div>
 </section>
@@ -287,8 +311,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Good to know.</h2>
     <div class="faq fade">
       <details><summary>How do I put it on the classroom board?</summary><p>Open this page on the computer connected to your board, press Start, then press Full screen. The buttons fade away while it runs. Move the mouse or tap the screen to bring them back.</p></details>
-      <details><summary>Can I bookmark one length?</summary><p>Yes. Choose a length, then bookmark the page. It will open to that timer next time.</p></details>
-      <details><summary>How fast is the breathing?</summary><p>In for four seconds and out for six, so six breaths a minute. Kids can breathe faster if that feels better. The cloud is an invitation, and nobody has to keep up.</p></details>
+      <details><summary>Can I bookmark one length?</summary><p>Yes. Choose the weather and the length, then bookmark the page. It will open to that timer next time.</p></details>
+      <details><summary>How fast is the breathing?</summary><p>In the rain timers, it's in for four seconds and out for six, so six breaths a minute. Kids can breathe faster if that feels better. The cloud is an invitation, and nobody has to keep up.</p></details>
       <details><summary>Can I turn off the sound?</summary><p>Yes. Press "Sound on" to switch it off. The words and the clock on the screen carry the whole thing.</p></details>
       <details><summary>What if a child gets dizzy or doesn't like it?</summary><p>Ask them to stop and breathe normally. They can watch the clouds, look around the room or draw instead. For any health condition, their family should talk with their health care provider first.</p></details>
       <details><summary>What does "the blue sky was there all along" mean?</summary><p>It's a picture for feelings. Clouds and rain come through, and the sky is still there behind them. You can say that to the class, or just let them look.</p></details>
@@ -296,6 +320,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
+<script src="/timers/weather.js" defer></script>
 <script src="/timers/timer.js" defer></script>
 
 <footer>
