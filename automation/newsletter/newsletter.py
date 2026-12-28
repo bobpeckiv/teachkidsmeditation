@@ -10,6 +10,9 @@ The signup form tags people Teacher, Counselor or Parent. Subjects and previews
 live in emails.json, and bodies in emails/<audience>-<week>-<day>.html or
 emails/bank-<week>-<day>.html. Links in the bodies are names like {{cards}}, and
 links.json says where each name goes, so moving a product is a one-line change.
+
+One-time emails for a special date are in specials.json. Each goes out on its date
+as an extra, on top of the weekly ones, to everybody with that audience's tag.
 """
 import html, json, os, re, sys, time
 from collections import defaultdict
@@ -66,17 +69,56 @@ def body(key, links):
         return re.sub(r"\{\{([\w-]+)\}\}", fill, f.read())
 
 
-def main():
-    now = datetime.now(timezone.utc)
-    day = send_day(now.astimezone(CENTRAL).date())
-    if not day:
-        print("Not a sending day")
+def schedule(name, key, email, people, links):
+    """Schedule one email to these people, 15 minutes from now."""
+    print(f"{name}: {len(people)} people")
+    if DRY or not people:
         return
+    tid = tag_id(f"tips-{key}")
+    retag(tid, people)
+    send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    call("POST", "/broadcasts", {
+        "subject": email["subject"], "preview_text": email["preview"], "content": body(key, links),
+        "description": name, "public": False,
+        "published_at": send_at, "send_at": send_at, "email_address": None,
+        "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
+    })
+    print(f"{name}: scheduled for {send_at}")
+
+
+def specials(today, done, links):
+    """One-time emails due today, or up to three days ago to catch a missed run.
+
+    Someone with two tags gets only the first one listed for that date."""
+    with open(os.path.join(HERE, "specials.json")) as f:
+        listed = json.load(f)
+    had = defaultdict(set)
+    for email in listed:
+        if not timedelta(0) <= today - date.fromisoformat(email["date"]) <= timedelta(days=3):
+            continue
+        tag = AUDIENCES[email["audience"]]
+        people = {s["id"] for s in pages(f"/tags/{tag}/subscribers?status=active", "subscribers")} - had[email["date"]]
+        had[email["date"]] |= people
+        name = f"Special {email['key']} {email['date']}"
+        if name in done:
+            print(f"{name}: already scheduled")
+        else:
+            schedule(name, email["key"], email, people, links)
+
+
+def main():
+    today = datetime.now(timezone.utc).astimezone(CENTRAL).date()
     with open(os.path.join(HERE, "emails.json")) as f:
         emails = json.load(f)
     with open(os.path.join(HERE, "links.json")) as f:
         links = json.load(f)
     done = {b.get("description") for b in pages("/broadcasts", "broadcasts")}
+
+    specials(today, done, links)
+    day = send_day(today)
+    if not day:
+        print("Not a day for the weekly emails")
+        return
 
     due, joined = defaultdict(set), {}
     for audience, audience_tag in AUDIENCES.items():
@@ -104,19 +146,7 @@ def main():
         if name in done:
             print(f"{name}: already scheduled")
             continue
-        print(f"{name}: {len(people)} people")
-        if DRY:
-            continue
-        tid = tag_id(f"tips-{key}")
-        retag(tid, people)
-        send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        call("POST", "/broadcasts", {
-            "subject": emails[key]["subject"], "preview_text": emails[key]["preview"], "content": body(key, links),
-            "description": name, "public": False,
-            "published_at": send_at, "send_at": send_at, "email_address": None,
-            "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
-        })
-        print(f"{name}: scheduled for {send_at}")
+        schedule(name, key, emails[key], people, links)
 
 
 if __name__ == "__main__":
