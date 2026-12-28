@@ -80,6 +80,10 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chip{font-size:14.5px;font-weight:700;padding:9px 15px;border-radius:999px;background:rgba(255,253,248,.85);border:1.5px solid transparent}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#kinds{flex-basis:100%}#kinds[hidden]{display:none}#kinds .chip{font-size:13.5px;padding:8px 13px;background:transparent;border-color:rgba(29,36,51,.35)}#kinds .chip[aria-pressed=true]{background:rgba(255,253,248,.95);color:var(--ink);border-color:var(--ink)}
+@media(max-width:520px){.row{gap:8px}.row .setlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pbot{gap:11px}.chips{gap:5px}.chip{font-size:13px;padding:9px 10px}#kinds .chip{font-size:13px;padding:8px 11px}}
+@media(max-height:820px){.viz{width:min(68vw,36vh,420px)}}
+@media(max-height:700px){.viz{width:min(60vw,30vh)}.stage{gap:10px}.hint{min-height:0}}
 .setlabel{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-right:2px}
 .steps{display:grid;gap:10px;width:min(520px,100%)}
 .step{display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:10px 16px;opacity:.38;transition:opacity .3s,transform .3s}
@@ -111,7 +115,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <h1>Elige una.<br>Pruébala un minuto.</h1>
   <p class="lede">Respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Toca empezar y sigue el ritmo, a solas o con toda la clase.</p>
   <div class="grid" id="grid"></div>
-  <p class="note">Es gratis. Sin registro, sin anuncios, y no se guarda ni se envía nada. Los sonidos se crean en tu navegador, así que sigue funcionando aunque se caiga la conexión. Estas prácticas son educativas y no sustituyen la atención médica o psicológica. ¿Las quieres en la pared? Mira la <a href="/calmcorner/">guía del rincón de la calma</a> (en inglés).</p>
+  <p class="note">Es gratis. Sin registro, sin anuncios, y no se guarda ni se envía nada. Si se cae la conexión, sigue funcionando, con una versión más sencilla de los sonidos que no hayan cargado. Estas prácticas son educativas y no sustituyen la atención médica o psicológica. ¿Las quieres en la pared? Mira la <a href="/calmcorner/">guía del rincón de la calma</a> (en inglés).</p>
 </main>
 
 <section id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -134,7 +138,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
       <span class="setlabel" id="lenlabel">Duración</span><div class="chips" id="lens"></div>
     </div>
     <div class="row" id="soundrow">
-      <span class="setlabel">Sonido</span><div class="chips" id="sounds"></div>
+      <span class="setlabel">Sonido</span><div class="chips" id="sounds"></div><div class="chips" id="kinds" role="group" aria-label="Tipo de sonido"></div>
     </div>
     <div class="row">
       <button class="btn" id="go">Empezar</button>
@@ -171,7 +175,7 @@ var EX=[
  {id:'quiet',name:'Temporizador tranquilo',tile:'mint',rings:['mint','butter','sky'],blurb:'Una campana para empezar y otra para terminar. Entre las dos: siéntate, descansa o lee.',len:'De 1 a 10 minutos',kind:'timer',lens:[1,3,5,10]}
 ];
 
-/* ---------- audio (all synthesized) ---------- */
+/* ---------- audio: rain, ocean and wind are recordings in /app/sounds/; bells and tones are synthesized ---------- */
 var ac=null,master=null,bed=null,bedGain=null,muted=false,sound='rain';
 try{sound=localStorage.getItem('tkm-sound')||'rain';muted=localStorage.getItem('tkm-muted')==='1';}catch(e){}
 function audio(){
@@ -187,6 +191,17 @@ function noiseBuf(type){
     else d[i]=w;}
   return b;
 }
+// Which version of each sound this person picked last. The first one is the default.
+var kind={};
+function kindOf(s){return kind[s]||(kind[s]=(function(){var k=null;try{k=localStorage.getItem('tkm-kind-'+s);}catch(e){} return KINDS[s].some(function(x){return x[0]===k;})?k:KINDS[s][0][0];})());}
+// Each recording is a 40 second loop with a little extra at the end, so LOOP_IN to LOOP_IN+40 repeats without a gap.
+var LOOP_IN=0.1,LOOP_LEN=40,files={},decoded={name:'',buf:null};
+function fetchSound(n){return files[n]||(files[n]=fetch('../sounds/'+n+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).catch(function(e){delete files[n];throw e;}));}
+function preload(){if(sound!=='off'&&sound!=='tone'&&window.fetch)fetchSound(sound+'-'+kindOf(sound)).catch(function(){});}
+function recording(n){
+  if(decoded.name===n)return Promise.resolve(decoded.buf);
+  return fetchSound(n).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no);});}).then(function(b){decoded={name:n,buf:b};return b;});
+}
 function stopBed(){
   if(!bed)return;var g=bedGain,nodes=bed,t=ac.currentTime;
   try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+0.8);}catch(e){}
@@ -195,13 +210,22 @@ function stopBed(){
 }
 function startBed(){
   if(!audio())return;stopBed();if(sound==='off')return;
+  if(sound==='tone'||!window.fetch){synthBed();return;}
+  var g=ac.createGain(),nodes=[g];g.gain.value=0;g.connect(master);bed=nodes;bedGain=g;
+  recording(sound+'-'+kindOf(sound)).then(function(b){
+    if(bed!==nodes||state==='pause')return;
+    var s=ac.createBufferSource(),t=ac.currentTime;s.buffer=b;s.loop=true;s.loopStart=LOOP_IN;s.loopEnd=LOOP_IN+LOOP_LEN;s.connect(g);s.start(0,LOOP_IN);nodes.push(s);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+2);
+  }).catch(function(){if(bed===nodes&&state!=='pause'){stopBed();synthBed();}});
+}
+// The soft tones, and a stand-in for a recording that can't load, such as when the connection drops.
+function synthBed(){
   var t=ac.currentTime,g=ac.createGain();g.gain.value=0;g.connect(master);var nodes=[g];
   function src(type){var s=ac.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;nodes.push(s);return s;}
   var target=0.2;
   if(sound==='rain'){
-    var s=src('white'),hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1200;
-    var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;s.connect(hp);hp.connect(lp);lp.connect(g);s.start();
-    var s2=src('brown'),g2=ac.createGain();g2.gain.value=0.5;s2.connect(g2);g2.connect(g);s2.start();nodes.push(hp,lp,g2);target=0.16;
+    var s=src('pink'),hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=150;
+    var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;s.connect(hp);hp.connect(lp);lp.connect(g);s.start();nodes.push(hp,lp);target=0.4;
   }else if(sound==='ocean'){
     var o=src('brown'),lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=700;var wg=ac.createGain();wg.gain.value=0.55;
     var lfo=ac.createOscillator();lfo.frequency.value=0.085;var lg=ac.createGain();lg.gain.value=0.42;lfo.connect(lg);lg.connect(wg.gain);
@@ -213,7 +237,7 @@ function startBed(){
     var wg2=ac.createGain();wg2.gain.value=0.7;var l2=ac.createOscillator();l2.frequency.value=0.11;var lg3=ac.createGain();lg3.gain.value=0.25;l2.connect(lg3);lg3.connect(wg2.gain);
     p.connect(bp);bp.connect(wg2);wg2.connect(g);p.start();l.start();l2.start();nodes.push(bp,l,lgg,wg2,l2,lg3);target=0.5;
   }else if(sound==='tone'){
-    [[174.6,0.5],[261.6,0.3],[349.2,0.14]].forEach(function(f,i){var os=ac.createOscillator();os.type='sine';os.frequency.value=f[0];os.detune.value=i*3;
+    ({warm:[[174.6,0.5],[261.6,0.3],[349.2,0.14]],low:[[130.8,0.62],[196,0.34],[261.6,0.1]],high:[[293.7,0.3],[440,0.18],[587.3,0.07]]})[kindOf('tone')].forEach(function(f,i){var os=ac.createOscillator();os.type='sine';os.frequency.value=f[0];os.detune.value=i*3;
       var og=ac.createGain();og.gain.value=f[1];var tr=ac.createOscillator();tr.frequency.value=0.07+i*0.03;var tg=ac.createGain();tg.gain.value=f[1]*0.35;tr.connect(tg);tg.connect(og.gain);
       os.connect(og);og.connect(g);os.start();tr.start();nodes.push(os,og,tr,tg);});target=0.11;
   }
@@ -251,10 +275,16 @@ EX.forEach(function(x){
 
 var cur=null,state='idle',mins=1,raf=0,t0=0,paused=0,pauseAt=0,lastPhase=-1,lastRound=-1,stepI=0,wake=null,lastFocus=null;
 var SOUNDS=[['rain','Lluvia'],['ocean','Mar'],['wind','Viento'],['tone','Tono suave'],['off','Solo campanas']];
+var KINDS={rain:[['window','Ventana'],['drops','Gotas'],['puddles','Charcos']],ocean:[['night','De noche'],['bubbles','Burbujas'],['pebbles','Piedritas']],
+  wind:[['garden','Jardín'],['field','Campo abierto'],['grass','Pasto alto']],tone:[['warm','Cálido'],['low','Grave'],['high','Agudo']]};
 
 function chips(el,items,val,cb){
   el.innerHTML='';items.forEach(function(it){var c=document.createElement('button');c.className='chip';c.textContent=it[1];c.setAttribute('aria-pressed',String(it[0]===val));
     c.addEventListener('click',function(){[].forEach.call(el.children,function(k){k.setAttribute('aria-pressed','false');});c.setAttribute('aria-pressed','true');cb(it[0]);});el.appendChild(c);});
+}
+function kindChips(){
+  var el=$('kinds');el.hidden=sound==='off';if(el.hidden){el.innerHTML='';return;}
+  chips(el,KINDS[sound],kindOf(sound),function(v){kind[sound]=v;try{localStorage.setItem('tkm-kind-'+sound,v);}catch(e){} preload();if(state==='run')startBed();});
 }
 function ringsHTML(x){var r=x.rings;return '<div class="rings" id="rings"><i style="width:100%;height:100%;background:'+C[r[0]]+'"></i><i style="width:72%;height:72%;background:'+C[r[1]]+'"></i><i style="width:45%;height:45%;background:'+C[r[2]]+'"></i><i style="width:19%;height:19%;background:'+C.paper+'"></i><i style="width:6%;height:6%;background:'+C.ink+'"></i></div>';}
 function muteIcon(){
@@ -279,7 +309,7 @@ function open(x){
   var lens=x.lens||[1,3,5];mins=lens[0];
   $('setrow').hidden=!!(x.fixed||x.kind==='steps');
   chips($('lens'),lens.map(function(m){return [m,m+' min'];}),mins,function(v){mins=v;});
-  chips($('sounds'),SOUNDS,sound,function(v){sound=v;try{localStorage.setItem('tkm-sound',v);}catch(e){} if(state==='run')startBed();});
+  chips($('sounds'),SOUNDS,sound,function(v){sound=v;try{localStorage.setItem('tkm-sound',v);}catch(e){} kindChips();preload();if(state==='run')startBed();});kindChips();preload();
   muteIcon();reset();player.classList.add('on');document.body.style.overflow='hidden';go.focus();
 }
 function reset(){
