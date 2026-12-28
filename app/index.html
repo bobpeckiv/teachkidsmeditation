@@ -80,6 +80,10 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chip{font-size:14.5px;font-weight:700;padding:9px 15px;border-radius:999px;background:rgba(255,253,248,.85);border:1.5px solid transparent}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#kinds{flex-basis:100%}#kinds[hidden]{display:none}#kinds .chip{font-size:13.5px;padding:8px 13px;background:transparent;border-color:rgba(29,36,51,.35)}#kinds .chip[aria-pressed=true]{background:rgba(255,253,248,.95);color:var(--ink);border-color:var(--ink)}
+@media(max-width:520px){.row{gap:8px}.row .setlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pbot{gap:11px}.chips{gap:5px}.chip{font-size:13px;padding:9px 10px}#kinds .chip{font-size:13px;padding:8px 11px}}
+@media(max-height:820px){.viz{width:min(68vw,36vh,420px)}}
+@media(max-height:700px){.viz{width:min(60vw,30vh)}.stage{gap:10px}.hint{min-height:0}}
 .setlabel{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-right:2px}
 .steps{display:grid;gap:10px;width:min(520px,100%)}
 .step{display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:10px 16px;opacity:.38;transition:opacity .3s,transform .3s}
@@ -111,7 +115,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <h1>Pick one.<br>Try it for a minute.</h1>
   <p class="lede">Breathing you can see and hear, a grounding walk-through and a quiet timer with a bell. Press start and follow along, alone or with the whole class.</p>
   <div class="grid" id="grid"></div>
-  <p class="note">Free to use. No sign-up, no ads, and nothing is saved or sent anywhere. Sounds are made right in your browser, so it keeps working if the connection drops. The practices here are educational and are not a substitute for medical or psychological care. Want these on the wall? See the <a href="/calmcorner/">calm corner guide</a>.</p>
+  <p class="note">Free to use. No sign-up, no ads, and nothing is saved or sent anywhere. If the connection drops it keeps working, with a simpler version of any sound that hasn't loaded yet. The practices here are educational and are not a substitute for medical or psychological care. Want these on the wall? See the <a href="/calmcorner/">calm corner guide</a>.</p>
 </main>
 
 <section id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -134,7 +138,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
       <span class="setlabel" id="lenlabel">Length</span><div class="chips" id="lens"></div>
     </div>
     <div class="row" id="soundrow">
-      <span class="setlabel">Sound</span><div class="chips" id="sounds"></div>
+      <span class="setlabel">Sound</span><div class="chips" id="sounds"></div><div class="chips" id="kinds" role="group" aria-label="Kind of sound"></div>
     </div>
     <div class="row">
       <button class="btn" id="go">Start</button>
@@ -171,7 +175,7 @@ var EX=[
  {id:'quiet',name:'Quiet Timer',tile:'mint',rings:['mint','butter','sky'],blurb:'A bell to begin, a bell to end. Sit, rest or read in between.',len:'1 to 10 minutes',kind:'timer',lens:[1,3,5,10]}
 ];
 
-/* ---------- audio (all synthesized) ---------- */
+/* ---------- audio: rain, ocean and wind are recordings in /app/sounds/; bells and tones are synthesized ---------- */
 var ac=null,master=null,bed=null,bedGain=null,muted=false,sound='rain';
 try{sound=localStorage.getItem('tkm-sound')||'rain';muted=localStorage.getItem('tkm-muted')==='1';}catch(e){}
 function audio(){
@@ -187,36 +191,17 @@ function noiseBuf(type){
     else d[i]=w;}
   return b;
 }
-// Fills a stereo loop with rain: a soft wash, plus separate drops that wrap around the ends so the loop has no seam.
-function rainBuf(R){
-  var sr=ac.sampleRate,n=Math.floor(sr*R.secs),x=Math.floor(sr*0.5),b=ac.createBuffer(2,n,sr),TAU=Math.PI*2;
-  for(var ch=0;ch<2;ch++){
-    var d=b.getChannelData(ch),b0=0,b1=0,b2=0,l1=0,l2=0,h=0,h2=0,kl=1-Math.exp(-TAU*R.top/sr),kh=1-Math.exp(-TAU*R.low/sr);
-    for(var i=-sr;i<n+x;i++){
-      var w=Math.random()*2-1;b0=0.99765*b0+w*0.0990460;b1=0.96300*b1+w*0.2965164;b2=0.57000*b2+w*1.0526913;
-      l1+=kl*((b0+b1+b2+w*0.1848)*0.2-l1);l2+=kl*(l1-l2);h+=kh*(l2-h);h2+=kh*(l2-h-h2);
-      if(i<0)continue;
-      var v=(l2-h-h2)*R.wash;
-      if(i<x)d[i]=v*Math.sin(i/x*Math.PI/2);else if(i<n)d[i]=v;else d[i-n]+=v*Math.cos((i-n)/x*Math.PI/2);
-    }
-    for(i=0;i<n;i++)d[i]*=1+0.14*Math.sin(TAU*2*i/n+ch*0.5)+0.08*Math.sin(TAU*5*i/n);
-  }
-  var L=b.getChannelData(0),Rt=b.getChannelData(1);
-  R.drops.forEach(function(p){ // [per second, lowest pitch, highest pitch, seconds to fade, loudness]
-    for(var k=0,m=Math.round(p[0]*R.secs);k<m;k++){
-      var at=Math.floor(Math.random()*n),f=p[1]*Math.pow(p[2]/p[1],Math.random()),dec=p[3]*(0.6+Math.random()*0.8),amp=p[4]*(0.25+0.75*Math.random()*Math.random()),
-          pan=0.2+Math.random()*0.6,gl=Math.sqrt(1-pan),gr=Math.sqrt(pan),len=Math.floor(dec*6*sr),ph=0;
-      for(var j=0;j<len;j++){var t=j/sr;ph+=TAU*f*(1+0.12*Math.min(1,t/dec))/sr;
-        var s=Math.sin(ph)*amp*(1-Math.exp(-t/0.004))*Math.exp(-t/dec),q=(at+j)%n;L[q]+=s*gl;Rt[q]+=s*gr;}
-    }
-  });
-  (R.hum||[]).forEach(function(p){ // [pitch, loudness], rounded so whole waves fit the loop
-    var f=Math.round(p[0]*n/sr)*sr/n;
-    for(var i=0;i<n;i++){var v=Math.sin(TAU*f*i/sr)*p[1]*(1+0.3*Math.sin(TAU*i/n));L[i]+=v;Rt[i]+=v;}
-  });
-  return b;
+// Which version of each sound this person picked last. The first one is the default.
+var kind={};
+function kindOf(s){return kind[s]||(kind[s]=(function(){var k=null;try{k=localStorage.getItem('tkm-kind-'+s);}catch(e){} return KINDS[s].some(function(x){return x[0]===k;})?k:KINDS[s][0][0];})());}
+// Each recording is a 40 second loop with a little extra at the end, so LOOP_IN to LOOP_IN+40 repeats without a gap.
+var LOOP_IN=0.1,LOOP_LEN=40,files={},decoded={name:'',buf:null};
+function fetchSound(n){return files[n]||(files[n]=fetch('sounds/'+n+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();}).catch(function(e){delete files[n];throw e;}));}
+function preload(){if(sound!=='off'&&sound!=='tone'&&window.fetch)fetchSound(sound+'-'+kindOf(sound)).catch(function(){});}
+function recording(n){
+  if(decoded.name===n)return Promise.resolve(decoded.buf);
+  return fetchSound(n).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a.slice(0),ok,no);});}).then(function(b){decoded={name:n,buf:b};return b;});
 }
-var RAIN={secs:20,top:900,low:150,wash:0.75,drops:[[45,500,1300,0.012,0.03]]},rainLoop=null;
 function stopBed(){
   if(!bed)return;var g=bedGain,nodes=bed,t=ac.currentTime;
   try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+0.8);}catch(e){}
@@ -225,12 +210,22 @@ function stopBed(){
 }
 function startBed(){
   if(!audio())return;stopBed();if(sound==='off')return;
+  if(sound==='tone'||!window.fetch){synthBed();return;}
+  var g=ac.createGain(),nodes=[g];g.gain.value=0;g.connect(master);bed=nodes;bedGain=g;
+  recording(sound+'-'+kindOf(sound)).then(function(b){
+    if(bed!==nodes||state==='pause')return;
+    var s=ac.createBufferSource(),t=ac.currentTime;s.buffer=b;s.loop=true;s.loopStart=LOOP_IN;s.loopEnd=LOOP_IN+LOOP_LEN;s.connect(g);s.start(0,LOOP_IN);nodes.push(s);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+2);
+  }).catch(function(){if(bed===nodes&&state!=='pause'){stopBed();synthBed();}});
+}
+// The soft tones, and a stand-in for a recording that can't load, such as when the connection drops.
+function synthBed(){
   var t=ac.currentTime,g=ac.createGain();g.gain.value=0;g.connect(master);var nodes=[g];
   function src(type){var s=ac.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;nodes.push(s);return s;}
   var target=0.2;
   if(sound==='rain'){
-    if(!rainLoop)rainLoop=rainBuf(RAIN);
-    var s=ac.createBufferSource();s.buffer=rainLoop;s.loop=true;s.connect(g);s.start();nodes.push(s);target=0.65;
+    var s=src('pink'),hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=150;
+    var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;s.connect(hp);hp.connect(lp);lp.connect(g);s.start();nodes.push(hp,lp);target=0.4;
   }else if(sound==='ocean'){
     var o=src('brown'),lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=700;var wg=ac.createGain();wg.gain.value=0.55;
     var lfo=ac.createOscillator();lfo.frequency.value=0.085;var lg=ac.createGain();lg.gain.value=0.42;lfo.connect(lg);lg.connect(wg.gain);
@@ -242,7 +237,7 @@ function startBed(){
     var wg2=ac.createGain();wg2.gain.value=0.7;var l2=ac.createOscillator();l2.frequency.value=0.11;var lg3=ac.createGain();lg3.gain.value=0.25;l2.connect(lg3);lg3.connect(wg2.gain);
     p.connect(bp);bp.connect(wg2);wg2.connect(g);p.start();l.start();l2.start();nodes.push(bp,l,lgg,wg2,l2,lg3);target=0.5;
   }else if(sound==='tone'){
-    [[174.6,0.5],[261.6,0.3],[349.2,0.14]].forEach(function(f,i){var os=ac.createOscillator();os.type='sine';os.frequency.value=f[0];os.detune.value=i*3;
+    ({warm:[[174.6,0.5],[261.6,0.3],[349.2,0.14]],low:[[130.8,0.62],[196,0.34],[261.6,0.1]],high:[[293.7,0.3],[440,0.18],[587.3,0.07]]})[kindOf('tone')].forEach(function(f,i){var os=ac.createOscillator();os.type='sine';os.frequency.value=f[0];os.detune.value=i*3;
       var og=ac.createGain();og.gain.value=f[1];var tr=ac.createOscillator();tr.frequency.value=0.07+i*0.03;var tg=ac.createGain();tg.gain.value=f[1]*0.35;tr.connect(tg);tg.connect(og.gain);
       os.connect(og);og.connect(g);os.start();tr.start();nodes.push(os,og,tr,tg);});target=0.11;
   }
@@ -280,10 +275,16 @@ EX.forEach(function(x){
 
 var cur=null,state='idle',mins=1,raf=0,t0=0,paused=0,pauseAt=0,lastPhase=-1,lastRound=-1,stepI=0,wake=null,lastFocus=null;
 var SOUNDS=[['rain','Rain'],['ocean','Ocean'],['wind','Wind'],['tone','Soft tone'],['off','Bells only']];
+var KINDS={rain:[['window','Window'],['drops','Roof drops'],['puddles','Puddles']],ocean:[['night','Night beach'],['bubbles','Bubbly shore'],['pebbles','Pebble beach']],
+  wind:[['garden','Garden trees'],['field','Open field'],['grass','Tall grass']],tone:[['warm','Warm'],['low','Low'],['high','High']]};
 
 function chips(el,items,val,cb){
   el.innerHTML='';items.forEach(function(it){var c=document.createElement('button');c.className='chip';c.textContent=it[1];c.setAttribute('aria-pressed',String(it[0]===val));
     c.addEventListener('click',function(){[].forEach.call(el.children,function(k){k.setAttribute('aria-pressed','false');});c.setAttribute('aria-pressed','true');cb(it[0]);});el.appendChild(c);});
+}
+function kindChips(){
+  var el=$('kinds');el.hidden=sound==='off';if(el.hidden){el.innerHTML='';return;}
+  chips(el,KINDS[sound],kindOf(sound),function(v){kind[sound]=v;try{localStorage.setItem('tkm-kind-'+sound,v);}catch(e){} preload();if(state==='run')startBed();});
 }
 function ringsHTML(x){var r=x.rings;return '<div class="rings" id="rings"><i style="width:100%;height:100%;background:'+C[r[0]]+'"></i><i style="width:72%;height:72%;background:'+C[r[1]]+'"></i><i style="width:45%;height:45%;background:'+C[r[2]]+'"></i><i style="width:19%;height:19%;background:'+C.paper+'"></i><i style="width:6%;height:6%;background:'+C.ink+'"></i></div>';}
 function muteIcon(){
@@ -308,7 +309,7 @@ function open(x){
   var lens=x.lens||[1,3,5];mins=lens[0];
   $('setrow').hidden=!!(x.fixed||x.kind==='steps');
   chips($('lens'),lens.map(function(m){return [m,m+' min'];}),mins,function(v){mins=v;});
-  chips($('sounds'),SOUNDS,sound,function(v){sound=v;try{localStorage.setItem('tkm-sound',v);}catch(e){} if(state==='run')startBed();});
+  chips($('sounds'),SOUNDS,sound,function(v){sound=v;try{localStorage.setItem('tkm-sound',v);}catch(e){} kindChips();preload();if(state==='run')startBed();});kindChips();preload();
   muteIcon();reset();player.classList.add('on');document.body.style.overflow='hidden';go.focus();
 }
 function reset(){
