@@ -187,6 +187,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .when b{font-size:26px;letter-spacing:-.03em;line-height:1.1}
 .when p{font-size:16px;line-height:1.5;margin:10px 0 18px}
 .when button{margin-top:auto;align-self:flex-start;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--ink);padding:4px 0;cursor:pointer}
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 @media(max-width:700px){.shero{padding:28px 0 48px}.stage{border-radius:18px}.pick{padding:11px 16px}.bar{padding:8px;gap:6px}.bar button{font-size:14px;padding:11px 13px}.stage:not(.fill):not(:fullscreen){overflow:visible;margin-bottom:64px}.stage:not(.fill):not(:fullscreen) canvas{border-radius:18px}.stage:not(.fill):not(:fullscreen) .bar{top:100%;bottom:auto;opacity:1!important;padding:10px 0}.stage:not(.fill):not(:fullscreen) .bar button{border:1px solid var(--hair)}}
 @media(max-width:430px){.stage:not(.fill):not(:fullscreen) .bar{gap:4px;margin:0 -6px}.stage:not(.fill):not(:fullscreen) .bar button{font-size:13px;padding:13px 9px}}
 @media(max-width:350px){.stage:not(.fill):not(:fullscreen){margin-bottom:112px}}
@@ -251,6 +252,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p class="said" id="said" role="status"></p>
     </div>
     <p class="under">The timers play right here on the page, with no ads and no sign-up. There's no talking, just a soft bell at each end. The rain timers add a quiet hum with each breath, and the others stay silent in between. Prefer a video? Look for Moment to Arrive on <a href="https://www.youtube.com/@teachkidsmeditation5421" target="_blank" rel="noopener">our YouTube channel</a>.</p>
+    <p class="under share-row"><button type="button" class="tkm-share" hidden data-url="/timers/" data-keep-hash data-title="Free weather timers for your classroom" data-text="I thought your class might like this. It's a set of quiet weather timers for the board: rain for breathing, wind for clean-up, snow for reading and fog for tests. They're free, with no ads and no sign-up.">Send this to a teacher friend</button><span hidden>The link opens to the timer you've picked.</span></p>
     <noscript><p class="under">The timers need JavaScript turned on.</p></noscript>
   </div>
 </header>
@@ -334,6 +336,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
