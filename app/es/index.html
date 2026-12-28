@@ -187,6 +187,36 @@ function noiseBuf(type){
     else d[i]=w;}
   return b;
 }
+// Fills a stereo loop with rain: a soft wash, plus separate drops that wrap around the ends so the loop has no seam.
+function rainBuf(R){
+  var sr=ac.sampleRate,n=Math.floor(sr*R.secs),x=Math.floor(sr*0.5),b=ac.createBuffer(2,n,sr),TAU=Math.PI*2;
+  for(var ch=0;ch<2;ch++){
+    var d=b.getChannelData(ch),b0=0,b1=0,b2=0,l1=0,l2=0,h=0,h2=0,kl=1-Math.exp(-TAU*R.top/sr),kh=1-Math.exp(-TAU*R.low/sr);
+    for(var i=-sr;i<n+x;i++){
+      var w=Math.random()*2-1;b0=0.99765*b0+w*0.0990460;b1=0.96300*b1+w*0.2965164;b2=0.57000*b2+w*1.0526913;
+      l1+=kl*((b0+b1+b2+w*0.1848)*0.2-l1);l2+=kl*(l1-l2);h+=kh*(l2-h);h2+=kh*(l2-h-h2);
+      if(i<0)continue;
+      var v=(l2-h-h2)*R.wash;
+      if(i<x)d[i]=v*Math.sin(i/x*Math.PI/2);else if(i<n)d[i]=v;else d[i-n]+=v*Math.cos((i-n)/x*Math.PI/2);
+    }
+    for(i=0;i<n;i++)d[i]*=1+0.14*Math.sin(TAU*2*i/n+ch*0.5)+0.08*Math.sin(TAU*5*i/n);
+  }
+  var L=b.getChannelData(0),Rt=b.getChannelData(1);
+  R.drops.forEach(function(p){ // [per second, lowest pitch, highest pitch, seconds to fade, loudness]
+    for(var k=0,m=Math.round(p[0]*R.secs);k<m;k++){
+      var at=Math.floor(Math.random()*n),f=p[1]*Math.pow(p[2]/p[1],Math.random()),dec=p[3]*(0.6+Math.random()*0.8),amp=p[4]*(0.25+0.75*Math.random()*Math.random()),
+          pan=0.2+Math.random()*0.6,gl=Math.sqrt(1-pan),gr=Math.sqrt(pan),len=Math.floor(dec*6*sr),ph=0;
+      for(var j=0;j<len;j++){var t=j/sr;ph+=TAU*f*(1+0.12*Math.min(1,t/dec))/sr;
+        var s=Math.sin(ph)*amp*(1-Math.exp(-t/0.004))*Math.exp(-t/dec),q=(at+j)%n;L[q]+=s*gl;Rt[q]+=s*gr;}
+    }
+  });
+  (R.hum||[]).forEach(function(p){ // [pitch, loudness], rounded so whole waves fit the loop
+    var f=Math.round(p[0]*n/sr)*sr/n;
+    for(var i=0;i<n;i++){var v=Math.sin(TAU*f*i/sr)*p[1]*(1+0.3*Math.sin(TAU*i/n));L[i]+=v;Rt[i]+=v;}
+  });
+  return b;
+}
+var RAIN={secs:20,top:900,low:150,wash:0.75,drops:[[45,500,1300,0.012,0.03]]},rainLoop=null;
 function stopBed(){
   if(!bed)return;var g=bedGain,nodes=bed,t=ac.currentTime;
   try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+0.8);}catch(e){}
@@ -199,9 +229,8 @@ function startBed(){
   function src(type){var s=ac.createBufferSource();s.buffer=noiseBuf(type);s.loop=true;nodes.push(s);return s;}
   var target=0.2;
   if(sound==='rain'){
-    var s=src('white'),hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1200;
-    var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;s.connect(hp);hp.connect(lp);lp.connect(g);s.start();
-    var s2=src('brown'),g2=ac.createGain();g2.gain.value=0.5;s2.connect(g2);g2.connect(g);s2.start();nodes.push(hp,lp,g2);target=0.16;
+    if(!rainLoop)rainLoop=rainBuf(RAIN);
+    var s=ac.createBufferSource();s.buffer=rainLoop;s.loop=true;s.connect(g);s.start();nodes.push(s);target=0.65;
   }else if(sound==='ocean'){
     var o=src('brown'),lp2=ac.createBiquadFilter();lp2.type='lowpass';lp2.frequency.value=700;var wg=ac.createGain();wg.gain.value=0.55;
     var lfo=ac.createOscillator();lfo.frequency.value=0.085;var lg=ac.createGain();lg.gain.value=0.42;lfo.connect(lg);lg.connect(wg.gain);
