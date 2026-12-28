@@ -299,7 +299,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Descarga gratis</div>
     <h2 class="fade">El folleto Respira Cinco.</h2>
     <p class="sub fade">Cinco respiraciones para calmarse, de 4 a 10 años, cada una con su propia página ilustrada, más un póster para colgar. Gratis y sin dar tu correo. Descárgalo, imprímelo y úsalo mañana.</p>
-    <div class="btns fade"><a class="btn solid" href="/downloads/Respira-Cinco-Folleto.pdf" download>Descarga el folleto (PDF)</a></div>
+    <div class="btns fade"><a class="btn solid" href="/downloads/Respira-Cinco-Folleto.pdf" download>Descarga el folleto (PDF)</a><button type="button" class="tkm-share" hidden data-url="/es/#gift" data-title="Un folleto de respiración gratis para tu clase" data-text="Pensé que a tu clase le podría gustar esto. Es un folleto con cinco respiraciones para calmarse, de 4 a 10 años, cada una con su propia página ilustrada, más un póster para colgar. Es gratis y no pide correo.">Envíaselo a otro docente</button></div>
     <small class="fade">Nueve páginas · se imprime en carta o A4 · libre de copiar para tu salón o tu hogar.</small>
     <small class="fade">¿Eres docente? Hay un <a href="/es/primera-semana/">plan gratis para la primera semana</a> de regreso a clases.</small>
     <form class="tips fade" action="https://app.kit.com/forms/10387690/subscriptions" method="post">
@@ -439,6 +439,7 @@ var m=f.querySelector('.tips-msg'),b=f.querySelector('button');b.disabled=true;
 function show(ok){m.textContent=ok?m.dataset.ok:m.dataset.bad;m.hidden=false;b.disabled=false;if(ok)f.querySelector('.tips-row').hidden=true}
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.status!=='success'&&d.url)location.href=d.url;else show(d.status==='success')}).catch(function(){f.submit()})})});
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -298,7 +298,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Free download</div>
     <h2 class="fade">The Take Five booklet.</h2>
     <p class="sub fade">Five calming breaths for ages 4 to 10, each with its own illustrated page, plus a poster to hang. Free, no email needed. Download it, print it, use it tomorrow.</p>
-    <div class="btns fade"><a class="btn solid" href="downloads/Take-Five-Booklet.pdf" download>Download the booklet (PDF)</a></div>
+    <div class="btns fade"><a class="btn solid" href="downloads/Take-Five-Booklet.pdf" download>Download the booklet (PDF)</a><button type="button" class="tkm-share" hidden data-url="/#gift" data-title="A free breathing booklet for your class" data-text="I thought your class might like this. It's a little booklet with five calming breaths for ages 4 to 10, each on its own illustrated page, plus a poster to hang. It's free, with no email or sign-up.">Send this to a teacher friend</button></div>
     <small class="fade">Nine pages · prints on letter or A4 · free to copy for your classroom or home.</small>
     <small class="fade">Teacher? Here's a <a href="/first-week-back/">free plan for the first week back</a> after a break.</small>
     <small class="fade">School counselor? There's a <a href="/counselors/">free poster for your door</a>, too.</small>
@@ -439,6 +439,7 @@ var m=f.querySelector('.tips-msg'),b=f.querySelector('button');b.disabled=true;
 function show(ok){m.textContent=ok?m.dataset.ok:m.dataset.bad;m.hidden=false;b.disabled=false;if(ok)f.querySelector('.tips-row').hidden=true}
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.status!=='success'&&d.url)location.href=d.url;else show(d.status==='success')}).catch(function(){f.submit()})})});
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
