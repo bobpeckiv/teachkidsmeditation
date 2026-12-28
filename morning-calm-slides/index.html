@@ -175,6 +175,11 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .paid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
 @media(max-width:760px){.paid{grid-template-columns:1fr}}
 .paid img{width:100%;height:auto;border-radius:22px;display:block}
+.trio{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+@media(max-width:620px){.trio{grid-template-columns:1fr}}
+.trio a{display:block;color:inherit;text-decoration:none}
+.trio img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--hair)}
+.trio h3{margin-top:14px}
 </style>
 </head>
 <body>
@@ -258,6 +263,17 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p class="sub fade">Morning Minute Slides has 30 different one-minute practices, from listening games to kind wishes, with a full script to read out loud for each one.</p>
       <div class="btns fade"><a class="btn ghost" href="https://teachkidsmeditation.gumroad.com/l/morning-minute-slides" target="_blank" rel="noopener">Get the set · $5</a></div>
     </div>
+  </div>
+</section>
+
+<section id="sets">
+  <div class="wrap">
+    <div class="eyebrow fade">Also free</div>
+    <h2 class="fade">Two more sets for your day.</h2>
+    <ul class="trio">
+      <li class="fade"><a href="/feelings-check-in-slides/"><img src="/img/slides/check-in/cover.jpg" alt="" loading="lazy" width="1280" height="720"><h3>Feelings Check-In Slides</h3><p>Ten picture questions kids answer with their fingers.</p></a></li>
+      <li class="fade"><a href="/end-of-day-calm-slides/"><img src="/img/slides/end-of-day/cover.jpg" alt="" loading="lazy" width="1280" height="720"><h3>End of the Day Calm Slides</h3><p>Ten quiet ways to finish before home.</p></a></li>
+    </ul>
   </div>
 </section>
 
