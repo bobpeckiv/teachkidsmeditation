@@ -247,6 +247,14 @@ footer a{text-decoration:none;font-weight:600}
 .proof .big{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:860px){.proof{grid-template-columns:1fr;gap:16px}.quote{padding:28px 26px}.quote blockquote{font-size:19px}}
 @media(max-width:700px){section{padding:64px 0}.hero{padding:52px 0 60px}.btns .btn{text-align:center}}
+/* free things */
+.freebies{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:32px 0}
+.freebies a{display:block;text-decoration:none}
+.freebies img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:var(--r);transition:transform .2s}
+.freebies a:hover img{transform:translateY(-3px)}
+.freebies b{display:block;font-size:19px;letter-spacing:-.015em;line-height:1.2;margin-top:14px}
+.freebies span{display:block;font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:4px}
+@media(max-width:860px){.freebies{grid-template-columns:1fr 1fr;gap:22px 14px}.freebies b{font-size:17px}}
 /* tighter spacing */
 section{padding:72px 0}.hero{padding:64px 0 72px}
 @media(max-width:700px){section{padding:52px 0}.hero{padding:44px 0 48px}}
@@ -308,7 +316,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Free download</div>
     <h2 class="fade">The Take Five booklet.</h2>
     <p class="sub fade">Five calming breaths for ages 4 to 10, plus a poster to hang. Nine pages, free to copy, no email needed.</p>
-    <div class="btns fade"><a class="btn solid" href="downloads/Take-Five-Booklet.pdf" download>Download the booklet (PDF)</a></div>
+    <div class="btns fade"><a class="btn solid" href="downloads/Take-Five-Booklet.pdf" download>Download the booklet (PDF)</a><button type="button" class="tkm-share" hidden data-url="/#gift" data-title="A free breathing booklet for your class" data-text="I thought your class might like this. It's a little booklet with five calming breaths for ages 4 to 10, each on its own illustrated page, plus a poster to hang. It's free, with no email or sign-up.">Send this to a teacher friend</button></div>
     <form class="tips fade" action="https://app.kit.com/forms/10387690/subscriptions" method="post">
       <h3>Want a little help using it?</h3>
       <p>Two short emails a week: something to try, and something free.</p>
@@ -321,6 +329,21 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p class="tips-msg" role="status" hidden data-ok="Almost there. Check your inbox and tap the button to confirm. Your first tip comes on Tuesday." data-bad="That didn’t go through. Please check the address and try again."></p>
     </form>
   </div>
+  </div>
+</section>
+
+<section id="free" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow fade">For teachers and counselors</div>
+    <h2 class="fade">Free for your classroom.</h2>
+    <p class="sub fade">Timers, slides and pages to print. Use them tomorrow, no email needed.</p>
+    <ul class="freebies">
+      <li class="fade"><a href="/timers/"><img src="/img/free/timers.jpg" alt="" loading="lazy" width="960" height="540"><b>Weather timers</b><span>1 to 20 quiet minutes</span></a></li>
+      <li class="fade"><a href="/free/#board"><img src="/img/free/slides.jpg" alt="" loading="lazy" width="800" height="600"><b>Calm slides</b><span>Three sets for your board</span></a></li>
+      <li class="fade"><a href="/free/#print"><img src="/img/free/grounding.jpg" alt="" loading="lazy" width="800" height="600"><b>Printables</b><span>Scripts, plans and cards</span></a></li>
+      <li class="fade"><a href="/counselor-week/"><img src="/img/free/counselor-week.jpg" alt="" loading="lazy" width="800" height="600"><b>Counselor week pack</b><span>For February 1 to 5</span></a></li>
+    </ul>
+    <div class="btns fade" style="margin-top:0"><a class="btn solid" href="/free/">See everything free</a><a class="btn ghost" href="https://www.youtube.com/@teachkidsmeditation5421" target="_blank" rel="noopener">Watch on YouTube</a></div>
   </div>
 </section>
 
@@ -367,6 +390,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="faq">
       <details><summary>Is this religious?</summary><p>No. The practices here are secular: paying attention to the breath, the body, sounds, and feelings, and practicing kindness. They are written to fit public school classrooms and families of any background or none.</p></details>
       <details><summary>Do I need meditation experience to teach it?</summary><p>No. Every practice is printed as a script you can read aloud. </p></details>
+      <details><summary>What if I’m doing it wrong?</summary><p>There’s no such thing as a “bad” meditation. Some days it will feel easy. Other days it might feel hard. Both are okay. What matters is that you’re practicing.</p></details>
+      <details><summary>What if I can’t stop my thoughts?</summary><p>You don’t have to. Even people who have meditated for years still have thoughts pop up. The goal is to notice when you’re thinking, and gently bring your attention back to the present moment. Every time you do that, you’re building your mind muscle.</p></details>
+      <details><summary>What if I’ve tried before and it never stuck?</summary><p>Start small, with as little as two minutes a day, then add a minute or two every few days. Pick one time of day and one cozy spot, and keep them. A couple of minutes every day helps much more than one long sit once a week.</p></details>
+      <details><summary>Where should I sit?</summary><p>Wherever is comfortable. A chair, a cushion, your bed, the floor. Keep your spine straight, not too rigid and not too slouched. A cushion is nice but purely optional.</p></details>
+      <details><summary>What if I’d rather be doing something?</summary><p>You are doing something. Meditation can look like just sitting there, but each time you notice your mind has wandered and bring it back, you’re training your attention.</p></details>
       <details><summary>Can I share the PDFs with other teachers?</summary><p>A purchase covers one classroom or one home. Sharing with a colleague? Extra licenses are discounted on <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>.</p></details>
     </div>
   </div>
@@ -375,7 +403,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#top"><span>teach kids <b>meditation</b></span></a><p style="margin-top:8px">Simple, secular mindfulness for classrooms and homes.</p></div>
-    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/shop/">Shop</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Earn 40% sharing our kits</a></p><p style="margin-top:8px">Also on <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> and <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/calmcorner/">Calm corner</a> · <a href="/breathing-exercises-for-kids/">Breathing exercises</a> · <a href="/body-scan-for-kids/">Body scan</a> · <a href="/meditations/">Free meditations</a> · <a href="/privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
+    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/shop/">Shop</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Earn 40% sharing our kits</a></p><p style="margin-top:8px">Also on <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> and <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/free/">Free for classrooms</a> · <a href="/calmcorner/">Calm corner</a> · <a href="/breathing-exercises-for-kids/">Breathing exercises</a> · <a href="/body-scan-for-kids/">Body scan</a> · <a href="/meditations/">Free meditations</a> · <a href="/privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
   </div>
 </footer>
 
@@ -403,6 +431,7 @@ var m=f.querySelector('.tips-msg'),b=f.querySelector('button');b.disabled=true;
 function show(ok){m.textContent=ok?m.dataset.ok:m.dataset.bad;m.hidden=false;b.disabled=false;if(ok)f.querySelector('.tips-row').hidden=true}
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.status!=='success'&&d.url)location.href=d.url;else show(d.status==='success')}).catch(function(){f.submit()})})});
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
