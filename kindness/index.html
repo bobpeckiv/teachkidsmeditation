@@ -241,7 +241,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <li class="fade"><img src="/img/kindness/06.jpg" alt="" width="640" height="828" loading="lazy"><b>The same eight to color in</b>Easier on the ink, too.</li>
       <li class="fade"><img src="/img/kindness/07.jpg" alt="" width="640" height="828" loading="lazy"><b>Eight cards to write</b>With a start like “I hope” or “Thank you for.”</li>
     </ul>
-    <div class="btns fade"><a class="btn solid" href="/downloads/Five-Kind-Wishes-Pack.pdf" download>Get the pack (PDF)</a></div>
+    <div class="btns fade"><a class="btn solid" href="/downloads/Five-Kind-Wishes-Pack.pdf" download>Get the pack (PDF)</a><button type="button" class="tkm-share" hidden data-url="/kindness/" data-title="A free February kindness pack" data-text="I thought you might like this for the week before Valentine’s Day. It has kindness cards to print, five one-minute scripts, a poster and slides. It’s free, with no email or sign-up.">Send this to a teacher friend</button></div>
   </div>
 </section>
 
@@ -304,6 +304,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
