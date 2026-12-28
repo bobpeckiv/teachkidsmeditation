@@ -49,6 +49,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 .tile h2{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .tile p{font-family:var(--body);font-size:15.5px;line-height:1.4}
 .tile .len{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pass{margin-top:34px}
 .note{margin-top:34px;font-size:14.5px;color:var(--soft);max-width:640px}
 .note a{color:var(--ink)}
 
@@ -115,6 +116,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <h1>Pick one.<br>Try it for a minute.</h1>
   <p class="lede">Breathing you can see and hear, a grounding walk-through and a quiet timer with a bell. Press start and follow along, alone or with the whole class.</p>
   <div class="grid" id="grid"></div>
+  <p class="pass"><button type="button" class="tkm-share" hidden data-url="/app/" data-title="A free breathing app for your class" data-text="I thought your class might like this. It's a practice app with breathing exercises kids can see and hear, a grounding walk-through and a quiet timer. It opens in any browser. It's free, with no ads and no sign-up.">Send this to a teacher friend</button></p>
   <p class="note">Free to use. No sign-up, no ads, and nothing is saved or sent anywhere. If the connection drops it keeps working, with a simpler version of any sound that hasn't loaded yet. The practices here are educational and are not a substitute for medical or psychological care. Want these on the wall? See the <a href="/calmcorner/">calm corner guide</a>.</p>
 </main>
 
@@ -416,6 +418,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&stat
 var want=location.hash.replace('#','');if(want){var hit=EX.filter(function(x){return x.id===want;})[0];if(hit)open(hit);}
 })();
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

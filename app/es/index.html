@@ -49,6 +49,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 .tile h2{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .tile p{font-family:var(--body);font-size:15.5px;line-height:1.4}
 .tile .len{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pass{margin-top:34px}
 .note{margin-top:34px;font-size:14.5px;color:var(--soft);max-width:640px}
 .note a{color:var(--ink)}
 
@@ -115,6 +116,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <h1>Elige una.<br>Pruébala un minuto.</h1>
   <p class="lede">Respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Toca empezar y sigue el ritmo, a solas o con toda la clase.</p>
   <div class="grid" id="grid"></div>
+  <p class="pass"><button type="button" class="tkm-share" hidden data-url="/app/es/" data-title="Una app de respiración gratis para tu clase" data-text="Pensé que a tu clase le podría gustar esto. Es una app con respiraciones que se ven y se escuchan, un ejercicio de los sentidos y un temporizador tranquilo. Funciona en cualquier navegador. Es gratis, sin anuncios y sin registrarse.">Envíaselo a otro docente</button></p>
   <p class="note">Es gratis. Sin registro, sin anuncios, y no se guarda ni se envía nada. Si se cae la conexión, sigue funcionando, con una versión más sencilla de los sonidos que no hayan cargado. Estas prácticas son educativas y no sustituyen la atención médica o psicológica. ¿Las quieres en la pared? Mira la <a href="/calmcorner/">guía del rincón de la calma</a> (en inglés).</p>
 </main>
 
@@ -416,6 +418,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&stat
 var want=location.hash.replace('#','');if(want){var hit=EX.filter(function(x){return x.id===want;})[0];if(hit)open(hit);}
 })();
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

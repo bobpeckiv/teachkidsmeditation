@@ -147,7 +147,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p class="eyebrow">Free for school counselors</p>
       <h1>Need to talk?<br><em>A poster for your door.</em></h1>
       <p class="lede">Some kids don't know what a counselor is for, or whether their problem is big enough. This poster gives them five good reasons to come see you, and a place to write your name and where to find you.</p>
-      <div class="btns"><a class="btn solid" href="/downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf" download>Download the poster (PDF)</a><a class="btn ghost" href="/downloads/Need-to-Talk-Counselor-Poster-5-sizes.zip" download>Get all five sizes (ZIP)</a></div>
+      <div class="btns"><a class="btn solid" href="/downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf" download>Download the poster (PDF)</a><a class="btn ghost" href="/downloads/Need-to-Talk-Counselor-Poster-5-sizes.zip" download>Get all five sizes (ZIP)</a><button type="button" class="tkm-share" hidden data-url="/counselors/" data-counselor data-title="A free poster for your counseling office door" data-text="I thought you might like this for your door. It's a poster that tells kids when it's a good time to come see their school counselor, with a place to write your name. It's free, with no email or sign-up.">Send this to a counselor friend</button></div>
       <small>Free, no email needed. Copy it for your school or home. The ZIP has 8x10, 8.5x11, 11x14, 18x24 and A4.</small>
     </div>
     <img class="poster" src="/img/counselors/need-to-talk-poster.jpg" alt="Poster titled Need to talk? Your school counselor is here to listen. Come if: a feeling is too big, something happened, a friendship feels hard, you're worried about someone, or you're not sure what's wrong. Blanks for My counselor and Where to go." width="900" height="1200">
@@ -198,6 +198,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
+<script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
