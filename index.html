@@ -247,6 +247,14 @@ footer a{text-decoration:none;font-weight:600}
 .proof .big{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:860px){.proof{grid-template-columns:1fr;gap:16px}.quote{padding:28px 26px}.quote blockquote{font-size:19px}}
 @media(max-width:700px){section{padding:64px 0}.hero{padding:52px 0 60px}.btns .btn{text-align:center}}
+/* free things */
+.freebies{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:32px 0}
+.freebies a{display:block;text-decoration:none}
+.freebies img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:var(--r);transition:transform .2s}
+.freebies a:hover img{transform:translateY(-3px)}
+.freebies b{display:block;font-size:19px;letter-spacing:-.015em;line-height:1.2;margin-top:14px}
+.freebies span{display:block;font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:4px}
+@media(max-width:860px){.freebies{grid-template-columns:1fr 1fr;gap:22px 14px}.freebies b{font-size:17px}}
 /* tighter spacing */
 section{padding:72px 0}.hero{padding:64px 0 72px}
 @media(max-width:700px){section{padding:52px 0}.hero{padding:44px 0 48px}}
@@ -324,6 +332,21 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
+<section id="free" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow fade">For teachers and counselors</div>
+    <h2 class="fade">Free for your classroom.</h2>
+    <p class="sub fade">Timers, slides and pages to print. Use them tomorrow, no email needed.</p>
+    <ul class="freebies">
+      <li class="fade"><a href="/timers/"><img src="/img/free/timers.jpg" alt="" loading="lazy" width="960" height="540"><b>Weather timers</b><span>1 to 20 quiet minutes</span></a></li>
+      <li class="fade"><a href="/free/#board"><img src="/img/free/slides.jpg" alt="" loading="lazy" width="800" height="600"><b>Calm slides</b><span>Three sets for your board</span></a></li>
+      <li class="fade"><a href="/free/#print"><img src="/img/free/grounding.jpg" alt="" loading="lazy" width="800" height="600"><b>Printables</b><span>Scripts, plans and cards</span></a></li>
+      <li class="fade"><a href="/counselor-week/"><img src="/img/free/counselor-week.jpg" alt="" loading="lazy" width="800" height="600"><b>Counselor week pack</b><span>For February 1 to 5</span></a></li>
+    </ul>
+    <div class="btns fade" style="margin-top:0"><a class="btn solid" href="/free/">See everything free</a><a class="btn ghost" href="https://www.youtube.com/@teachkidsmeditation5421" target="_blank" rel="noopener">Watch on YouTube</a></div>
+  </div>
+</section>
+
 <section class="ask" id="ask">
   <div class="wrap">
     <a class="askcard" href="/find/">
@@ -375,7 +398,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#top"><span>teach kids <b>meditation</b></span></a><p style="margin-top:8px">Simple, secular mindfulness for classrooms and homes.</p></div>
-    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/shop/">Shop</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Earn 40% sharing our kits</a></p><p style="margin-top:8px">Also on <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> and <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/calmcorner/">Calm corner</a> · <a href="/breathing-exercises-for-kids/">Breathing exercises</a> · <a href="/body-scan-for-kids/">Body scan</a> · <a href="/meditations/">Free meditations</a> · <a href="/privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
+    <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/shop/">Shop</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Earn 40% sharing our kits</a></p><p style="margin-top:8px">Also on <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> and <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/free/">Free for classrooms</a> · <a href="/calmcorner/">Calm corner</a> · <a href="/breathing-exercises-for-kids/">Breathing exercises</a> · <a href="/body-scan-for-kids/">Body scan</a> · <a href="/meditations/">Free meditations</a> · <a href="/privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
   </div>
 </footer>
 
