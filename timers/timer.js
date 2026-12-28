@@ -1,16 +1,19 @@
-// The Moment to Arrive timers: a rainy sky that clears a little with every slow breath.
+// The Moment to Arrive timers: a rainy sky that clears a little with every slow breath,
+// and three quiet ones without the breathing, drawn in weather.js.
 // Draws the picture on a canvas and makes the bells and hum in the browser, so there is no video to load.
 (function(){
 'use strict';
 var stage=document.getElementById('stage'),cv=document.getElementById('sky'),X=cv.getContext('2d');
 var startBtn=document.getElementById('start'),bar=document.getElementById('bar'),pauseBtn=document.getElementById('pause'),againBtn=document.getElementById('again'),soundBtn=document.getElementById('sound'),fullBtn=document.getElementById('full'),said=document.getElementById('said');
-var picks=[].slice.call(document.querySelectorAll('[data-min]'));
+var picks=[].slice.call(document.querySelectorAll('.pick')),kinds=[].slice.call(document.querySelectorAll('.kind')),jumps=[].slice.call(document.querySelectorAll('[data-jump]'));
 
 /* ---------- timing ---------- */
 var W=1920,H=1080,INTRO=7,OUTRO=10,IN=4,OUT=6,CYC=IN+OUT;
 var WORDS=['','One quiet minute','Two quiet minutes','Three quiet minutes','Four quiet minutes','Five quiet minutes'];
 var FLOWERS=[0,6,6,6,4,5];
-var MIN=1,LEN=60,TOTAL=77;
+var NUMBER={2:'Two',5:'Five',10:'Ten',15:'Fifteen',20:'Twenty'};
+var SETS={rain:[1,2,3,4,5],cleanup:[2,5,10],reading:[2,5,10,15,20],test:[2,5,10,15,20]},FIRST={rain:1,cleanup:5,reading:10,test:10};
+var LOOK='rain',MIN=1,LEN=60,TOTAL=77;
 var state='ready',t0=0,at=0,frame=0; // at: seconds played when paused
 
 /* ---------- drawing ---------- */
@@ -61,6 +64,7 @@ function draw(t){
   X.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   var e=t-INTRO,run=e>=0&&e<LEN,n=Math.floor(clamp(e,0,LEN-1e-6)/CYC),c=clamp(e,0,LEN)-n*CYC,end=e-LEN,i;
   var k=e<0?0:(n+sine((c-IN)/OUT))/(LEN/CYC);
+  if(LOOK!=='rain'){QUIET.draw(LOOK,t,e,LEN,NUMBER[MIN],state==='ready'?1:ease(t/.8)*(1-ease((t-INTRO+.9)/.7)));return}
   scene(k,t);
   // every breath has a cloud of its own: it grows on the way in and drifts off on the way out
   if(run){var o=sine((c-IN)/OUT);cloud(940+o*880,585-o*70,lerp(58,262,sine(c/IN))*(1-.12*o),mix('#e3e7ee','#ffffff',k),mix('#c6cedb','#d9e5f4',k),clamp(c/.6)*(1-ease((o-.5)/.47)),t)}
@@ -72,11 +76,12 @@ function draw(t){
   text('The blue sky was there all along.',244,104,E);text('Feel your feet on the floor. Look slowly around the room.',328,46,E,1);
   var left=Math.ceil(clamp(LEN-e,0,LEN)-1e-6);X.globalAlpha=.85*(1-ease((end-.2)/.6));X.fillStyle=INK;X.font='700 84px '+HEAD;X.textAlign='right';X.textBaseline='middle';if('letterSpacing' in X)X.letterSpacing='-1px';X.fillText(Math.floor(left/60)+':'+('0'+left%60).slice(-2),1850,100);X.globalAlpha=1;
 }
+var QUIET=window.quietWeather({X:X,W:W,H:H,INK:INK,clamp:clamp,lerp:lerp,ease:ease,mix:mix,rnd:rnd,circ:circ,cloud:cloud,hillY:hillY,hill:hill,flower:flower,text:text,COLS:COLS});
 function size(){var w=Math.min(1920,Math.max(640,Math.round(stage.clientWidth*Math.min(2,window.devicePixelRatio||1))));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*9/16)}}
 function now(){return state==='running'?(performance.now()-t0)/1000:at}
 function paint(){size();draw(state==='ready'?3:now())}
 
-/* ---------- sound: a bell at each end and a soft hum with every breath ---------- */
+/* ---------- sound: a bell at each end, and in the rain timers a soft hum with every breath ---------- */
 var ac=null,master=null,bus=null,on=true;
 function audio(){
   if(ac)return;var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -93,7 +98,7 @@ function sounds(from){
   hush();if(!ac)return;if(ac.resume)ac.resume();bus=ac.createGain();bus.connect(master);
   var base=ac.currentTime+.02-from,i;
   if(from<=INTRO)bell(base+INTRO,.22);
-  for(i=0;i<LEN/CYC;i++)if(INTRO+i*CYC>=from)hum(base+INTRO+i*CYC);
+  if(LOOK==='rain')for(i=0;i<LEN/CYC;i++)if(INTRO+i*CYC>=from)hum(base+INTRO+i*CYC);
   if(from<=INTRO+LEN)bell(base+INTRO+LEN,.27);
 }
 function hush(){if(bus){var b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(function(){b.disconnect()},400)}}
@@ -110,10 +115,18 @@ function loop(){
   if(now()>=TOTAL){at=TOTAL;set('done');awake(false);said.textContent='The timer is finished.';paint();if(document.activeElement===document.body)againBtn.focus({preventScroll:true});return}
   frame++;if(frame%2===0)paint();requestAnimationFrame(loop);
 }
-function play(from){audio();at=from;t0=performance.now()-from*1000;var fresh=state!=='paused';set('running');sounds(from);awake(true);if(fresh)said.textContent=WORDS[MIN]+' starting.';requestAnimationFrame(loop);show()}
+function play(from){audio();at=from;t0=performance.now()-from*1000;var fresh=state!=='paused';set('running');sounds(from);awake(true);if(fresh)said.textContent=spoken()+' starting.';requestAnimationFrame(loop);show()}
 function pause(){if(state!=='running')return;at=now();set('paused');hush();awake(false);said.textContent='Paused.';paint()}
 function ready(){at=0;hush();awake(false);set('ready');paint()}
-function choose(m){MIN=m;LEN=m*60;TOTAL=INTRO+LEN+OUTRO;picks.forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-min')===m))});startBtn.setAttribute('aria-label','Start the '+m+' minute timer');ready()}
+function spoken(){return LOOK==='rain'?WORDS[MIN]:NUMBER[MIN]+' minute '+QUIET.LOOKS[LOOK].name+' timer'}
+var SEEN={rain:'A gray, rainy sky over green hills. A cloud grows as you breathe in and drifts away as you breathe out, until the sky is blue.',cleanup:'Windy hills covered in autumn leaves. The leaves blow away one at a time until the hills are clear.',reading:'Snow falling on hills and pine trees. The snow settles and a snowman slowly grows until the time is up.',test:'Hills in thick fog. The fog lifts little by little until the trees, the mountains and the sun show.'};
+function choose(look,m){
+  LOOK=look;MIN=m;LEN=m*60;TOTAL=INTRO+LEN+OUTRO;
+  kinds.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-look')===look))});
+  picks.forEach(function(b){var n=+b.getAttribute('data-min');b.hidden=SETS[look].indexOf(n)<0;b.setAttribute('aria-pressed',String(n===m))});
+  startBtn.setAttribute('aria-label','Start the '+m+' minute '+(look==='rain'?'':QUIET.LOOKS[look].name+' ')+'timer');cv.setAttribute('aria-label',SEEN[look]);ready();
+}
+function pick(look,m){choose(look,m);if(history.replaceState)history.replaceState(null,'','#'+(look==='rain'?'':look+'-')+m)}
 function toggle(){if(state==='running')pause();else if(state==='paused')play(at)}
 var hideT;function show(){stage.classList.add('awake');clearTimeout(hideT);hideT=setTimeout(function(){if(state==='running')stage.classList.remove('awake')},2600)}
 
@@ -132,7 +145,9 @@ function full(){
 function after(){fullBtn.textContent=fsOn()||stage.classList.contains('fill')?'Exit full screen':'Full screen';show();setTimeout(paint,60)}
 fullBtn.addEventListener('click',full);
 document.addEventListener('fullscreenchange',after);document.addEventListener('webkitfullscreenchange',after);
-picks.forEach(function(b){b.addEventListener('click',function(){var m=+b.getAttribute('data-min');choose(m);if(history.replaceState)history.replaceState(null,'','#'+m);if(b.hasAttribute('data-jump')){stage.scrollIntoView({block:'center'});startBtn.focus({preventScroll:true})}})});
+picks.forEach(function(b){b.addEventListener('click',function(){pick(LOOK,+b.getAttribute('data-min'))})});
+kinds.forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-look');if(l!==LOOK)pick(l,FIRST[l])})});
+jumps.forEach(function(b){b.addEventListener('click',function(){pick(b.getAttribute('data-look'),+b.getAttribute('data-min'));stage.scrollIntoView({block:'center'});startBtn.focus({preventScroll:true})})});
 ['pointermove','pointerdown','focusin'].forEach(function(n){stage.addEventListener(n,show)});
 document.addEventListener('keydown',function(e){
   if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -141,8 +156,9 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&state==='running')awake(true)});
 window.addEventListener('resize',paint);
-function fromHash(){var m=+location.hash.slice(1);if(m>=1&&m<=5&&m%1===0)choose(m)}
+// #3 opens the three minute rain timer, #reading-10 the ten minute snow
+function fromHash(){var p=location.hash.slice(1).split('-'),m=+p.pop(),l=p.length?p.join('-'):'rain';if(SETS.hasOwnProperty(l)&&SETS[l].indexOf(m)>=0)choose(l,m)}
 window.addEventListener('hashchange',fromHash);
-choose(1);fromHash();
+choose('rain',1);fromHash();
 if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('700 40px Figtree'),document.fonts.load('400 40px Literata')]).then(function(){if(state!=='running')paint()});
 })();
