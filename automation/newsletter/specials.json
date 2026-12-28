@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2027-01-20",
+    "audience": "counselors",
+    "key": "special-counselor-week-counselors",
+    "subject": "Your week is coming",
+    "preview": "Ten pages, already written. Print what you want."
+  },
+  {
+    "date": "2027-01-20",
+    "audience": "teachers",
+    "key": "special-counselor-week-teachers",
+    "subject": "Do you know a school counselor?",
+    "preview": "Something free to pass down the hall."
+  }
+]

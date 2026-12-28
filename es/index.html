@@ -234,6 +234,14 @@ footer a{text-decoration:none;font-weight:600}
 
 @media(max-width:820px){.gift .btns{justify-content:center}}
 
+/* quiz banner */
+.ask{padding:72px 0}
+.askcard{display:grid;grid-template-columns:1fr 1.1fr;border-radius:32px;overflow:hidden;background:linear-gradient(120deg,var(--butter),var(--peach) 60%,var(--lilac));text-decoration:none}
+.askcard img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block}
+.askcard>div{padding:clamp(28px,4.4vw,56px)}.askcard h2{margin-top:0}.askcard p{font-size:18px;margin-bottom:26px;max-width:32em}
+.askcard:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+@media(max-width:760px){.ask{padding:56px 0}.askcard{grid-template-columns:1fr}.askcard img{min-height:0;height:170px}}
+
 /* proof */
 .proof{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
 .proof .quote{gap:18px}
@@ -241,6 +249,9 @@ footer a{text-decoration:none;font-weight:600}
 .proof .big{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
 @media(max-width:860px){.proof{grid-template-columns:1fr;gap:16px}.quote{padding:28px 26px}.quote blockquote{font-size:19px}}
 @media(max-width:700px){section{padding:64px 0}.hero{padding:52px 0 60px}.btns .btn{text-align:center}}
+/* tighter spacing */
+section{padding:72px 0}.hero{padding:64px 0 72px}
+@media(max-width:700px){section{padding:52px 0}.hero{padding:44px 0 48px}}
 </style>
 </head>
 <body>
@@ -272,7 +283,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div>
       <div class="eyebrow">Atención plena para salones y hogares</div>
       <h1>Pausas breves. <em>Niños en calma.</em></h1>
-      <p class="lede">Atención plena sencilla y laica para niños y para los adultos que les enseñan. Respirar, observar y ser amables, una práctica corta a la vez, con base en lo que dos décadas de investigación en el aula encontraron de verdad. Sin gurús, sin jerga, sin registro.</p>
+      <p class="lede">Atención plena sencilla y laica para niños y para los adultos que les enseñan. Una práctica corta a la vez, y cada una es un guion que puedes leer en voz alta.</p>
       <div class="btns">
         <a class="btn solid" href="#gift">Descarga el folleto gratis</a>
         <a class="btn ghost" href="/app/es/">Abre la app de práctica gratis</a>
@@ -287,8 +298,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <span class="core" id="cue">toca</span>
       </button>
       <p id="hint">Pruébalo ahora. Toca el círculo y respira con él.</p>
-      <a class="more" href="/app/es/">Nueve prácticas más en la app →</a>
-    </div>
+      </div>
   </div>
 </header>
 
@@ -298,88 +308,48 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="gift">
     <div class="eyebrow fade">Descarga gratis</div>
     <h2 class="fade">El folleto Respira Cinco.</h2>
-    <p class="sub fade">Cinco respiraciones para calmarse, de 4 a 10 años, cada una con su propia página ilustrada, más un póster para colgar. Gratis y sin dar tu correo. Descárgalo, imprímelo y úsalo mañana.</p>
+    <p class="sub fade">Cinco respiraciones para calmarse, de 4 a 10 años, más un póster para colgar. Nueve páginas, libres de copiar y sin dar tu correo.</p>
     <div class="btns fade"><a class="btn solid" href="/downloads/Respira-Cinco-Folleto.pdf" download>Descarga el folleto (PDF)</a><button type="button" class="tkm-share" hidden data-url="/es/#gift" data-title="Un folleto de respiración gratis para tu clase" data-text="Pensé que a tu clase le podría gustar esto. Es un folleto con cinco respiraciones para calmarse, de 4 a 10 años, cada una con su propia página ilustrada, más un póster para colgar. Es gratis y no pide correo.">Envíaselo a otro docente</button></div>
-    <small class="fade">Nueve páginas · se imprime en carta o A4 · libre de copiar para tu salón o tu hogar.</small>
-    <small class="fade">¿Eres docente? Hay un <a href="/es/primera-semana/">plan gratis para la primera semana</a> de regreso a clases.</small>
     <form class="tips fade" action="https://app.kit.com/forms/10387690/subscriptions" method="post">
       <h3>¿Quieres ayuda para usarlo?</h3>
-      <p>Dos correos cortos por semana, si los quieres. El martes, algo para probar y un imprimible que lo acompaña. El viernes, una práctica cortita y algo gratis. Por ahora los correos llegan en inglés.</p>
+      <p>Dos correos cortos por semana: algo para probar y algo gratis. Por ahora los correos llegan en inglés.</p>
       <div class="tips-row">
         <input type="email" name="email_address" placeholder="tu@correo.com" autocomplete="email" required aria-label="Correo electrónico">
         <select name="tags[]" required aria-label="Soy…"><option value="">Soy…</option><option value="27894277">Docente</option><option value="27894288">Consejero o consejera escolar</option><option value="27894296">Mamá, papá o familiar</option></select>
         <button class="btn ghost" type="submit">Quiero los consejos</button>
       </div>
-      <small>Es opcional y solo para adultos. Puedes darte de baja cuando quieras. <a href="/privacy.html">Privacidad (en inglés)</a></small>
+      <small>Solo para adultos. Puedes darte de baja cuando quieras. <a href="/privacy.html">Privacidad (en inglés)</a></small>
       <p class="tips-msg" role="status" hidden data-ok="Ya casi. Revisa tu correo y toca el botón para confirmar. Tu primer consejo llega el martes." data-bad="No se pudo enviar. Revisa el correo e inténtalo otra vez."></p>
     </form>
   </div>
   </div>
 </section>
 
-<section id="kit">
+<section class="ask" id="ask">
+  <div class="wrap">
+    <a class="askcard" href="/es/ayuda/">
+      <img src="/img/photos/hillside.jpg" alt="Un niño sentado con las piernas cruzadas en una colina de pasto, al atardecer" loading="lazy" width="1800" height="771">
+      <div><h2>Pregunta rápida: ¿cómo te ayudamos?</h2><p>¿No se duerme? ¿Vuelven alborotados del recreo? Cuéntanos qué pasa y te mostramos algo gratis y una buena herramienta. Son dos toques.</p><span class="btn solid">Ayúdame a encontrarlo</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="kit" style="padding-top:0">
   <div class="wrap">
     <div class="kit">
       <div class="kit-photo fade"><img src="/img/es/shelf/calm-corner-kit.jpg" alt="Páginas del Kit del Rincón de la Calma: letrero de bienvenida, póster de respiración, termómetro de emociones y tablero de opciones" loading="lazy" width="800" height="600"></div>
       <div>
         <div class="eyebrow fade">Nuestro kit para empezar</div>
         <h2 class="fade">El Kit del Rincón de la Calma.</h2>
-        <p class="sub fade">Un lugarcito adonde un niño puede ir cuando una emoción se hace grande. El kit trae lo que va en la pared y en la canasta. Elige cómo lo quieres.</p>
-        <p class="after fade">¿Es tu primer rincón de la calma? <a href="/es/calmcorner/">Mira cómo armarlo</a> en unos diez minutos.</p>
+        <p class="sub fade">Un lugarcito adonde un niño puede ir cuando una emoción se hace grande. Cinco pósters y veinticuatro tarjetas de práctica. Imprímelo hoy y cuélgalo mañana.</p>
+        <div class="btns fade"><a class="btn solid" href="https://teachkidsmeditation.gumroad.com/l/kit-rincon-de-la-calma" target="_blank" rel="noopener">Descargar · $13</a><a class="btn ghost" href="/es/calmcorner/#starter">Pósters en inglés, a tu puerta · desde $19</a></div>
+        <p class="after fade" id="programs"><span id="shelf"></span>¿Lo quieres todo? <a href="https://payhip.com/b/6Fwdg" target="_blank" rel="noopener">El Estante Completo</a> trae todos los guiones, tarjetas y pósters por $29. O <a href="/es/tienda/">mira toda la tienda</a>. También hay cursos completos en inglés para <a href="/educators/" hreflang="en">docentes</a> y <a href="/parents/" hreflang="en">familias</a>.</p>
       </div>
     </div>
-    <div class="ways">
-      <div class="way pdf fade"><div class="how">Descárgalo ahora</div><h3>Kit del Rincón de la Calma (Imprimibles digitales)</h3><p class="pad">Cinco pósters y veinticuatro tarjetas de práctica en un PDF al instante. Imprímelo hoy y cuélgalo mañana.</p><a class="btn solid" href="https://teachkidsmeditation.gumroad.com/l/kit-rincon-de-la-calma" target="_blank" rel="noopener">Descargar · $13</a></div>
-      <div class="way ship fade"><div class="how">Recíbelo en casa</div><h3>Kit del Rincón de la Calma (Pósters con envío)</h3><p class="pad">El letrero de bienvenida, un póster de respiración y cinco tarjetas impresas, enviados a tu puerta. Cada pieza se pide por separado. Por ahora, los impresos están en inglés.</p><a class="btn solid" href="/es/calmcorner/#starter">Mira las piezas · desde $19 cada una</a></div>
-    </div>
   </div>
 </section>
 
-<section class="wash" id="shelf">
-  <div class="wrap">
-    <div class="eyebrow fade">La tienda</div>
-    <h2 class="fade">Por dónde empezar.</h2>
-    <div class="goods">
-      <article class="good poster">
-        <div class="art"><img src="/img/es/shelf/square-breathing.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><h3>Respiración Cuadrada</h3><p>Recorre el cuadrado: inhala en cuatro, sostén en cuatro, exhala en cuatro, sostén en cuatro.</p><div class="row"><a class="go pdf" href="https://payhip.com/b/5d8yv" target="_blank" rel="noopener" aria-label="Respiración Cuadrada: Descargar · $3">Descargar · $3</a></div></div>
-      </article>
-      <article class="good poster">
-        <div class="art"><img src="/img/es/shelf/morning-minute.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><h3>El Minuto de la Mañana</h3><p>Treinta aperturas de un minuto para empezar el día escolar con calma y presencia.</p><div class="row"><a class="go pdf" href="https://payhip.com/b/Ak32E" target="_blank" rel="noopener" aria-label="El Minuto de la Mañana: Descargar · $4">Descargar · $4</a></div></div>
-      </article>
-      <article class="good poster">
-        <div class="art"><img src="/img/es/shelf/whole-shelf.jpg" alt="" loading="lazy" width="800" height="600"></div>
-        <div class="meta"><h3>El Estante Completo</h3><p>Todos los guiones, juegos de tarjetas y pósters en una sola descarga, más todo lo nuevo que se agregue este año escolar.</p><div class="row"><a class="go pdf" href="https://payhip.com/b/6Fwdg" target="_blank" rel="noopener" aria-label="El Estante Completo: Descargar · $29">Descargar · $29</a></div></div>
-      </article>
-    </div>
-    <div class="btns fade"><a class="btn solid" href="/es/tienda/">Mira toda la tienda</a></div>
-  </div>
-</section>
-
-<div class="fork" style="padding-top:72px" id="programs">
-  <div class="wrap">
-    <a class="t" href="/educators/" hreflang="en"><div><small>Doy clases · En inglés</small><b>The Aware Educator, para docentes y personal escolar</b></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="p" href="/parents/" hreflang="en"><div><small>Soy mamá o papá · En inglés</small><b>The Mindful Parent, para mamás, papás y quienes cuidan</b></div><span class="go" aria-hidden="true">→</span></a>
-  </div>
-</div>
-
-<section id="app" style="padding-top:0">
-  <div class="wrap">
-    <div class="appband fade">
-      <div><div class="eyebrow">La app de práctica gratis</div><h2>Una respiración que se ve, se oye y se mide.</h2><p>Ponla en la pantalla del salón o en un teléfono a la hora de dormir. Presiona empezar y todo el grupo sigue la misma respiración. Sin registro, sin anuncios.</p></div>
-      <a class="btn solid" href="/app/es/">Abre la app</a>
-    </div>
-  </div>
-</section>
-
-<div class="photo-band">
-  <div class="wrap">
-    <figure class="fade"><img src="/img/photos/hillside.jpg" alt="Un niño sentado con las piernas cruzadas en una colina de pasto, al atardecer" width="1800" height="771"></figure>
-  </div>
-</div>
-
-<section id="voices">
+<section class="wash" id="voices">
   <div class="wrap">
     <div class="eyebrow fade">Por qué confiar</div>
     <h2 class="fade">Enseñado en escuelas reales. Honesto con la investigación.</h2>
@@ -387,22 +357,17 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <figure class="quote a fade"><blockquote>“Escucho de la gente que lo está disfrutando, que lo espera con ganas y que después se siente relajada y en calma.”</blockquote><figcaption class="who">Líder de una escuela en la ciudad de Nueva York<small>Sobre una edición anterior de The Aware Educator, nuestro curso para docentes. Cita traducida del inglés.</small></figcaption></figure>
       <div class="quote b fade" id="science"><p class="big">Efectos pequeños y reales. Y los más fuertes empiezan con los adultos.</p><p>Una revisión de 2022, con 66 ensayos y 20,138 niños, encontró mejoras pequeñas y reales en la atención, el estrés y la conducta frente a no tener programa. <small>Dunning et al., 2022, <a href="https://doi.org/10.1136/ebmental-2022-300464" target="_blank" rel="noopener">BMJ Mental Health</a></small></p><a class="btn ghost" href="/es/ciencia/">Lee la investigación</a></div>
     </div>
-    <div class="maker fade">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fbe9a6"/><circle cx="32" cy="32" r="21" fill="#b8e4cc"/><circle cx="32" cy="32" r="12" fill="#9fd3ec"/><circle cx="32" cy="32" r="4" fill="#1d2433"/></svg>
-      <div><h3>Quién lo hace</h3><p>Teach Kids Meditation lo escriben instructores certificados de atención plena con formación en retórica y escritura, estudios religiosos y medios independientes, que enseñan meditación de atención plena a adultos y alumnos desde 2019.</p></div>
-    </div>
+    <p class="after fade">Escrito por instructores certificados de atención plena que enseñan a adultos y alumnos desde 2019.</p>
   </div>
 </section>
 
-<section class="wash" id="faq">
+<section id="faq">
   <div class="wrap">
     <div class="eyebrow">Preguntas</div>
     <h2>Bueno saber.</h2>
     <div class="faq">
       <details><summary>¿Es religioso?</summary><p>No. Las prácticas son laicas: prestar atención a la respiración, al cuerpo, a los sonidos y a las emociones, y practicar la amabilidad. Están escritas para encajar en las escuelas públicas y en familias de cualquier origen o de ninguno.</p></details>
-      <details><summary>¿Necesito experiencia en meditación para enseñarlo?</summary><p>No. Cada práctica está impresa como un guion que puedes leer en voz alta. The Aware Educator es para los adultos que quieren construir primero una práctica propia, y eso suele hacer más fácil la enseñanza.</p></details>
-      <details><summary>¿Para qué edades es?</summary><p>Mind Muscle está escrito para niños de 8 a 11 años y funciona mejor leído junto con un adulto. La mayoría de los imprimibles sirven desde preescolar hasta secundaria. The Aware Educator es para adultos.</p></details>
-      <details><summary>¿La atención plena sustituye la consejería o la terapia?</summary><p>No. Son herramientas cotidianas para la atención y la calma. Un niño que la está pasando mal merece el apoyo de un consejero escolar, un médico o un terapeuta con licencia.</p></details>
+      <details><summary>¿Necesito experiencia en meditación para enseñarlo?</summary><p>No. Cada práctica está impresa como un guion que puedes leer en voz alta.</p></details>
       <details><summary>¿Puedo compartir los PDF con otros maestros?</summary><p>Una compra cubre un salón o un hogar. ¿Lo compartes con un colega? Las licencias adicionales tienen descuento en <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a>.</p></details>
     </div>
   </div>
