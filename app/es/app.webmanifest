@@ -1,0 +1,44 @@
+{
+  "id": "/app/es/",
+  "start_url": "/app/es/",
+  "scope": "/app/",
+  "display": "standalone",
+  "name": "Teach Kids Meditation: Práctica",
+  "short_name": "TKM Práctica",
+  "description": "Respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Gratis, sin anuncios y sin registro.",
+  "lang": "es",
+  "dir": "ltr",
+  "background_color": "#fffdf8",
+  "theme_color": "#fffdf8",
+  "categories": [
+    "education",
+    "health",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
