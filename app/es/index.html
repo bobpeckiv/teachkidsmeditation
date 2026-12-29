@@ -15,11 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://teachkidsmeditation.com/app/es/">
 <meta name="theme-color" content="#fffdf8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="manifest" href="/app/es/app.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TKM Práctica">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbe9a6'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23b8e4cc'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%239fd3ec'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%231d2433'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(/app/fonts/figtree.woff2) format('woff2')}
+@font-face{font-family:Literata;font-weight:400;font-display:swap;src:url(/app/fonts/literata.woff2) format('woff2')}
 :root{--ink:#1d2433;--soft:#4a5468;--paper:#fffdf8;--wash:#f5f2ea;--hair:#e7e2d6;--butter:#fbe9a6;--peach:#f8c9a8;--lilac:#cfc8ee;--sky:#9fd3ec;--mint:#b8e4cc;
 --dawn:linear-gradient(120deg,var(--butter) 0%,var(--peach) 28%,var(--lilac) 55%,var(--sky) 78%,var(--mint) 100%);
 --head:'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif;--body:'Literata',Georgia,serif}
@@ -52,6 +54,21 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 .pass{margin-top:34px}
 .note{margin-top:34px;font-size:14.5px;color:var(--soft);max-width:640px}
 .note a{color:var(--ink)}
+
+/* on the home screen */
+.jump{margin-top:16px;font-size:16px;font-weight:700}.jump a{color:var(--ink);text-underline-offset:4px}
+.ready{margin-top:18px;font-size:15px;font-weight:700;color:var(--soft)}
+.get{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;background:var(--wash);border-radius:26px;padding:24px}
+.get img{width:72px;height:72px;border-radius:17px;box-shadow:0 2px 10px rgba(29,36,51,.14)}
+.get h2,.more h2{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.get p{font-family:var(--body);font-size:16px;line-height:1.45;color:var(--soft);margin-top:4px}
+.get .btn{grid-column:1/-1;justify-self:start;margin-top:12px;font-size:16px;padding:13px 26px}
+.get ol{grid-column:1/-1;margin:12px 0 0 22px;font-size:16px}.get li{margin-top:8px}.get li svg{width:20px;height:20px;vertical-align:-4px}
+.get .aside{grid-column:1/-1;font-size:15px}
+.more{margin-top:44px}.more ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.more a{display:block;height:100%;border:1.5px solid var(--hair);border-radius:20px;padding:15px 18px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;line-height:1.3}
+.more a:hover{border-color:var(--ink)}.more a span{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;padding:13px 20px;border-radius:18px;z-index:10}
 
 /* player */
 #player{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--paper)}
@@ -115,9 +132,26 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <div class="eyebrow">Práctica</div>
   <h1>Elige una.<br>Pruébala un minuto.</h1>
   <p class="lede">Respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Toca empezar y sigue el ritmo, a solas o con toda la clase.</p>
+  <p class="jump" id="jump" hidden><a href="#get">Ponla en tu teléfono</a></p>
+  <p class="ready" id="ready" role="status" hidden></p>
   <div class="grid" id="grid"></div>
+  <section class="get" id="get" hidden>
+    <img src="/app/icons/icon-192.png" alt="" width="72" height="72">
+    <div><h2>Ponla en tu teléfono</h2><p>Tiene su propio ícono, se abre en pantalla completa y funciona sin wifi. Es gratis y no necesitas ninguna tienda de apps.</p></div>
+    <button type="button" class="btn" id="getgo">Agregarla a mi teléfono</button>
+  </section>
   <p class="pass"><button type="button" class="tkm-share" hidden data-url="/app/es/" data-title="Una app de respiración gratis para tu clase" data-text="Pensé que a tu clase le podría gustar esto. Es una app con respiraciones que se ven y se escuchan, un ejercicio de los sentidos y un temporizador tranquilo. Funciona en cualquier navegador. Es gratis, sin anuncios y sin registrarse.">Envíaselo a otro docente</button></p>
-  <p class="note">Es gratis. Sin registro, sin anuncios, y no se guarda ni se envía nada. Si se cae la conexión, sigue funcionando, con una versión más sencilla de los sonidos que no hayan cargado. Estas prácticas son educativas y no sustituyen la atención médica o psicológica. ¿Las quieres en la pared? Mira la <a href="/calmcorner/">guía del rincón de la calma</a> (en inglés).</p>
+  <section class="more" id="more">
+    <h2>Para los adultos</h2>
+    <ul>
+      <li><a href="/es/tienda/">Kits y pósters para el rincón de la calma<span>Imprímelos hoy o pídelos por correo.</span></a></li>
+      <li><a href="/es/diapositivas/">Diapositivas gratis<span>Tres juegos en español para el salón.</span></a></li>
+      <li><a href="/es/calmcorner/">Arma un rincón de la calma<span>Cuatro pasos, en el salón o en casa.</span></a></li>
+      <li><a href="/es/ahora-mismo/">Qué decirle a un niño alterado<span>Palabras exactas para momentos difíciles.</span></a></li>
+      <li><a href="/es/primera-semana/">La primera semana de clases<span>Un plan gratis de cinco días.</span></a></li>
+    </ul>
+  </section>
+  <p class="note">Es gratis. Sin registro, sin anuncios, y nunca recibimos lo que practicas. Si se cae la conexión, sigue funcionando, con una versión más sencilla de los sonidos que no hayan cargado. Estas prácticas son educativas y no sustituyen la atención médica o psicológica. ¿Las quieres en la pared? Mira la <a href="/es/calmcorner/">guía del rincón de la calma</a>.</p>
 </main>
 
 <section id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle">
@@ -181,7 +215,7 @@ var EX=[
 var ac=null,master=null,bed=null,bedGain=null,muted=false,sound='rain';
 try{sound=localStorage.getItem('tkm-sound')||'rain';muted=localStorage.getItem('tkm-muted')==='1';}catch(e){}
 function audio(){
-  if(ac)return ac;
+  if(ac){if(ac.state!=='running')ac.resume().catch(function(){});return ac;} // iPhones stop the sound when you leave the app
   var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
   ac=new A();master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);return ac;
 }
@@ -419,6 +453,7 @@ var want=location.hash.replace('#','');if(want){var hit=EX.filter(function(x){re
 })();
 </script>
 <script src="/share.js" defer></script>
+<script src="/app/install.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
