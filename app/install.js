@@ -8,6 +8,7 @@ var T=es?{
   saving:'Guardando los sonidos para usarla sin wifi…',ready:'Lista. Ya funciona sin wifi.',later:'Terminaremos de guardar los sonidos la próxima vez que tengas conexión.',
   offline:'Esa página necesita internet. Las prácticas de aquí funcionan sin conexión.',
   ios:['Toca Compartir '+SHARE+'. Si no lo ves, toca los tres puntos junto a la dirección y luego Compartir.','Baja y toca <b>Agregar a Inicio</b>.','Si aparece <b>Abrir como app web</b>, déjalo activado. Toca <b>Agregar</b>.'],
+  calm:'Solo agrega un ícono que abre esta página de teachkidsmeditation.com. No pide registro ni pago, y puedes borrarlo cuando quieras.',
   iosAside:'¿Llegaste desde Pinterest, Instagram u otra app? Abre primero esta página en Safari.',
   android:['Toca el menú del navegador, los tres puntos de arriba.','Toca <b>Agregar a la pantalla principal</b> o <b>Instalar app</b>.'],
   desk:['En tu teléfono, abre <b>teachkidsmeditation.com/app/es</b>.','Toca <b>Agregarla a mi teléfono</b> y sigue los pasos.'],
@@ -16,6 +17,7 @@ var T=es?{
   saving:'Saving the sounds so this works without wifi…',ready:'All set. This works without wifi now.',later:"We'll finish saving the sounds next time you're online.",
   offline:'That page needs the internet. The practices here work without it.',
   ios:['Tap Share '+SHARE+'. If you don\'t see it, tap the three dots by the address, then Share.','Scroll down and tap <b>Add to Home Screen</b>.','If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.'],
+  calm:'All this does is add an icon that opens this page from teachkidsmeditation.com. There\'s no sign-up and nothing to pay, and you can delete it anytime.',
   iosAside:'Did you get here from Pinterest, Instagram or another app? Open this page in Safari first.',
   android:['Tap the browser menu, the three dots at the top.','Tap <b>Add to Home screen</b> or <b>Install app</b>.'],
   desk:['On your phone, open <b>teachkidsmeditation.com/app</b>.','Tap <b>Add it to my phone</b> and follow the steps.'],
@@ -67,7 +69,7 @@ btn.addEventListener('click',function(){
   if(ask){var p=ask;ask=null;btn.textContent=label;p.prompt();return;}
   var kind=ios?'ios':android?'android':'desk',ol=document.createElement('ol');
   ol.tabIndex=-1;ol.innerHTML=T[kind].map(function(s){return '<li>'+s+'</li>';}).join('');box.appendChild(ol);
-  if(ios){var p2=document.createElement('p');p2.className='aside';p2.textContent=T.iosAside;box.appendChild(p2);}
+  (ios?[T.calm,T.iosAside]:[T.calm]).forEach(function(s){var n=document.createElement('p');n.className='aside';n.textContent=s;box.appendChild(n);});
   btn.hidden=true;ol.focus();
 });
 })();
