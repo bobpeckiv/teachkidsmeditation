@@ -314,11 +314,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <script>{
 const S='https://teachkidsmeditation.com/',G='https://teachkidsmeditation.gumroad.com/l/',P='https://payhip.com/b/',R=S+'es/ahora-mismo/#';
 const kit=['Kit del Rincón de la Calma','$13',G+'kit-rincon-de-la-calma','Cinco pósters y 24 tarjetas, para tener un lugar listo antes de la próxima vez.'];
-const cinco=['Respiración de los Cinco Dedos','$3',P+'QFXqS','Recorren su propia mano, así que sirve en cualquier parte.'];
-const clima=['El Clima de mis Emociones','$4',P+'lRTzZ','Señalan sol, nubes o tormenta. No hace falta hablar.'];
-const trans=['Transiciones con Calma','$4',P+'MdLvs','Guiones para el pasillo, el recreo, el almuerzo y justo antes de un examen.'];
-const minuto=['El Minuto de la Mañana','$4',P+'Ak32E','Treinta aperturas de un minuto que lees en voz alta.'];
-const tarjetas=['Tarjetas del Rincón de la Calma','$4',P+'C9x68','Son 24 tarjetas. Deja que el niño elija una.'];
+const cinco=['Respiración de los Cinco Dedos','$3',G+'respiracion-de-los-cinco-dedos','Recorren su propia mano, así que sirve en cualquier parte.'];
+const clima=['El Clima de mis Emociones','$4',G+'el-clima-de-mis-emociones','Señalan sol, nubes o tormenta. No hace falta hablar.'];
+const trans=['Transiciones con Calma','$4',G+'transiciones-con-calma','Guiones para el pasillo, el recreo, el almuerzo y justo antes de un examen.'];
+const minuto=['El Minuto de la Mañana','$4',G+'el-minuto-de-la-manana','Treinta aperturas de un minuto que lees en voz alta.'];
+const tarjetas=['Tarjetas del Rincón de la Calma','$4',G+'tarjetas-rincon-de-la-calma','Son 24 tarjetas. Deja que el niño elija una.'];
 const guiones=['30 Guided Meditation Scripts (en inglés)','$9',G+'meditation-scripts','Una página cada uno, para leer a un grupo. Cada guion dice para qué edades es.'];
 const libro=['The Mindful Parent Workbook (en inglés)','$19',G+'mindful-parent-workbook','Catorce lecciones cortas para ti. Ellos aprenden al verte.'];
 // para adolescentes: pósters sencillos, sin caricaturas
@@ -335,7 +335,7 @@ parent:{name:'Mis hijos',group:'Varios niños juntos',rows:[
 ['meltdown','Un berrinche, ahora o hace un momento','Qué decir en un berrinche',R+'store','Quédate cerca y habla muy poco. Aquí tienes las palabras.',kit,
   {teens:{f:['El ejercicio 5-4-3-2-1',S+'es/5-4-3-2-1-para-ninos/#ages','Ahora mismo, quédate cerca y habla poco. Enséñale esto después, cuando ya haya pasado.'],p:pasar}}],
 ['hitting','Se están peleando o pegando','Qué decir cuando pegan',R+'hitting','Primero ponte en medio. Quién empezó puede esperar.',clima,{only:'group',teens:{p:pasar}}],
-['sleep','No quieren dormir','Qué hacer cuando no se duermen',R+'sleep','Luz baja y las mismas pocas palabras cada vez.',['Recorrido del Cuerpo para Dormir','$4',P+'EJ6ca','Siete guiones para leer a la hora de dormir.'],
+['sleep','No quieren dormir','Qué hacer cuando no se duermen',R+'sleep','Luz baja y las mismas pocas palabras cada vez.',['Recorrido del Cuerpo para Dormir','$4',G+'recorrido-del-cuerpo-para-dormir','Siete guiones para leer a la hora de dormir.'],
   {teens:{f:['Una respiración tranquila en la app',S+'app/es/','Baja la luz y deja que elija la respiración y el sonido.'],p:inhala}}],
 ['scared','Tienen miedo o mucha preocupación','Ayuda para una angustia grande',R+'panic','Qué hacer primero y cuándo llamar a alguien.',cinco,{teens:{p:pasar}}],
 ['words','No saben decir lo que sienten','La app de respiración gratis',S+'app/es/','Primero respiren juntos. Después hablan.',clima,
@@ -363,7 +363,7 @@ teacher:{name:'Un salón de clases',group:'Un grupo o toda la clase',rows:[
 ['end-of-day','El final del día se descontrola','Diapositivas de calma para la salida',S+'es/diapositivas/#salida','Ponlas mientras guardan sus cosas.',trans,{only:'group',teens:{f:lluvia,p:inhala}}],
 ['learn','Quiero aprender a enseñar esto','Cómo enseñar meditación (en inglés)',S+'how-to-teach-meditation/','Una guía clara con un guion de tres minutos y consejos por edad.',['The Aware Educator Bundle (en inglés)','$49',G+'aware-educator-bundle','El curso completo para docentes, con el cuaderno de los niños y los pósters.'],
   {teens:{p:['The Aware Educator Bundle (en inglés)','$49',G+'aware-educator-bundle','El curso completo para ti. El cuaderno para estudiantes que incluye es para niños de 8 a 11 años.']}}],
-['everything','Lo quiero todo para mi salón','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Puedes copiarlo para toda la clase. De 4 a 10 años, con la Respiración cuadrada para los más grandes.',['El Estante Completo','$29',P+'6Fwdg','Todos los guiones, tarjetas y pósters en una sola descarga.'],{only:'group',not:['teens']}]]},
+['everything','Lo quiero todo para mi salón','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Puedes copiarlo para toda la clase. De 4 a 10 años, con la Respiración cuadrada para los más grandes.',['El Estante Completo','$29',G+'el-estante-completo','Todos los guiones, tarjetas y pósters en una sola descarga.'],{only:'group',not:['teens']}]]},
 counselor:{name:'Niños que oriento',group:'Un grupo',rows:[
 ['group','Tengo que dirigir un grupo','Recursos gratis para consejeros (en inglés)',S+'counselors/','Un póster para tu puerta y más, sin dar tu correo.',['Mind Muscle Small Group (en inglés)','$9',G+'mind-muscle-small-group','Seis sesiones para 3.º a 5.º grado, planeadas y con guion.'],
   {only:'group','3-5':{p:guiones},'6-8':{p:guiones},teens:{f:sentidos,p:inhala}}],
