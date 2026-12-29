@@ -1,0 +1,25 @@
+name: Tell Bing about changed pages
+
+# IndexNow passes changed page addresses to Bing, Yandex and others. Google doesn't take part;
+# it reads sitemap.xml. The key is public by design: it has to sit on the site as a text file.
+on:
+  push:
+    branches: [main]
+    paths: ["**/index.html", "index.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send the changed pages once the site has updated
+        env:
+          KEY: 1843aa862d4bb48f68530e42e8dcec2e
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/indexnow.py
