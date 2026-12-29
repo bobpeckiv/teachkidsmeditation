@@ -36,6 +36,15 @@ def send_day(today):
             return d
 
 
+def send_time(now):
+    """8:15 am Central, however early the job runs. A late job sends in 15 minutes, or next morning if it's evening."""
+    morning = now.astimezone(CENTRAL).replace(hour=8, minute=15, second=0, microsecond=0)
+    soon = now.astimezone(CENTRAL) + timedelta(minutes=15)
+    if soon <= morning:
+        return morning
+    return soon if soon < morning.replace(hour=18, minute=0) else morning + timedelta(days=1)
+
+
 def step(joined, day):
     """Which email someone is due on a sending day, like "03-fri". None before week 1."""
     first = joined + timedelta(days=(TUESDAY - joined.weekday() - 1) % 7 + 1)
@@ -70,13 +79,13 @@ def body(key, links):
 
 
 def schedule(name, key, email, people, links):
-    """Schedule one email to these people, 15 minutes from now."""
+    """Schedule one email to these people."""
     print(f"{name}: {len(people)} people")
     if DRY or not people:
         return
     tid = tag_id(f"tips-{key}")
     retag(tid, people)
-    send_at = (datetime.now(timezone.utc) + timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    send_at = send_time(datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     call("POST", "/broadcasts", {
         "subject": email["subject"], "preview_text": email["preview"], "content": body(key, links),
         "description": name, "public": False,
