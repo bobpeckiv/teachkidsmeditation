@@ -371,6 +371,7 @@ function totalRounds(){return cur.fixed||Math.max(1,Math.round(mins*60/cycleLen(
 function start(){
   var a=audio();if(a&&a.state==='suspended')a.resume();
   state='run';keepAwake();startBed();bell(528,0.5);
+  if(window.tkmCount)tkmCount('Practice started',{practice:cur.id,minutes:cur.fixed||cur.kind==='steps'?'set length':mins+' min',app:navigator.standalone===true||matchMedia('(display-mode: standalone)').matches?'on home screen':'in browser'});
   $('setrow').style.visibility='hidden';
   go.textContent='Pause';againB.hidden=true;
   if(cur.kind==='steps'){go.hidden=true;nextB.hidden=false;stepI=0;showStep();return;}
@@ -456,5 +457,6 @@ var want=location.hash.replace('#','');if(want){var hit=EX.filter(function(x){re
 <script src="/share.js" defer></script>
 <script src="/app/install.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/count.js" defer></script>
 </body>
 </html>

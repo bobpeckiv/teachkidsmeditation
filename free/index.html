@@ -381,5 +381,6 @@ function show(ok){m.textContent=ok?m.dataset.ok:m.dataset.bad;m.hidden=false;b.d
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.status!=='success'&&d.url)location.href=d.url;else show(d.status==='success')}).catch(function(){f.submit()})})});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/count.js" defer></script>
 </body>
 </html>
