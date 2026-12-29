@@ -6,7 +6,9 @@ parents. After that everybody shares the "bank" emails. Kit's free plan has no
 sequences, so on each sending day this works out which email each person is due,
 tags the people due the same email, and schedules a broadcast to that tag.
 
-The signup form tags people Teacher, Counselor or Parent. Subjects and previews
+The signup form tags people Teacher, Counselor or Parent. People who arrive because
+another newsletter recommended us in Kit have no such tag, so they get the teacher
+emails. Kit puts them on a form it names "Creator Network". Subjects and previews
 live in emails.json, and bodies in emails/<audience>-<week>-<day>.html or
 emails/bank-<week>-<day>.html. Links in the bodies are names like {{cards}}, and
 links.json says where each name goes, so moving a product is a one-line change.
@@ -24,6 +26,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from welcome import call, pages, tag_id
 
 AUDIENCES = {"teachers": 27894277, "counselors": 27894288, "parents": 27894296}  # tags set by Kit form 10387690
+NETWORK_FORM, NETWORK_AUDIENCE = "Creator Network", "teachers"
 TUESDAY, FRIDAY = 1, 4
 CENTRAL = ZoneInfo("America/Chicago")
 DRY = "--dry-run" in sys.argv
@@ -55,6 +58,13 @@ def step(joined, day):
 
 def local_date(stamp):
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(CENTRAL).date()
+
+
+def network_subscribers():
+    """People who came through a Kit recommendation, or nobody if Kit hasn't made the form yet."""
+    for f in pages("/forms?status=all", "forms"):
+        if f["name"] == NETWORK_FORM:
+            yield from pages(f"/forms/{f['id']}/subscribers?status=active", "subscribers")
 
 
 def retag(tid, people):
@@ -137,6 +147,16 @@ def main():
             key = f"{audience}-{step(start, day)}"
             if key in emails:
                 due[key].add(s["id"])
+
+    # Someone who also picked an audience on our own form stays with that one.
+    tagged = set(joined)
+    for s in network_subscribers():
+        if s["id"] in tagged:
+            continue
+        joined[s["id"]] = start = local_date(s["added_at"])
+        key = f"{NETWORK_AUDIENCE}-{step(start, day)}"
+        if key in emails:
+            due[key].add(s["id"])
 
     # The bank is shared, so someone with two tags goes by their earliest and gets each email once.
     last_week = max(key[5:7] for key in emails if key.startswith("bank-"))
