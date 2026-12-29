@@ -270,7 +270,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow">For teachers and counselors</div>
     <h1>Free for your <em>classroom.</em></h1>
     <p class="lede">Everything we give away, all in one place. Take what you need for tomorrow. There’s no email to enter and nothing to sign up for.</p>
-    <div class="jump"><a href="#board" style="background:var(--sky)">For the board</a><a href="#print" style="background:var(--butter)">To print</a><a href="#counselors" style="background:var(--peach)">For counselors</a><a href="#read" style="background:var(--mint)">To read</a><a href="#spanish" style="background:var(--lilac)" lang="es">En español</a></div>
+    <div class="jump"><a href="#board" style="background:var(--sky)">For the board</a><a href="#print" style="background:var(--butter)">To print</a><a href="#groups" style="background:var(--hair)">For groups</a><a href="#counselors" style="background:var(--peach)">For counselors</a><a href="#read" style="background:var(--mint)">To read</a><a href="#spanish" style="background:var(--lilac)" lang="es">En español</a></div>
     <div class="btns"><button type="button" class="tkm-share" hidden data-url="/free/" data-title="Free things for your classroom" data-text="I thought you might like this. It&#39;s one page with free classroom timers, calm slides, printables and read-aloud scripts. There&#39;s no email or sign-up.">Send this to a teacher friend</button></div>
   </div>
 </header>
@@ -310,7 +310,20 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
-<section class="wash" id="counselors">
+<section class="wash" id="groups">
+  <div class="wrap">
+    <div class="eyebrow fade">For workshops and groups</div>
+    <h2 class="fade">Lead one for the grown-ups.</h2>
+    <p class="sub fade">Slides with every word written out, for parent nights, staff meetings and friends. There’s <a href="/workshops/#pack">a leader’s pack to print</a> and <a href="/workshops/#listen">quiet sounds with bells</a>, too.</p>
+    <ul class="free wide">
+      <li class="fade"><a class="art" href="/workshops/#workshop" tabindex="-1" aria-hidden="true"><img src="/img/workshops/workshop.jpg" alt="" loading="lazy" width="1280" height="720"></a><div class="in"><h3><a href="/workshops/#workshop">One-hour workshop</a></h3><p>Two short practices, and everyone leads a quiet minute.</p><div class="row"><a class="get" href="/downloads/One-Hour-Workshop-Slides.pptx" download aria-label="Download: One-hour workshop">Download</a><a class="see" href="/workshops/#workshop" aria-label="See inside: One-hour workshop">See inside</a></div></div></li>
+      <li class="fade"><a class="art" href="/workshops/#group" tabindex="-1" aria-hidden="true"><img src="/img/workshops/group.jpg" alt="" loading="lazy" width="1280" height="720"></a><div class="in"><h3><a href="/workshops/#group">Four-week group</a></h3><p>Four 45-minute meetings for a small group.</p><div class="row"><a class="get" href="/downloads/Four-Week-Group-Slides.pptx" download aria-label="Download: Four-week group">Download</a><a class="see" href="/workshops/#group" aria-label="See inside: Four-week group">See inside</a></div></div></li>
+      <li class="fade"><a class="art" href="/workshops/#book-club" tabindex="-1" aria-hidden="true"><img src="/img/workshops/club.jpg" alt="" loading="lazy" width="1280" height="720"></a><div class="in"><h3><a href="/workshops/#book-club">Book club</a></h3><p>Four meetings that work with almost any book.</p><div class="row"><a class="get" href="/downloads/Book-Club-Slides.pptx" download aria-label="Download: Book club">Download</a><a class="see" href="/workshops/#book-club" aria-label="See inside: Book club">See inside</a></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="counselors">
   <div class="wrap">
     <div class="eyebrow fade">For school counselors</div>
     <h2 class="fade">Help kids find your door.</h2>
@@ -322,7 +335,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
-<section id="read">
+<section class="wash" id="read">
   <div class="wrap">
     <div class="eyebrow fade">To read</div>
     <h2 class="fade">When you need the words.</h2>
@@ -346,7 +359,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
 </section>
 
-<section class="wash" id="more">
+<section id="more">
   <div class="wrap gift">
     <form class="tips fade" action="https://app.kit.com/forms/10387690/subscriptions" method="post">
       <h3>Want a new idea now and then?</h3>
@@ -360,6 +373,20 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p class="tips-msg" role="status" hidden data-ok="Almost there. Check your inbox and tap the button to confirm. Your first tip comes on Tuesday." data-bad="That didn’t go through. Please check the address and try again."></p>
     </form>
     <p class="fine fade" style="margin-left:auto;margin-right:auto">Ready for more? Our <a href="/shop/">shop</a> has the full kits, posters and script packs, starting with the <a href="/calmcorner/">Calm Corner Kit</a>.</p>
+  </div>
+</section>
+
+<section class="wash" id="shop">
+  <div class="wrap">
+    <div class="eyebrow fade">From our shop</div>
+    <h2 class="fade">When you want the whole set.</h2>
+    <p class="sub fade">The free things are yours either way. These are what we sell, to print at home or have shipped.</p>
+    <div class="goods">
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/calm-corner-kit" target="_blank" rel="noopener"><img src="/img/shelf/calm-corner-kit.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>Calm Corner Kit (Digital Printouts)</h3><p>Five posters and twenty-four practice cards to print.</p><span>Download · $13</span></div></a>
+      <a class="good fade" href="https://shop.teachkidsmeditation.com/product/35462173" target="_blank" rel="noopener"><img src="/img/corner/take-five.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>Take Five poster</h3><p>Five breaths kids can take anywhere.</p><span>Printed and shipped · from $19</span></div></a>
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/aware-educator-bundle" target="_blank" rel="noopener"><img src="/img/shelf/aware-educator-bundle.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>The Aware Educator Bundle</h3><p>The teacher course, a facilitator guide for staff groups, the student workbook, printables and posters.</p><span>Download · $49</span></div></a>
+    </div>
+    <p class="fine fade">Shipped posters and more printables are in <a href="/shop/">the shop</a>.</p>
   </div>
 </section>
 

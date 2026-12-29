@@ -131,6 +131,15 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .split figure{border-radius:28px;overflow:hidden;aspect-ratio:4/3}
 .fine{font-size:14.5px;color:var(--ink-soft);margin-top:24px;max-width:50em}
 .fine a,.sub a,details p a{color:var(--ink);font-weight:600}
+.goods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:860px){.goods{grid-template-columns:1fr}}
+.good{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:var(--r);overflow:hidden;background:var(--paper);text-decoration:none;transition:transform .2s}
+.good:hover{transform:translateY(-3px)}
+.good img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.good div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.good h3{font-size:20px;letter-spacing:-.015em;line-height:1.2}
+.good p{font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
+.good span{margin-top:auto;padding-top:10px;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -312,6 +321,20 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <li class="fade"><b><a href="/educators/">The Aware Educator</a></b>A mindfulness course for teachers and counselors, with practices for the classroom.</li>
     </ul>
     <p class="fine fade">Two books we'd hand to a friend: <em>Crying Is Like the Rain</em> by Heather Hawk Feinberg, a picture book that treats feelings like weather, and <em>Mindful Teaching and Teaching Mindfulness</em> by Deborah Schoeberlein David. There are more on <a href="/books/">our books page</a>.</p>
+  </div>
+</section>
+
+<section class="wash" id="shop">
+  <div class="wrap">
+    <div class="eyebrow fade">From our shop</div>
+    <h2 class="fade">Something to teach from.</h2>
+    <p class="sub fade">Scripts to read aloud, slides to put on the board, and a poster for the wall.</p>
+    <div class="goods">
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/meditation-scripts" target="_blank" rel="noopener"><img src="/img/shelf/meditation-scripts.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>30 Guided Meditation Scripts</h3><p>One page each, ready to read to a group of kids.</p><span>Download · $9</span></div></a>
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/morning-minute-slides" target="_blank" rel="noopener"><img src="/img/shelf/morning-minute-slides.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>Morning Minute Slides</h3><p>Thirty one-minute openers to project, with the script in the notes.</p><span>Download · $5</span></div></a>
+      <a class="good fade" href="https://shop.teachkidsmeditation.com/product/35462173" target="_blank" rel="noopener"><img src="/img/corner/take-five.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>Take Five poster</h3><p>Five breaths kids can take anywhere.</p><span>Printed and shipped · from $19</span></div></a>
+    </div>
+    <p class="fine fade">Shipped posters and more printables are in <a href="/shop/">the shop</a>.</p>
   </div>
 </section>
 
