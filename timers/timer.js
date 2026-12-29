@@ -115,7 +115,7 @@ function loop(){
   if(now()>=TOTAL){at=TOTAL;set('done');awake(false);said.textContent='The timer is finished.';paint();if(document.activeElement===document.body)againBtn.focus({preventScroll:true});return}
   frame++;if(frame%2===0)paint();requestAnimationFrame(loop);
 }
-function play(from){audio();at=from;t0=performance.now()-from*1000;var fresh=state!=='paused';set('running');sounds(from);awake(true);if(fresh)said.textContent=spoken()+' starting.';requestAnimationFrame(loop);show()}
+function play(from){audio();at=from;t0=performance.now()-from*1000;var fresh=state!=='paused';set('running');sounds(from);awake(true);if(fresh){said.textContent=spoken()+' starting.';if(window.tkmCount)tkmCount('Timer started',{timer:LOOK,minutes:MIN+' min'})}requestAnimationFrame(loop);show()}
 function pause(){if(state!=='running')return;at=now();set('paused');hush();awake(false);said.textContent='Paused.';paint()}
 function ready(){at=0;hush();awake(false);set('ready');paint()}
 function spoken(){return LOOK==='rain'?WORDS[MIN]:NUMBER[MIN]+' minute '+QUIET.LOOKS[LOOK].name+' timer'}
