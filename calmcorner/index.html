@@ -289,6 +289,9 @@ nav ul a[aria-current]{color:var(--ink)}
 .scard li a::before{content:counter(k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:800}
 .scard li b{font-size:17px;letter-spacing:-.01em}.scard li span{font-size:14px;color:var(--ink-soft)}
 .logo{white-space:nowrap;flex:none}nav ul a{white-space:nowrap}@media(min-width:981px) and (max-width:1280px){nav ul{gap:16px;font-size:14px}}
+.cc-photo{border-radius:28px;overflow:hidden;border:1px solid var(--hair)}.cc-photo img{display:block;width:100%;height:auto}
+@media(min-width:981px){.cc-split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:44px;align-items:center;max-width:1240px}.cc-split h1{font-size:clamp(38px,4vw,52px)}}
+@media(max-width:980px){.cc-hero{padding-top:56px}.cc-split{display:flex;flex-direction:column}.cc-text{display:contents}.cc-text .lede,.cc-text .jump{order:2}.cc-photo{order:1;margin:4px 0 26px}}
 </style>
 </head>
 <body id="top">
@@ -313,7 +316,8 @@ nav ul a[aria-current]{color:var(--ink)}
 </nav>
 
 <header class="cc-hero">
-  <div class="wrap">
+  <div class="wrap cc-split">
+    <div class="cc-text">
     <div class="eyebrow">For classrooms, counselors and homes</div>
     <h1>Calm corner ideas <br><em>for school and home.</em></h1>
     <p class="lede">A calm corner, or calm down corner, is a small place to come back to. When a feeling gets big, a kid can go there, let it settle, and rejoin everyone. It takes about ten minutes to set one up, and most of it you already own.</p>
@@ -323,6 +327,8 @@ nav ul a[aria-current]{color:var(--ink)}
       <a class="btn ghost" href="#ideas">Ideas by room</a>
       <a class="btn ghost" href="/downloads/Calm-Corner-Setup-Page.pdf" download>Free setup page (PDF)</a>
     </div>
+    </div>
+    <figure class="cc-photo"><img src="/img/photos/calm-corner-room.jpg" srcset="/img/photos/calm-corner-room-900.jpg 900w, /img/photos/calm-corner-room.jpg 1536w" sizes="(max-width:980px) calc(100vw - 56px), 620px" alt="A sunny calm corner with a Box Breathing poster and a Welcome to the Calm Corner poster on the wall, floor cushions, a sand timer, practice cards, books and a soft blanket" width="1536" height="1024" fetchpriority="high"></figure>
   </div>
 </header>
 
