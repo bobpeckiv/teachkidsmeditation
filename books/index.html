@@ -124,6 +124,15 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .book p a{color:var(--ink);font-weight:600}
 .book p.es{font-family:var(--font-head);font-size:14.5px;margin-top:10px}
 .tag{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;background:var(--butter);border-radius:999px;padding:4px 11px;margin-bottom:10px}
+.goods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:860px){.goods{grid-template-columns:1fr}}
+.good{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:var(--r);overflow:hidden;background:var(--paper);text-decoration:none;transition:transform .2s}
+.good:hover{transform:translateY(-3px)}
+.good img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.good div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.good h3{font-size:20px;letter-spacing:-.015em;line-height:1.2}
+.good p{font-size:15.5px;line-height:1.5;color:var(--ink-soft)}
+.good span{margin-top:auto;padding-top:10px;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -228,14 +237,29 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 
 <section>
   <div class="wrap">
-    <h2 class="fade">No book handy?</h2>
+    <h2 class="fade">Where to go next.</h2>
     <ul class="short">
+      <li class="fade"><b><a href="/workshops/#book-club">Start a book club</a></b>Free slides and questions for four meetings, with any book.</li>
       <li class="fade"><b><a href="/#gift">The Take Five booklet</a></b>Five breathing practices with pictures, for ages 4 to 10. Free to print.</li>
       <li class="fade"><b><a href="/meditations/">Free guided meditations</a></b>Short videos we like. Press play and do one together.</li>
       <li class="fade"><b><a href="/how-to-teach-meditation/">How to teach meditation to a child</a></b>Five steps and a three-minute script to read aloud.</li>
       <li class="fade"><b><a href="/science/">The science</a></b>What studies of mindfulness with kids and teachers have found.</li>
     </ul>
     <p class="fine fade">We don't earn anything from these links. They go to a publisher, a bookseller or a page about the book, and your library or local bookshop is just as good. Ages come from publishers, reviewers and reading groups, so go by the child in front of you. Books are no substitute for medical or psychological care.</p>
+  </div>
+</section>
+
+<section class="wash" id="shop">
+  <div class="wrap">
+    <div class="eyebrow fade">From our shop</div>
+    <h2 class="fade">Our own workbooks.</h2>
+    <p class="sub fade">They’re for grown-ups to do alone or with a group, and they’re PDFs you print at home. Printed copies are coming this winter.</p>
+    <div class="goods">
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/mindful-parent-workbook" target="_blank" rel="noopener"><img src="/img/shelf/mindful-parent-workbook.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>The Mindful Parent Workbook</h3><p>Fourteen lessons for parents and caregivers, with guided practices and journal pages.</p><span>Download · $19</span></div></a>
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/mindful-parent-bundle" target="_blank" rel="noopener"><img src="/img/shelf/mindful-parent-bundle.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>The Mindful Parent Bundle</h3><p>The workbook, a guide for parent groups, the kids’ workbook, scripts and twelve posters.</p><span>Download · $49</span></div></a>
+      <a class="good fade" href="https://teachkidsmeditation.gumroad.com/l/aware-educator-bundle" target="_blank" rel="noopener"><img src="/img/shelf/aware-educator-bundle.jpg" alt="" loading="lazy" width="800" height="600"><div><h3>The Aware Educator Bundle</h3><p>The teacher course, a facilitator guide for staff groups, the student workbook, printables and posters.</p><span>Download · $49</span></div></a>
+    </div>
+    <p class="fine fade">Shipped posters and more printables are in <a href="/shop/">the shop</a>.</p>
   </div>
 </section>
 
