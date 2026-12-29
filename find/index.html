@@ -6,7 +6,7 @@
 <title>How can we help? — Teach Kids Meditation</title>
 <meta name="description" content="Tell us what’s going on with your kid, class or counseling group and get one free thing to do now and one tool for next time.">
 <meta property="og:title" content="Quick question: how can we help?">
-<meta property="og:description" content="Two taps, one free thing to do now and one tool for next time.">
+<meta property="og:description" content="Four taps, one free thing to do now and one tool for next time.">
 <meta property="og:url" content="https://teachkidsmeditation.com/find/">
 <meta property="og:image" content="https://teachkidsmeditation.com/img/share/en.jpg">
 <meta property="og:image:width" content="1200">
@@ -264,6 +264,13 @@ section{padding:72px 0}.hero{padding:64px 0 72px}
 .res>div{border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.res .free{background:var(--mint)}.res .buy{background:var(--butter)}
 .res h3{font-size:21px;line-height:1.2}.res p{flex:1;font-size:16px;margin-bottom:8px}.tag{font-size:14px;font-weight:700}.quiz .small{font-size:15px;color:var(--ink-soft);margin-top:18px}
 .quiz button:focus-visible,.quiz a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+/* quiz: age and group */
+.quiz h3.ask{font-size:18px;font-weight:700;margin:24px 0 10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:600 17px/1.3 var(--font-head);min-height:52px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--hair);background:#fff;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--leaf)}.chips button[aria-pressed=true]{background:var(--mint);border-color:var(--leaf)}
+@media(max-width:520px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips button{padding:10px 8px;font-size:16px}}
+.quiz .set{margin-top:8px}.quiz .tip{font-size:16.5px;margin-top:20px}.quiz h2:focus{outline:none}.quiz{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -292,7 +299,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </script>
 
 <main class="find" id="find"><div class="wrap">
-<h1>Quick question: how can we help?</h1><p class="lede">Two taps. You’ll get one free thing to do now and one tool for next time.</p>
+<h1>Quick question: how can we help?</h1><p class="lede">Four taps. You’ll get one free thing to do now and one tool for next time.</p>
 <section class="quiz" id="quiz" aria-live="polite"><p>This page needs JavaScript. You can also <a href="/right-now/">find help for a hard moment</a> or <a href="/shop/">see the shop</a>.</p></section>
 </div></main>
 <footer>
@@ -301,44 +308,81 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/shop/">Shop</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Earn 40% sharing our kits</a></p><p style="margin-top:8px">Also on <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> and <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/calmcorner/">Calm corner</a> · <a href="/breathing-exercises-for-kids/">Breathing exercises</a> · <a href="/body-scan-for-kids/">Body scan</a> · <a href="/meditations/">Free meditations</a> · <a href="/privacy.html">Privacy</a> · Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
   </div>
 </footer>
+<script src="/find/quiz.js"></script>
 <script>{
-const S='https://teachkidsmeditation.com/',G='https://teachkidsmeditation.gumroad.com/l/',R=S+'right-now/#';
-const kit=['Calm Corner Kit','$13','calm-corner-kit','Five posters and 24 cards, so there’s a spot ready before the next one.'];
-// id, situation, free name, free link, free line, [product, price, slug, line]
-const D={parent:['My own kid',[
-['meltdown','A meltdown, or one just ended','What to say in a meltdown',R+'store','Stay close and say very little. This page gives you the words.',kit],
-['sleep','They won’t go to sleep','What to do when they won’t sleep',R+'sleep','Lights low, same few words each time.',['Bedtime Body Scan','$4','bedtime-body-scan','Seven wind-down scripts you read at bedtime.']],
-['scared','They’re scared or worried','Help for a big worry',R+'panic','What to do first, and when to call someone.',['Five Finger Breathing','$3','five-finger-breathing','They trace their own hand, so it goes anywhere: the dentist, the car, a shot.']],
-['words','They can’t say what they feel','The free breathing app',S+'app/','Breathe together first. Talk after.',['Feelings Weather Report','$4','feelings-weather-report','They point to sunny, cloudy or stormy. No speech needed.']],
-['goodbye','Goodbyes are hard','How to say goodbye',R+'goodbye','One hug, one wave, then go. Here’s how.',['Five Finger Breathing','$3','five-finger-breathing','A small thing they can do with their own hand after you leave.']],
-['wiggly','They won’t sit still','Eight breaths, some of them loud',S+'breathing-exercises-for-kids/','Start with the bumblebee.',['Mindful Coloring Pages','$4','mindful-coloring-pages','Twelve pages for a kid who needs busy hands.']],
-['me','I’m about to lose it','Help for you, right now',R+'me','Put them somewhere safe and step outside the door. Start here.',null],
-['habit','Nothing’s wrong, I want to start a habit','The Take Five booklet',S+'downloads/Take-Five-Booklet.pdf','Five breaths for ages 4 to 10. Do one tonight.',['The Mindful Parent Workbook','$19','mindful-parent-workbook','Fourteen short lessons for you. They learn it from watching.']]]],
-teacher:['A classroom',[
-['transitions','They come back wild from recess or lunch','Weather timers for the board',S+'timers/','Put one up while they settle.',['Mindful Transitions','$4','mindful-transitions','Scripts for the hallway, recess, lunch and right before a test.']],
-['morning','Mornings start in chaos','Morning calm slides',S+'morning-calm-slides/','Put them up as kids walk in.',['The Morning Minute','$4','morning-minute','Thirty one-minute openers you read out loud.']],
-['one-kid','One child keeps melting down','How to set up a calm corner',S+'calmcorner/','A guide to picking the spot and what goes in it.',kit],
-['restless','They can’t sit any longer','Eight breaths kids can do',S+'breathing-exercises-for-kids/','Try the snake or the bumblebee.',['Brain Break Cards','$4','brain-break-cards','Pull a card, do the thing, get back to math. There are 32.']],
-['test','There’s a test coming','The free breathing app',S+'app/','One minute on the board before you pass out papers.',['Mindful Transitions','$4','mindful-transitions','It includes words to read right before a test.']],
-['check-in','I can’t tell how they’re doing','Feelings check-in slides',S+'feelings-check-in-slides/','A quick read of the whole room.',['Feelings Weather Report','$4','feelings-weather-report','A wall chart kids point to on the way in.']],
-['first-week','It’s the first week back','A plan for the first week back',S+'first-week-back/','A free plan for after a break.',['The Morning Minute','$4','morning-minute','Thirty one-minute openers you read out loud.']],
-['end-of-day','The end of the day falls apart','End-of-day calm slides',S+'end-of-day-calm-slides/','Put them up while kids pack their bags.',['Mindful Transitions','$4','mindful-transitions','Short scripts for the in-between parts of the day.']],
-['learn','I want to learn to teach this','How to teach meditation',S+'how-to-teach-meditation/','A plain guide with a three-minute script.',['The Aware Educator Bundle','$49','aware-educator-bundle','The full course for teachers, with the kids’ workbook and posters.']],
-['everything','I want everything for my room','The Take Five booklet',S+'downloads/Take-Five-Booklet.pdf','Free to copy for the whole class.',['The Whole Shelf','$29','whole-shelf','Every script, card set and poster in one download.']]]],
-counselor:['Kids I counsel',[
-['group','I have a group to run','Free tools for counselors',S+'counselors/','A door poster and more, with no email needed.',['Mind Muscle Small Group','$9','mind-muscle-small-group','Six sessions for grades 3 to 5, planned and scripted.']],
-['upset','A child is upset in my office','Help for panic or a big worry',R+'panic','What to do first, and when to call someone.',['Calm Corner Cards','$4','calm-corner-cards','24 cards. Let the child pick one.']],
-['office','I’m setting up my space','Need to Talk? door poster',S+'downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf','Print it and hang it today.',kit],
-['slips','I need passes and check-in slips','Counseling Week pack',S+'counselor-week/','Ten free pages, including “I’d like to talk” slips.',['Calm Corner Extras','$4','calm-corner-extras','Slips, break passes and reflection sheets in English and Spanish.']],
-['spanish','My families speak Spanish','The site in Spanish',S+'es/','Send this link home.',['Calm Corner Kit in Spanish','$13','kit-rincon-de-la-calma','The same kit, in Spanish.']]]]};
-const q=document.getElementById('quiz');
-const go=h=>{location.hash=h;draw()};
-const draw=()=>{const h=location.hash.slice(1),w=Object.keys(D).find(k=>h===k||h.startsWith(k+'-')),r=w&&D[w][1].find(x=>h===w+'-'+x[0]);
-if(!w)q.innerHTML='<h2>Who are you with?</h2><div class="opts who">'+Object.keys(D).map(k=>`<button data-go="${k}">${D[k][0]}</button>`).join('')+'</div><p class="small">If someone is in danger, call 911. To talk to someone now, call or text 988.</p>';
-else if(!r)q.innerHTML='<button class="back" data-go="find">Back</button><h2>What’s going on?</h2><div class="opts">'+D[w][1].map(x=>`<button data-go="${w}-${x[0]}">${x[1]}</button>`).join('')+'</div>';
-else{const p=r[5];q.innerHTML=`<button class="back" data-go="${w}">Back</button><h2>${r[1]}</h2><div class="res"><div class="free"><span class="tag f">Do this now, free</span><h3>${r[2]}</h3><p>${r[4]}</p><a class="btn solid" href="${r[3]}">Open it</a></div>`+(p?`<div class="buy"><span class="tag f">For next time</span><h3>${p[0]}</h3><p>${p[3]}</p><a class="btn solid" href="${G+p[2]}">Download, ${p[1]}</a></div>`:'')+'</div>'+(p?'<p class="small">It’s a PDF, so nothing ships.</p>':'<p class="small">If you’re afraid you might hurt your child, call or text Childhelp at 1-800-422-4453, any time.</p>')}};
-q.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);q.querySelector('button')?.focus({preventScroll:true})}});
-addEventListener('hashchange',draw);draw();
+const S='https://teachkidsmeditation.com/',G='https://teachkidsmeditation.gumroad.com/l/',M='https://shop.teachkidsmeditation.com/product/',R=S+'right-now/#';
+const kit=['Calm Corner Kit','$13',G+'calm-corner-kit','Five posters and 24 cards, so there’s a spot ready before the next one.'];
+const finger=['Five Finger Breathing','$3',G+'five-finger-breathing','They trace their own hand, so it goes anywhere: the dentist, the car, a shot.'];
+const weather=['Feelings Weather Report','$4',G+'feelings-weather-report','They point to sunny, cloudy or stormy. No speech needed.'];
+const trans=['Mindful Transitions','$4',G+'mindful-transitions','Scripts for the hallway, recess, lunch and right before a test.'];
+const morning=['The Morning Minute','$4',G+'morning-minute','Thirty one-minute openers you read out loud.'];
+const cards=['Calm Corner Cards','$4',G+'calm-corner-cards','24 cards. Let the child pick one.'];
+const scripts=['30 Guided Meditation Scripts','$9',G+'meditation-scripts','One page each, ready to read to a group. Each one says which ages it’s for.'];
+// for teens: plain posters, no cartoons
+const pass=['This Feeling Will Pass poster','from $19',M+'35463371','One steady line for the wall. No cartoons.',1];
+const thing=['One Thing at a Time poster','from $19',M+'35463373','For a desk, a study corner, or anyone with too much on their plate.',1];
+const breathe=['Breathe In. Breathe Out. poster','from $19',M+'35463369','Soft circles and one line. Nothing else to read.',1];
+// free things picked by age
+const five=['5-4-3-2-1 grounding',S+'5-4-3-2-1-grounding-for-kids/#ages','Tell them what it’s for, and let them do it in their head. Nobody around them has to know.'];
+const box=['Box breathing',S+'breathing-exercises-for-kids/#square','Quiet enough to do at a desk. If holding feels bad, skip the holds.'];
+const timer=['Rain timers for the board',S+'timers/','Put up two or three minutes of rain before you ask for quiet. No cartoons, no talking.'];
+const where=['Ask where they feel it',S+'body-scan-for-kids/#tips','A tight belly or hot cheeks can be the first clue. This page has the questions to ask.'];
+const corners=['Calm spots for older students',S+'calmcorner/#ideas','Drop the word “corner” and the cartoons. A chair by a window and a quiet signal will do.'];
+tkmQuiz({
+parent:{name:'My own kids',group:'A few kids together',rows:[
+['meltdown','A meltdown, or one just ended','What to say in a meltdown',R+'store','Stay close and say very little. This page gives you the words.',kit,
+  {teens:{f:['5-4-3-2-1 grounding',S+'5-4-3-2-1-grounding-for-kids/#ages','Right now, stay close and keep your words few. Show them this one later, when it has passed.'],p:pass}}],
+['hitting','They’re fighting or hitting','What to say when kids hit',R+'hitting','Get between them first. Who started it can wait.',weather,{only:'group',teens:{p:pass}}],
+['sleep','They won’t go to sleep','What to do when they won’t sleep',R+'sleep','Lights low, same few words each time.',['Bedtime Body Scan','$4',G+'bedtime-body-scan','Seven wind-down scripts you read at bedtime.'],
+  {'9-12':{f:['A body scan to read aloud',S+'body-scan-for-kids/','At this age, drop the snail and just name each part in a plain voice.']},teens:{f:['A body scan to read aloud',S+'body-scan-for-kids/','Skip the snail and name each part in a plain voice, or let them read it to themselves.'],p:breathe}}],
+['scared','They’re scared or worried','Help for a big worry',R+'panic','What to do first, and when to call someone.',finger,{teens:{p:pass}}],
+['words','They can’t say what they feel','The free breathing app',S+'app/','Breathe together first. Talk after.',weather,
+  {'9-12':{f:where},teens:{f:['Try writing it down',S+'how-to-teach-meditation/#ages','Writing for a few minutes suits many teens better than talking.'],p:['The Mindful Parent Workbook','$19',G+'mindful-parent-workbook','Fourteen short lessons for you. They learn it from watching.']}}],
+['goodbye','Goodbyes are hard','How to say goodbye',R+'goodbye','One hug, one wave, then go. Here’s how.',['Five Finger Breathing','$3',G+'five-finger-breathing','A small thing they can do with their own hand after you leave.'],{not:['teens']}],
+['wiggly','They won’t sit still','Eight breaths, some of them loud',S+'breathing-exercises-for-kids/','Start with the bumblebee.',['Mindful Coloring Pages','$4',G+'mindful-coloring-pages','Twelve pages for a kid who needs busy hands.'],
+  {'9-12':{f:box},teens:{f:box,p:thing}}],
+['me','I’m about to lose it','Help for you, right now',R+'me','Put them somewhere safe and step outside the door. Start here.',null,
+  {teens:{f:['Help for you, right now',R+'me','Say you need a minute, step into another room and breathe out slowly. Start here.']}}],
+['habit','Nothing’s wrong, I want to start a habit','The Take Five booklet',S+'downloads/Take-Five-Booklet.pdf','Five breaths for ages 4 to 10. Do one tonight.',['The Mindful Parent Workbook','$19',G+'mindful-parent-workbook','Fourteen short lessons for you. They learn it from watching.'],
+  {'3-5':{f:['Breathing buddy',S+'breathing-exercises-for-kids/#breathing-buddy','A stuffed animal rides up and down on their belly. Try it at bedtime.']},
+   '9-12':{f:['The Kite, a first meditation',S+'meditation-scripts/#the-kite','About four minutes, read out loud. It’s about what to do when your mind wanders off.']},
+   teens:{f:['How to offer it to a teen',S+'how-to-teach-meditation/#ages','What to try with a teen, and for how long.']}}]]},
+teacher:{name:'A classroom',group:'A group or whole class',rows:[
+['transitions','They come back wild from recess or lunch','Weather timers for the board',S+'timers/','Put one up while they settle.',trans,{only:'group',teens:{f:timer,p:breathe}}],
+['morning','Mornings start in chaos','Morning calm slides',S+'morning-calm-slides/','Put them up as kids walk in.',morning,{only:'group',teens:{f:timer,p:thing}}],
+['one-kid','One child keeps melting down','How to set up a calm corner',S+'calmcorner/','A guide to picking the spot and what goes in it.',kit,
+  {'3-5':{f:['A calm corner for little ones',S+'calmcorner/#ideas','Go together, and stay. A soft blanket and a stuffed animal will do.']},teens:{f:corners,p:pass}}],
+['upset','They’re panicking or very worried','Help for panic or a big worry',R+'panic','What to do first, and when to call someone.',cards,{only:'one',teens:{p:pass}}],
+['restless','They can’t sit any longer','Eight breaths kids can do',S+'breathing-exercises-for-kids/','Try the snake or the bumblebee.',['Brain Break Cards','$4',G+'brain-break-cards','Pull a card, do the thing, get back to math. There are 32.'],
+  {'9-12':{f:box},teens:{f:box,p:thing}}],
+['test','There’s a test coming','The free breathing app',S+'app/','One minute together before the test starts.',['Mindful Transitions','$4',G+'mindful-transitions','It includes words to read right before a test.'],
+  {not:['3-5'],group:{f:['Calm before the test',S+'calm-before-the-test/','A 90-second script to read before you pass out papers, and desk cards to trace.']},teens:{f:box,p:thing}}],
+['check-in','I can’t tell how they’re doing','Feelings check-in slides',S+'feelings-check-in-slides/','A quick read of the whole room.',['Feelings Weather Report','$4',G+'feelings-weather-report','A wall chart kids point to on the way in.'],
+  {one:{f:where},teens:{p:pass}}],
+['first-week','It’s the first week back','A plan for the first week back',S+'first-week-back/','A free plan for after a break, for kindergarten through grade 5.',morning,{only:'group',not:['teens']}],
+['end-of-day','The end of the day falls apart','End-of-day calm slides',S+'end-of-day-calm-slides/','Put them up while kids pack their bags.',['Mindful Transitions','$4',G+'mindful-transitions','Short scripts for the in-between parts of the day.'],{only:'group',teens:{f:timer,p:breathe}}],
+['learn','I want to learn to teach this','How to teach meditation',S+'how-to-teach-meditation/','A plain guide with a three-minute script and tips by age.',['The Aware Educator Bundle','$49',G+'aware-educator-bundle','The full course for teachers, with the kids’ workbook and posters.'],
+  {teens:{p:['The Aware Educator Bundle','$49',G+'aware-educator-bundle','The full course for you. The student workbook inside is written for ages 8 to 11.']}}],
+['everything','I want everything for my room','The Take Five booklet',S+'downloads/Take-Five-Booklet.pdf','Free to copy for the whole class. Ages 4 to 10, with Box Breathing for older kids.',['The Whole Shelf','$29',G+'whole-shelf','Every script, card set and poster in one download.'],{only:'group',not:['teens']}]]},
+counselor:{name:'Kids I counsel',group:'A group',rows:[
+['group','I have a group to run','Free tools for counselors',S+'counselors/','A door poster and more, with no email needed.',['Mind Muscle Small Group','$9',G+'mind-muscle-small-group','Six sessions for grades 3 to 5, planned and scripted.'],
+  {only:'group','3-5':{p:scripts},'6-8':{p:scripts},teens:{f:five,p:breathe}}],
+['read','I need something to read out loud','Six guided meditation scripts',S+'meditation-scripts/','About four minutes each, with every pause marked.',scripts,
+  {'3-5':{f:['The Slow Snail body scan',S+'body-scan-for-kids/','Go shorter at this age: toes, belly, nose, done.']},teens:{f:['A one-minute body scan',S+'body-scan-for-kids/#minute','Sitting up, eyes open, in a plain voice.'],p:breathe}}],
+['upset','A child is upset in my office','Help for panic or a big worry',R+'panic','What to do first, and when to call someone.',cards,{only:'one',teens:{p:pass}}],
+['words','They can’t say what they feel',...where,weather,{only:'one',teens:{p:pass}}],
+['office','I’m setting up my space','Need to Talk? door poster',S+'downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf','Print it and hang it today.',kit,{teens:{f:['Ideas for your office',S+'calmcorner/#ideas','Lay out three choices before a student arrives: something to squeeze, to draw with, to look at.'],p:pass}}],
+['slips','I need passes and check-in slips','Counseling Week pack',S+'counselor-week/','Ten free pages for kindergarten through grade 5, including “I’d like to talk” slips.',['Calm Corner Extras','$4',G+'calm-corner-extras','Slips, break passes and reflection sheets in English and Spanish.'],{not:['teens']}],
+['spanish','My families speak Spanish','The site in Spanish',S+'es/','Send this link home.',['Calm Corner Kit in Spanish','$13',G+'kit-rincon-de-la-calma','The same kit, in Spanish.'],{teens:{p:null}}]]}
+},{
+who:'Who are you with?',with:'I’m working with…',ageQ:'What age?',nQ:'One child or a group?',what:'What’s going on?',back:'Back',one:'One child',
+ages:{'3-5':'Ages 3 to 5','6-8':'Ages 6 to 8','9-12':'Ages 9 to 12',teens:'Teens',mix:'Mixed ages'},
+tips:{'3-5':'<b>At ages 3 to 5:</b> keep it to about a minute, make it a game and do it with them.','6-8':'<b>At ages 6 to 8:</b> one to three minutes is plenty. Let them hold the timer or ring the bell.','9-12':'<b>At ages 9 to 12:</b> three to five minutes. Tell them what it’s for, and let them run it.',teens:'<b>With teens:</b> offer it and back off. Let them pick the practice and the time.',mix:'<b>With mixed ages:</b> go by the youngest, and let an older one lead.'},
+noTip:['me','sleep','words','check-in','learn','first-week','group','meltdown','hitting','upset','scared','goodbye','one-kid','office','slips','spanish','everything'],
+now:'Do this now, free',next:'For next time',open:'Open it',download:'Download',order:'Order printed',
+pdf:'It’s a PDF, so nothing ships.',ships:'It’s a printed poster, and it comes in the mail.',
+crisis:'If someone is in danger, call 911. To talk to someone now, call or text 988.',
+childhelp:'If you’re afraid you might hurt your child, call or text Childhelp at 1-800-422-4453, any time.'});
 }</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script>
 <script src="/count.js" defer></script>

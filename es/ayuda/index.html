@@ -6,7 +6,7 @@
 <title>¿Cómo te ayudamos? — Teach Kids Meditation</title>
 <meta name="description" content="Cuéntanos qué pasa con tu hijo, tu salón o tu grupo y recibe algo gratis para hacer ahora y una herramienta para la próxima vez.">
 <meta property="og:title" content="Pregunta rápida: ¿cómo te ayudamos?">
-<meta property="og:description" content="Dos toques: algo gratis para hacer ahora y una herramienta para la próxima vez.">
+<meta property="og:description" content="Cuatro toques: algo gratis para hacer ahora y una herramienta para la próxima vez.">
 <meta property="og:url" content="https://teachkidsmeditation.com/es/ayuda/">
 <meta property="og:image" content="https://teachkidsmeditation.com/img/share/es.jpg">
 <meta property="og:image:width" content="1200">
@@ -265,6 +265,13 @@ section{padding:72px 0}.hero{padding:64px 0 72px}
 .res>div{border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.res .free{background:var(--mint)}.res .buy{background:var(--butter)}
 .res h3{font-size:21px;line-height:1.2}.res p{flex:1;font-size:16px;margin-bottom:8px}.tag{font-size:14px;font-weight:700}.quiz .small{font-size:15px;color:var(--ink-soft);margin-top:18px}
 .quiz button:focus-visible,.quiz a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+/* quiz: age and group */
+.quiz h3.ask{font-size:18px;font-weight:700;margin:24px 0 10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:600 17px/1.3 var(--font-head);min-height:52px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--hair);background:#fff;color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--leaf)}.chips button[aria-pressed=true]{background:var(--mint);border-color:var(--leaf)}
+@media(max-width:520px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chips button{padding:10px 8px;font-size:16px}}
+.quiz .set{margin-top:8px}.quiz .tip{font-size:16.5px;margin-top:20px}.quiz h2:focus{outline:none}.quiz{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -292,7 +299,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </script>
 
 <main class="find" id="find"><div class="wrap">
-<h1>Pregunta rápida: ¿cómo te ayudamos?</h1><p class="lede">Son dos toques. Recibes algo gratis para hacer ahora y una herramienta para la próxima vez.</p>
+<h1>Pregunta rápida: ¿cómo te ayudamos?</h1><p class="lede">Son cuatro toques. Recibes algo gratis para hacer ahora y una herramienta para la próxima vez.</p>
 <section class="quiz" id="quiz" aria-live="polite"><p>Esta página necesita JavaScript. También puedes <a href="/es/ahora-mismo/">buscar ayuda para un momento difícil</a> o <a href="/es/tienda/">ver la tienda</a>.</p></section>
 </div></main>
 <footer>
@@ -301,6 +308,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><p style="margin-top:8px"><a href="/es/tienda/">Tienda</a> · <a href="https://www.pinterest.com/teachkidsmeditation/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://teachkidsmeditation.gumroad.com/affiliates" target="_blank" rel="noopener">Gana el 40% por recomendar nuestros kits</a></p><p style="margin-top:8px">También en <a href="https://www.etsy.com/shop/TeachKidsMeditation" target="_blank" rel="noopener">Etsy</a> y <a href="https://www.teacherspayteachers.com/store/teach-kids-meditation" target="_blank" rel="noopener">Teachers Pay Teachers</a></p><p style="margin-top:8px">© 2026 Teach Kids Meditation · <a href="/es/calmcorner/">Rincón de la calma</a> · <a href="/meditations/">Meditaciones gratis (en inglés)</a> · <a href="/privacy.html">Privacidad</a> · Fotos de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p></div>
   </div>
 </footer>
+<script src="/find/quiz.js"></script>
 <script>{
 const S='https://teachkidsmeditation.com/',G='https://teachkidsmeditation.gumroad.com/l/',P='https://payhip.com/b/',R=S+'es/ahora-mismo/#';
 const kit=['Kit del Rincón de la Calma','$13',G+'kit-rincon-de-la-calma','Cinco pósters y 24 tarjetas, para tener un lugar listo antes de la próxima vez.'];
@@ -308,39 +316,70 @@ const cinco=['Respiración de los Cinco Dedos','$3',P+'QFXqS','Recorren su propi
 const clima=['El Clima de mis Emociones','$4',P+'lRTzZ','Señalan sol, nubes o tormenta. No hace falta hablar.'];
 const trans=['Transiciones con Calma','$4',P+'MdLvs','Guiones para el pasillo, el recreo, el almuerzo y justo antes de un examen.'];
 const minuto=['El Minuto de la Mañana','$4',P+'Ak32E','Treinta aperturas de un minuto que lees en voz alta.'];
-const D={parent:['Mi hijo o hija',[
-['meltdown','Un berrinche, ahora o hace un momento','Qué decir en un berrinche',R+'store','Quédate cerca y habla muy poco. Aquí tienes las palabras.',kit],
-['sleep','No se duerme','Qué hacer cuando no se duerme',R+'sleep','Luz baja y las mismas pocas palabras cada vez.',['Recorrido del Cuerpo para Dormir','$4',P+'EJ6ca','Siete guiones para leer a la hora de dormir.']],
-['scared','Tiene miedo o mucha preocupación','Ayuda para una angustia grande',R+'panic','Qué hacer primero y cuándo llamar a alguien.',cinco],
-['words','No sabe decir lo que siente','La app de respiración gratis',S+'app/es/','Primero respiren juntos. Después hablan.',clima],
-['goodbye','Las despedidas son difíciles','Cómo despedirse',R+'goodbye','Un abrazo, un adiós con la mano y te vas. Aquí te decimos cómo.',cinco],
-['wiggly','No puede quedarse quieto','Ocho respiraciones, algunas ruidosas (en inglés)',S+'breathing-exercises-for-kids/','Empieza con el abejorro.',['Mindful Coloring Pages (en inglés)','$4',G+'mindful-coloring-pages','Doce páginas para manos inquietas.']],
-['me','Estoy por explotar','Ayuda para ti, ahora mismo',R+'me','Déjalo en un lugar seguro y sal un momento al otro lado de la puerta. Empieza aquí.',null],
-['habit','Todo está bien, quiero empezar un hábito','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Cinco respiraciones para niños de 4 a 10 años. Hagan una esta noche.',['The Mindful Parent Workbook (en inglés)','$19',G+'mindful-parent-workbook','Catorce lecciones cortas para ti. Ellos aprenden al verte.']]]],
-teacher:['Un salón de clases',[
-['transitions','Vuelven alborotados del recreo o del almuerzo','Temporizadores del clima (en inglés)',S+'timers/','Pon uno en la pantalla mientras se calman.',trans],
-['morning','Las mañanas empiezan en caos','Diapositivas de calma para la mañana',S+'es/diapositivas/#manana','Ponlas mientras entran los niños.',minuto],
-['one-kid','Un niño explota una y otra vez','Cómo armar un rincón de la calma',S+'es/calmcorner/','Una guía para elegir el lugar y lo que lleva.',kit],
-['restless','Ya no aguantan sentados','Ocho respiraciones para niños (en inglés)',S+'breathing-exercises-for-kids/','Prueba la serpiente o el abejorro.',['Brain Break Cards (en inglés)','$4',G+'brain-break-cards','Saca una tarjeta, háganla y sigan con la clase. Son 32.']],
-['test','Viene un examen','La app de respiración gratis',S+'app/es/','Un minuto en la pantalla antes de repartir las hojas.',trans],
-['check-in','No sé cómo están','Diapositivas para saber cómo se sienten',S+'es/diapositivas/#hoy','Una mirada rápida a todo el salón.',clima],
-['first-week','Es la primera semana de regreso','Un plan para la primera semana',S+'es/primera-semana/','Un plan gratis para volver a clases.',minuto],
-['end-of-day','El final del día se descontrola','Diapositivas de calma para la salida',S+'es/diapositivas/#salida','Ponlas mientras guardan sus cosas.',trans],
-['learn','Quiero aprender a enseñar esto','Cómo enseñar meditación (en inglés)',S+'how-to-teach-meditation/','Una guía clara con un guion de tres minutos.',['The Aware Educator Bundle (en inglés)','$49',G+'aware-educator-bundle','El curso completo para docentes, con el cuaderno de los niños y los pósters.']],
-['everything','Lo quiero todo para mi salón','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Puedes copiarlo para toda la clase.',['El Estante Completo','$29',P+'6Fwdg','Todos los guiones, tarjetas y pósters en una sola descarga.']]]],
-counselor:['Niños que oriento',[
-['group','Tengo que dirigir un grupo','Recursos gratis para consejeros (en inglés)',S+'counselors/','Un póster para tu puerta y más, sin dar tu correo.',['Mind Muscle Small Group (en inglés)','$9',G+'mind-muscle-small-group','Seis sesiones para 3.º a 5.º grado, planeadas y con guion.']],
-['upset','Hay un niño angustiado en mi oficina','Ayuda para el pánico o la angustia',R+'panic','Qué hacer primero y cuándo llamar a alguien.',['Tarjetas del Rincón de la Calma','$4',P+'C9x68','Son 24 tarjetas. Deja que el niño elija una.']],
-['office','Estoy preparando mi espacio','Póster para la puerta (en inglés)',S+'downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf','Imprímelo y cuélgalo hoy.',kit],
-['slips','Necesito pases y papelitos de registro','Paquete de la Semana de Consejería (en inglés)',S+'counselor-week/','Diez páginas gratis, con una nota para las familias en español.',['Calm Corner Extras','$4',G+'calm-corner-extras','Papelitos, pases y hojas de reflexión en inglés y español.']]]]};
-const q=document.getElementById('quiz');
-const go=h=>{location.hash=h;draw()};
-const draw=()=>{const h=location.hash.slice(1),w=Object.keys(D).find(k=>h===k||h.startsWith(k+'-')),r=w&&D[w][1].find(x=>h===w+'-'+x[0]);
-if(!w)q.innerHTML='<h2>¿Con quién estás?</h2><div class="opts who">'+Object.keys(D).map(k=>`<button data-go="${k}">${D[k][0]}</button>`).join('')+'</div><p class="small">Si alguien está en peligro, llama al 911. Para hablar con alguien ahora, llama al 988 y marca 2 para español.</p>';
-else if(!r)q.innerHTML='<button class="back" data-go="find">Atrás</button><h2>¿Qué está pasando?</h2><div class="opts">'+D[w][1].map(x=>`<button data-go="${w}-${x[0]}">${x[1]}</button>`).join('')+'</div>';
-else{const p=r[5];q.innerHTML=`<button class="back" data-go="${w}">Atrás</button><h2>${r[1]}</h2><div class="res"><div class="free"><span class="tag f">Haz esto ahora, gratis</span><h3>${r[2]}</h3><p>${r[4]}</p><a class="btn solid" href="${r[3]}">Ábrelo</a></div>`+(p?`<div class="buy"><span class="tag f">Para la próxima vez</span><h3>${p[0]}</h3><p>${p[3]}</p><a class="btn solid" href="${p[2]}">Descargar, ${p[1]}</a></div>`:'')+'</div>'+(p?'<p class="small">Es un PDF, no se envía nada por correo.</p>':'<p class="small">Si temes hacerle daño a tu hijo, llama a Childhelp al 1-800-422-4453, a cualquier hora.</p>')}};
-q.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);q.querySelector('button')?.focus({preventScroll:true})}});
-addEventListener('hashchange',draw);draw();
+const tarjetas=['Tarjetas del Rincón de la Calma','$4',P+'C9x68','Son 24 tarjetas. Deja que el niño elija una.'];
+const guiones=['30 Guided Meditation Scripts (en inglés)','$9',G+'meditation-scripts','Una página cada uno, para leer a un grupo. Cada guion dice para qué edades es.'];
+const libro=['The Mindful Parent Workbook (en inglés)','$19',G+'mindful-parent-workbook','Catorce lecciones cortas para ti. Ellos aprenden al verte.'];
+// para adolescentes: pósters sencillos, sin caricaturas
+const pasar=['Póster Esta emoción va a pasar','$3',P+'EskCA','Una frase firme para la pared. Sin caricaturas.'];
+const cosa=['Póster Una cosa a la vez','$3',P+'7y8g2','Para un escritorio, un rincón de estudio o quien tiene demasiadas cosas encima.'];
+const inhala=['Póster Inhala. Exhala.','$3',P+'AdCSb','Círculos suaves y una sola frase. Nada más que leer.'];
+// cosas gratis según la edad
+const sentidos=['El ejercicio 5-4-3-2-1',S+'es/5-4-3-2-1-para-ninos/#ages','Explícales para qué sirve y deja que lo hagan en su mente. Nadie a su alrededor tiene que saberlo.'];
+const caja=['Respiración cuadrada (en inglés)',S+'breathing-exercises-for-kids/#square','Se puede hacer en silencio en el escritorio. Si sostener el aire incomoda, sáltate esa parte.'];
+const lluvia=['Temporizadores de lluvia (en inglés)',S+'timers/','Pon dos o tres minutos de lluvia antes de pedir silencio. Sin caricaturas y sin voces.'];
+const donde=['Pregunta dónde lo sienten (en inglés)',S+'body-scan-for-kids/#tips','La panza apretada o las mejillas calientes pueden ser la primera pista. Esta página trae las preguntas.'];
+tkmQuiz({
+parent:{name:'Mis hijos',group:'Varios niños juntos',rows:[
+['meltdown','Un berrinche, ahora o hace un momento','Qué decir en un berrinche',R+'store','Quédate cerca y habla muy poco. Aquí tienes las palabras.',kit,
+  {teens:{f:['El ejercicio 5-4-3-2-1',S+'es/5-4-3-2-1-para-ninos/#ages','Ahora mismo, quédate cerca y habla poco. Enséñale esto después, cuando ya haya pasado.'],p:pasar}}],
+['hitting','Se están peleando o pegando','Qué decir cuando pegan',R+'hitting','Primero ponte en medio. Quién empezó puede esperar.',clima,{only:'group',teens:{p:pasar}}],
+['sleep','No quieren dormir','Qué hacer cuando no se duermen',R+'sleep','Luz baja y las mismas pocas palabras cada vez.',['Recorrido del Cuerpo para Dormir','$4',P+'EJ6ca','Siete guiones para leer a la hora de dormir.'],
+  {teens:{f:['Una respiración tranquila en la app',S+'app/es/','Baja la luz y deja que elija la respiración y el sonido.'],p:inhala}}],
+['scared','Tienen miedo o mucha preocupación','Ayuda para una angustia grande',R+'panic','Qué hacer primero y cuándo llamar a alguien.',cinco,{teens:{p:pasar}}],
+['words','No saben decir lo que sienten','La app de respiración gratis',S+'app/es/','Primero respiren juntos. Después hablan.',clima,
+  {'9-12':{f:donde},teens:{f:['Prueba con escribirlo (en inglés)',S+'how-to-teach-meditation/#ages','A muchos adolescentes les va mejor escribir unos minutos que hablar.'],p:libro}}],
+['goodbye','Las despedidas son difíciles','Cómo despedirse',R+'goodbye','Un abrazo, un adiós con la mano y te vas. Aquí te decimos cómo.',cinco,{not:['teens']}],
+['wiggly','No pueden quedarse quietos','Ocho respiraciones, algunas ruidosas (en inglés)',S+'breathing-exercises-for-kids/','Empieza con el abejorro.',['Mindful Coloring Pages (en inglés)','$4',G+'mindful-coloring-pages','Doce páginas para manos inquietas.'],
+  {'9-12':{f:caja},teens:{f:caja,p:cosa}}],
+['me','Estoy por explotar','Ayuda para ti, ahora mismo',R+'me','Déjalos en un lugar seguro y sal un momento al otro lado de la puerta. Empieza aquí.',null,
+  {teens:{f:['Ayuda para ti, ahora mismo',R+'me','Di que necesitas un minuto, ve a otro cuarto y exhala despacio. Empieza aquí.']}}],
+['habit','Todo está bien, quiero empezar un hábito','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Cinco respiraciones para niños de 4 a 10 años. Hagan una esta noche.',libro,
+  {'3-5':{f:['Un peluche que respira (en inglés)',S+'breathing-exercises-for-kids/#breathing-buddy','Un peluche sube y baja sobre su panza. Pruébenlo a la hora de dormir.']},
+   '9-12':{f:sentidos},
+   teens:{f:['Cómo proponérselo a un adolescente (en inglés)',S+'how-to-teach-meditation/#ages','Qué probar con un adolescente y por cuánto tiempo.']}}]]},
+teacher:{name:'Un salón de clases',group:'Un grupo o toda la clase',rows:[
+['transitions','Vuelven alborotados del recreo o del almuerzo','Temporizadores del clima (en inglés)',S+'timers/','Pon uno en la pantalla mientras se calman.',trans,{only:'group',teens:{f:lluvia,p:inhala}}],
+['morning','Las mañanas empiezan en caos','Diapositivas de calma para la mañana',S+'es/diapositivas/#manana','Ponlas mientras entran los niños.',minuto,{only:'group',teens:{f:lluvia,p:cosa}}],
+['one-kid','Un niño explota una y otra vez','Cómo armar un rincón de la calma',S+'es/calmcorner/','Una guía para elegir el lugar y lo que lleva.',kit,
+  {teens:{f:['Un lugar tranquilo para los mayores',S+'es/calmcorner/','Sin la palabra “rincón” y sin caricaturas. Basta una silla junto a la ventana y una señal discreta.'],p:pasar}}],
+['upset','Está en pánico o muy angustiado','Ayuda para el pánico o la angustia',R+'panic','Qué hacer primero y cuándo llamar a alguien.',tarjetas,{only:'one',teens:{p:pasar}}],
+['restless','Ya no aguantan sentados','Ocho respiraciones para niños (en inglés)',S+'breathing-exercises-for-kids/','Prueba la serpiente o el abejorro.',['Brain Break Cards (en inglés)','$4',G+'brain-break-cards','Saca una tarjeta, háganla y sigan con la clase. Son 32.'],
+  {'9-12':{f:caja},teens:{f:caja,p:cosa}}],
+['test','Viene un examen','La app de respiración gratis',S+'app/es/','Un minuto juntos antes de que empiece el examen.',trans,{not:['3-5'],group:{f:['La app de respiración gratis',S+'app/es/','Un minuto en la pantalla antes de repartir las hojas.']},teens:{p:cosa}}],
+['check-in','No sé cómo están','Diapositivas para saber cómo se sienten',S+'es/diapositivas/#hoy','Una mirada rápida a todo el salón.',clima,{one:{f:donde},teens:{p:pasar}}],
+['first-week','Es la primera semana de regreso','Un plan para la primera semana',S+'es/primera-semana/','Un plan gratis para volver a clases, de kínder a quinto grado.',minuto,{only:'group',not:['teens']}],
+['end-of-day','El final del día se descontrola','Diapositivas de calma para la salida',S+'es/diapositivas/#salida','Ponlas mientras guardan sus cosas.',trans,{only:'group',teens:{f:lluvia,p:inhala}}],
+['learn','Quiero aprender a enseñar esto','Cómo enseñar meditación (en inglés)',S+'how-to-teach-meditation/','Una guía clara con un guion de tres minutos y consejos por edad.',['The Aware Educator Bundle (en inglés)','$49',G+'aware-educator-bundle','El curso completo para docentes, con el cuaderno de los niños y los pósters.'],
+  {teens:{p:['The Aware Educator Bundle (en inglés)','$49',G+'aware-educator-bundle','El curso completo para ti. El cuaderno para estudiantes que incluye es para niños de 8 a 11 años.']}}],
+['everything','Lo quiero todo para mi salón','El folleto Respira Cinco',S+'downloads/Respira-Cinco-Folleto.pdf','Puedes copiarlo para toda la clase. De 4 a 10 años, con la Respiración cuadrada para los más grandes.',['El Estante Completo','$29',P+'6Fwdg','Todos los guiones, tarjetas y pósters en una sola descarga.'],{only:'group',not:['teens']}]]},
+counselor:{name:'Niños que oriento',group:'Un grupo',rows:[
+['group','Tengo que dirigir un grupo','Recursos gratis para consejeros (en inglés)',S+'counselors/','Un póster para tu puerta y más, sin dar tu correo.',['Mind Muscle Small Group (en inglés)','$9',G+'mind-muscle-small-group','Seis sesiones para 3.º a 5.º grado, planeadas y con guion.'],
+  {only:'group','3-5':{p:guiones},'6-8':{p:guiones},teens:{f:sentidos,p:inhala}}],
+['read','Necesito algo para leer en voz alta','Seis guiones de meditación (en inglés)',S+'meditation-scripts/','Unos cuatro minutos cada uno, con todas las pausas marcadas.',guiones,
+  {'3-5':{f:['El caracol lento, un recorrido del cuerpo (en inglés)',S+'body-scan-for-kids/','A esta edad, más corto: dedos de los pies, panza, nariz y listo.']},teens:{f:['Un recorrido del cuerpo de un minuto (en inglés)',S+'body-scan-for-kids/#minute','Sentados, con los ojos abiertos y con voz normal.'],p:inhala}}],
+['upset','Hay un niño angustiado en mi oficina','Ayuda para el pánico o la angustia',R+'panic','Qué hacer primero y cuándo llamar a alguien.',tarjetas,{only:'one',teens:{p:pasar}}],
+['words','No sabe decir lo que siente',...donde,clima,{only:'one',teens:{p:pasar}}],
+['office','Estoy preparando mi espacio','Póster para la puerta (en inglés)',S+'downloads/Need-to-Talk-Counselor-Poster-8.5x11.pdf','Imprímelo y cuélgalo hoy.',kit,{teens:{f:['Ideas para tu oficina (en inglés)',S+'calmcorner/#ideas','Deja tres opciones listas antes de que llegue: algo para apretar, algo para dibujar, algo para mirar.'],p:pasar}}],
+['slips','Necesito pases y papelitos de registro','Paquete de la Semana de Consejería (en inglés)',S+'counselor-week/','Diez páginas gratis, de kínder a quinto grado, con una nota para las familias en español.',['Calm Corner Extras','$4',G+'calm-corner-extras','Papelitos, pases y hojas de reflexión en inglés y español.'],{not:['teens']}]]}
+},{
+who:'¿Con quién estás?',with:'Estoy con…',ageQ:'¿Qué edad?',nQ:'¿Un niño o un grupo?',what:'¿Qué está pasando?',back:'Atrás',one:'Un solo niño o niña',
+ages:{'3-5':'De 3 a 5 años','6-8':'De 6 a 8 años','9-12':'De 9 a 12 años',teens:'Adolescentes',mix:'Varias edades'},
+tips:{'3-5':'<b>De 3 a 5 años:</b> más o menos un minuto, como un juego y hazlo con ellos.','6-8':'<b>De 6 a 8 años:</b> bastan de uno a tres minutos. Deja que lleven el tiempo o toquen la campana.','9-12':'<b>De 9 a 12 años:</b> de tres a cinco minutos. Explícales para qué sirve y deja que lo dirijan.',teens:'<b>Con adolescentes:</b> ofrécelo y da un paso atrás. Deja que elijan la práctica y la hora.',mix:'<b>Con varias edades:</b> guíate por el más pequeño y deja que uno de los mayores dirija.'},
+noTip:['me','sleep','words','check-in','learn','first-week','group','meltdown','hitting','upset','scared','goodbye','one-kid','office','slips','everything'],
+now:'Haz esto ahora, gratis',next:'Para la próxima vez',open:'Ábrelo',download:'Descargar',order:'Pedir impreso',
+pdf:'Es un PDF, no se envía nada por correo.',ships:'Es un póster impreso y llega por correo.',
+crisis:'Si alguien está en peligro, llama al 911. Para hablar con alguien ahora, llama al 988 y marca 2 para español.',
+childhelp:'Si temes hacerle daño a tu hijo, llama a Childhelp al 1-800-422-4453, a cualquier hora.'});
 }</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script>
 <script src="/count.js" defer></script>
