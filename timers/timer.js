@@ -1,6 +1,7 @@
 // The Moment to Arrive timers: a rainy sky that clears a little with every slow breath,
 // and three quiet ones without the breathing, drawn in weather.js.
-// Draws the picture on a canvas and makes the bells and hum in the browser, so there is no video to load.
+// Draws the picture on a canvas and makes the bells in the browser, so there is no video to load.
+// The rain, birds and wind are 40 second recordings (Freesound, CC0; see app/sounds/SOURCES.md) that play on a loop.
 (function(){
 'use strict';
 var stage=document.getElementById('stage'),cv=document.getElementById('sky'),X=cv.getContext('2d');
@@ -81,7 +82,7 @@ function size(){var w=Math.min(1920,Math.max(640,Math.round(stage.clientWidth*Ma
 function now(){return state==='running'?(performance.now()-t0)/1000:at}
 function paint(){size();draw(state==='ready'?3:now())}
 
-/* ---------- sound: a bell at each end, and in the rain timers a soft hum with every breath ---------- */
+/* ---------- sound: a bell at each end, with real rain and birds in the rain timers and real wind for cleaning up ---------- */
 var ac=null,master=null,bus=null,on=true;
 function audio(){
   if(ac)return;var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -90,16 +91,37 @@ function audio(){
 function tone(f,gain,when,len,curve){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;curve(g.gain,gain);o.connect(g);g.connect(bus);o.start(when);o.stop(when+len)}
 function bell(when,vol){[[392,1,.55],[784.8,.5,.9],[1179,.22,1.5],[1648,.1,2.4]].forEach(function(p){
   tone(p[0],vol*p[1],when,9,function(g,v){g.setValueAtTime(0,when);g.linearRampToValueAtTime(v,when+.012);g.setTargetAtTime(0,when+.012,1/p[2])})})}
-var SWELL=new Float32Array(101);for(var q=0;q<101;q++){var s=q/10;SWELL[q]=s<IN?sine(s/IN):1-sine((s-IN)/OUT)}
-function hum(when){[[196,.5],[294,.4],[392,.3],[493.9,.16]].forEach(function(p){
-  tone(p[0],.14*p[1],when,CYC,function(g,v){g.setValueCurveAtTime(SWELL.map(function(z){return z*v}),when,CYC)})})}
+var RAIN=['','window','puddles','window','puddles','drops'],files={},buffers={};
+// each recording is a loop with a little extra at the end, so LOOP_IN to LOOP_IN+40 repeats without a gap
+var LOOP_IN=.1,LOOP_LEN=40;
+function recording(u){
+  if(buffers[u])return Promise.resolve(buffers[u]);
+  if(!files[u])files[u]=fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a,ok,no)})}).then(function(b){return buffers[u]=b});
+  files[u].catch(function(){delete files[u]});return files[u];
+}
+// how loud each recording is at t seconds: the rain thins out as the sky clears, then the birds come in; the wind settles with the last leaves
+function rainLevel(t){return 1-ease(((t-INTRO)/LEN-.25)/.5)}
+function birdLevel(t){return .6*ease(((t-INTRO)/LEN-.38)/.34)*clamp((TOTAL-t)/4)}
+function windLevel(t){return 1-ease((t-(INTRO+LEN-14))/20)}
+function weather(u,level,base,b0){
+  recording(u).then(function(b){
+    if(bus!==b0)return; // paused or started over while it was loading
+    var s=ac.createBufferSource(),g=ac.createGain(),n=ac.currentTime+.05,from=n-base,i,t;if(from>=TOTAL)return;
+    s.buffer=b;s.loop=true;s.loopStart=LOOP_IN;s.loopEnd=LOOP_IN+LOOP_LEN;s.connect(g);g.connect(b0);
+    g.gain.value=0;g.gain.setValueAtTime(0,n);
+    for(i=0;i<=120;i++){t=from+2+(TOTAL-from-2)*i/120;if(t>from)g.gain.linearRampToValueAtTime(level(t),base+t)}
+    s.start(n,LOOP_IN+Math.max(0,from)%LOOP_LEN);s.stop(base+TOTAL);
+  }).catch(function(){}); // the bells still ring if a recording can't load
+}
 // everything still to come is set up at once, so the bell rings on time even if the tab is in the background
 function sounds(from){
   hush();if(!ac)return;if(ac.resume)ac.resume();bus=ac.createGain();bus.connect(master);
-  var base=ac.currentTime+.02-from,i;
+  var base=ac.currentTime+.02-from;
   if(from<=INTRO)bell(base+INTRO,.22);
-  if(LOOK==='rain')for(i=0;i<LEN/CYC;i++)if(INTRO+i*CYC>=from)hum(base+INTRO+i*CYC);
   if(from<=INTRO+LEN)bell(base+INTRO+LEN,.27);
+  if(!window.fetch)return;
+  if(LOOK==='rain'){weather('/app/sounds/rain-'+RAIN[MIN]+'.mp3',rainLevel,base,bus);weather('/timers/birds.mp3',birdLevel,base,bus)}
+  if(LOOK==='cleanup')weather('/app/sounds/wind-garden.mp3',windLevel,base,bus);
 }
 function hush(){if(bus){var b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(function(){b.disconnect()},400)}}
 
