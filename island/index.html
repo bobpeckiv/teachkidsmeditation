@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Sleepy Island</title>
-<meta name="claude:search" content="The Sleepy Island is a calm browser game for a teacher to play with a class on a big screen. A small glowing light wanders a gray, sleeping beach and wakes it with two short practices: breathing with the waves at a tide pool and a listening game at a seashell. Painted in soft dawn colours with real ocean, bird and wind recordings. A mindfulness and meditation game for kids with no scores and no way to lose.">
+<title>Calm Island</title>
+<meta name="claude:search" content="Calm Island is a calm browser game for a teacher to play with a class on a big screen. A small glowing light wanders a gray, sleeping beach and wakes it with two short practices: breathing with the waves at a tide pool and a listening game at a seashell. Painted in soft dawn colours with real ocean, bird and wind recordings. A mindfulness and meditation game for kids with no scores and no way to lose.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#cfc8ee">
 <style>
@@ -62,8 +62,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <div class="veil" id="title">
   <div class="card">
     <div class="eyebrow">A calm game to play together</div>
-    <h1>The Sleepy Island</h1>
-    <p>This beach has fallen asleep and its colours have faded. <b>Little Light</b> can wake it up, with your help. Find a glowing spot, be still together for a minute, and watch what comes back.</p>
+    <h1>Calm Island</h1>
+    <p>This beach has fallen asleep and its colours have faded. A small <b>light</b> can wake it up, with your help. Find a glowing spot, be still together for a minute, and watch what comes back.</p>
     <button class="go" id="bBegin">Begin</button>
     <p class="how"><b>For the grown-up:</b> put this on the big screen with the sound up. You steer with the arrow keys or by tapping, and the class breathes and listens. Each spot takes about a minute. Nothing to win and no way to lose.</p>
   </div>
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <script>
 'use strict';
-/* The Sleepy Island: a first beach. One file, no libraries. The world is drawn in full colour and the
+/* Calm Island: a first beach. One file, no libraries. The world is drawn in full colour and the
    sleeping parts are washed to gray on top, so waking a place is just fading that wash away. */
 
 var cv=document.getElementById('c'),g=cv.getContext('2d');
@@ -205,7 +205,7 @@ function update(dt){
     near=null;SPOTS.forEach(function(s){if(Math.abs(me.x-s.x)<190)near=s;});
     if(near)hint('Press <kbd>space</kbd> or tap the glow to '+near.ask+(woke[SPOTS.indexOf(near)]?' again':''));
     else if(me.x>WW-420)hint('The path goes on, but the rest of the island is still asleep.');
-    else if(t<14&&!woke[0]&&!woke[1])hint('Use the <kbd>←</kbd> <kbd>→</kbd> arrow keys, or tap where you want Little Light to go.');
+    else if(t<14&&!woke[0]&&!woke[1])hint('Use the <kbd>←</kbd> <kbd>→</kbd> arrow keys, or tap where you want the light to go.');
     else hint('');
   }else{hint('');near=null;}
 
@@ -437,7 +437,7 @@ function marker(s){
   g.strokeStyle='rgba(255,246,205,'+((1-k)*0.95)+')';g.lineWidth=6;g.beginPath();g.ellipse(s.x,s.y,150+k*90,50+k*30,0,0,7);g.stroke();
   var gl=g.createRadialGradient(s.x,y-20,4,s.x,y-20,120);gl.addColorStop(0,'rgba(255,246,205,'+(done?0.25:0.6)+')');gl.addColorStop(1,'rgba(255,246,205,0)');
   g.fillStyle=gl;g.fillRect(s.x-130,y-150,260,260);
-  if(near===s)return;                                   // the words at the top say it now, and the label would hide Little Light
+  if(near===s)return;                                   // the words at the top say it now, and the label would hide the light
   g.font='800 30px Figtree, Helvetica, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';
   var w=g.measureText(s.name).width+44,ly=s.y-150+Math.sin(t*1.4+s.x)*5;
   g.fillStyle='rgba(255,253,248,0.92)';g.beginPath();g.roundRect?g.roundRect(s.x-w/2,ly-25,w,50,25):g.rect(s.x-w/2,ly-25,w,50);g.fill();
@@ -463,19 +463,21 @@ function light(){
   var gl=g.createRadialGradient(me.x,me.y,6,me.x,me.y,R);
   gl.addColorStop(0,'rgba(255,244,190,0.95)');gl.addColorStop(0.35,'rgba(255,236,160,0.45)');gl.addColorStop(1,'rgba(255,236,160,0)');
   g.fillStyle=gl;g.fillRect(me.x-R,me.y-R,R*2,R*2);
-  // a small drop of light with a wisp on top
-  var r=27*big;
-  g.fillStyle='#fff9df';g.beginPath();
-  g.moveTo(me.x-me.face*4+Math.sin(t*2.3)*4,me.y-r*1.75);
-  g.bezierCurveTo(me.x+r*0.5,me.y-r*1.1,me.x+r,me.y-r*0.5,me.x+r,me.y);
-  g.arc(me.x,me.y,r,0,Math.PI);
-  g.bezierCurveTo(me.x-r,me.y-r*0.5,me.x-r*0.5,me.y-r*1.1,me.x-me.face*4+Math.sin(t*2.3)*4,me.y-r*1.75);
-  g.fill();
-  var ex=me.x+(mode==='practice'?0:me.face*5),blink=(t%4.3)<0.13?0.15:1;
-  if(mode==='practice'&&spot.id==='shell'&&dim>0.2)blink=0.15;          // Little Light closes its eyes too
-  blob(ex-9,me.y-2,3.6,4.6*blink,'#1d2433');blob(ex+9,me.y-2,3.6,4.6*blink,'#1d2433');
-  blob(ex-15,me.y+7,5,3,'rgba(245,150,130,0.5)');blob(ex+15,me.y+7,5,3,'rgba(245,150,130,0.5)');
-  g.strokeStyle='#1d2433';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.arc(ex,me.y+5,5,0.25,Math.PI-0.25);g.stroke();
+  // a plain orb of light: a bright core, four thin rays that turn slowly, and two sparks circling it. No face.
+  var quiet=(mode==='practice'&&spot.id==='shell')?1-dim*0.9:1,r=17*big*(0.94+0.06*Math.sin(t*2.6)),k,a;
+  g.save();g.translate(me.x,me.y);g.rotate(t*0.25);
+  for(k=0;k<4;k++){
+    var len=(k%2?46:70)*big*quiet*(0.85+0.15*Math.sin(t*1.9+k));
+    g.rotate(Math.PI/2);g.fillStyle='rgba(255,250,225,0.85)';g.beginPath();g.moveTo(0,-5);g.quadraticCurveTo(len*0.25,-1.2,len,0);g.quadraticCurveTo(len*0.25,1.2,0,5);g.fill();
+  }
+  g.restore();
+  var co=g.createRadialGradient(me.x,me.y,0,me.x,me.y,r*1.5);
+  co.addColorStop(0,'#ffffff');co.addColorStop(0.55,'#fff6d2');co.addColorStop(1,'rgba(255,240,180,0)');
+  blob(me.x,me.y,r*1.5,r*1.5,co);
+  for(k=0;k<2;k++){
+    a=t*(1.3+k*0.5)+k*2.4;
+    blob(me.x+Math.cos(a)*(40+k*14)*big,me.y+Math.sin(a)*(15+k*7)*big,3.4-k,3.4-k,'rgba(255,250,225,'+(0.9*quiet)+')');
+  }
 }
 
 function frame(now){
