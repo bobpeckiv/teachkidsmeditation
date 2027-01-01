@@ -7,7 +7,7 @@
 // SOUNDS is also named in install.js, which saves all the sounds once the app is on a home screen.
 'use strict';
 var FILES='tkm-app-files-1',SOUNDS='tkm-app-sounds-1';
-var KEEP=['/app/','/app/es/','/share.js','/count.js','/app/install.js','/app/app.webmanifest','/app/es/app.webmanifest',
+var KEEP=['/app/','/app/es/','/share.js','/count.js','/app/install.js','/app/art.js','/app/app.webmanifest','/app/es/app.webmanifest',
   '/app/fonts/figtree.woff2','/app/fonts/literata.woff2','/app/icons/icon-192.png','/app/icons/icon-512.png'];
 
 self.addEventListener('install',function(e){

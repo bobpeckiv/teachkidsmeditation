@@ -29,7 +29,7 @@ var installed=navigator.standalone===true||(window.matchMedia&&matchMedia('(disp
 
 /* ---------- working without a connection ---------- */
 var SOUNDS='tkm-app-sounds-1'; // same name as in sw.js
-var LIST=['rain-window','rain-drops','rain-puddles','ocean-night','ocean-bubbles','ocean-pebbles','wind-garden','wind-field','wind-grass'].map(function(n){return '/app/sounds/'+n+'.mp3';});
+var LIST=['rain-window','rain-drops','rain-puddles','ocean-night','ocean-bubbles','ocean-pebbles','wind-garden','wind-field','wind-grass','birds-morning'].map(function(n){return '/app/sounds/'+n+'.mp3';});
 var worker='serviceWorker' in navigator&&window.caches?navigator.serviceWorker.register('/app/sw.js',{scope:'/app/',updateViaCache:'none'}).then(function(){return navigator.serviceWorker.ready;}):Promise.reject();
 worker.catch(function(){});
 var busy=false;
