@@ -42,7 +42,7 @@ function scene(name,W,H){
     for(i=0;i<5;i++)o+=el('ellipse',{cx:W*(.1+.2*i),cy:H*(.92+.04*(i%2)),rx:13*u,ry:3.4*u,fill:'none',stroke:'#eaf4f2','stroke-width':1.6*u,'class':'ring',style:'animation-delay:-'+f(i*.7)+'s'});
   }else if(name==='ocean'){
     o=sky('#8f8fc9','#c9b9e2','#f8cdb4')+circ(W*.72,H*.24,34*u,PAPER,.25)+circ(W*.72,H*.24,22*u,'#fff6dc');
-    for(i=0;i<12;i++)o+=circ(W*.56*rnd(i+3),H*.38*rnd(i+70),(1+rnd(i))*u,PAPER,.8);
+    for(i=0;i<12;i++)o+=circ(W*.56*rnd(i+3),H*.38*rnd(i+70),(1+rnd(i))*Math.min(u,1.4),PAPER,.8);
     o+=wave(H*.5,5,90,'#8fb9dd','sway')+el('rect',{x:W*.72-16*u,y:H*.535,width:32*u,height:3*u,rx:1.5*u,fill:'#fff6dc',opacity:'.8'})+el('rect',{x:W*.72-9*u,y:H*.57,width:18*u,height:3*u,rx:1.5*u,fill:'#fff6dc',opacity:'.6'});
     o+=wave(H*.62,8,120,'#78abd4','sway back')+wave(H*.74,9,150,'#9fd3ec','sway')+wave(H*.845,6,170,PAPER,'sway back')+wave(H*.875,6,170,'#f3dfbd','sway back');
   }else if(name==='wind'){
