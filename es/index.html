@@ -257,6 +257,7 @@ section{padding:72px 0}.hero{padding:64px 0 72px}
 @media(max-width:700px){section{padding:52px 0}.hero{padding:44px 0 48px}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -300,7 +301,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
 </script>
 
-<header class="hero" id="top">
+<header class="hero pa-head" id="top">
+  <div class="pa-sky" data-sky="dawn" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Atención plena para salones y hogares</div>
@@ -435,5 +437,7 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

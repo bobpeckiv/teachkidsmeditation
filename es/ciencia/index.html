@@ -334,6 +334,7 @@ footer a{text-decoration:none;font-weight:600}
 section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-weight:800;margin:12px 0 14px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -377,7 +378,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="tree:.8:1.05 tree:.92:.8" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">La ciencia</div>
     <h1>Lo que dice la investigación, <em>con honestidad.</em></h1>
@@ -396,10 +398,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">En corto</div>
     <h2 class="fade">Cuatro cosas que respalda la evidencia.</h2>
     <ul class="short">
-      <li class="fade"><b>Ayuda un poco, y eso cuenta.</b>En decenas de ensayos aleatorizados, los niños que practican muestran mejoras pequeñas en atención, estrés y conducta.</li>
-      <li class="fade"><b>En los adultos se ve el cambio más claro.</b>Los docentes que practican reportan menos estrés y agotamiento, y sus salones se califican como más cálidos.</li>
-      <li class="fade"><b>Los más pequeños y los que batallan pueden ganar más.</b>En ensayos de preescolar y primaria, los niños que empezaron más atrás dieron los saltos más grandes.</li>
-      <li class="fade"><b>La concentración es lo que más mejora.</b>En los estudios hechos en escuelas, las mayores mejoras aparecieron en la atención y la memoria de trabajo.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="sprout" aria-hidden="true"></i><b>Ayuda un poco, y eso cuenta.</b>En decenas de ensayos aleatorizados, los niños que practican muestran mejoras pequeñas en atención, estrés y conducta.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="raise" aria-hidden="true"></i><b>En los adultos se ve el cambio más claro.</b>Los docentes que practican reportan menos estrés y agotamiento, y sus salones se califican como más cálidos.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="star" aria-hidden="true"></i><b>Los más pequeños y los que batallan pueden ganar más.</b>En ensayos de preescolar y primaria, los niños que empezaron más atrás dieron los saltos más grandes.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="target" aria-hidden="true"></i><b>La concentración es lo que más mejora.</b>En los estudios hechos en escuelas, las mayores mejoras aparecieron en la atención y la memoria de trabajo.</li>
     </ul>
   </div>
 </section>
@@ -446,10 +448,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="eyebrow fade">Cómo esto guía lo que hacemos</div>
         <h2 class="fade">Hecho a partir de lo que se sostuvo.</h2>
         <ul class="short" style="grid-template-columns:1fr">
-          <li class="fade"><b>Primero los adultos.</b>The Aware Educator y The Mindful Parent construyen la práctica del adulto antes de enseñarle a un niño.</li>
-          <li class="fade"><b>Breve y seguido.</b>Prácticas de uno a cinco minutos que caben entre matemáticas y el almuerzo, todos los días, no una unidad que se termina.</li>
-          <li class="fade"><b>Siempre una invitación.</b>Los ojos pueden quedarse abiertos y sentarse en silencio también cuenta. Ningún niño está obligado a participar.</li>
-          <li class="fade"><b>No es terapia.</b>Son herramientas de todos los días. Un niño que está batallando merece un orientador, un médico o un terapeuta.</li>
+          <li class="fade pa-li c1"><i class="pa" data-thing="group" aria-hidden="true"></i><b>Primero los adultos.</b>The Aware Educator y The Mindful Parent construyen la práctica del adulto antes de enseñarle a un niño.</li>
+          <li class="fade pa-li c2"><i class="pa" data-thing="clock" aria-hidden="true"></i><b>Breve y seguido.</b>Prácticas de uno a cinco minutos que caben entre matemáticas y el almuerzo, todos los días, no una unidad que se termina.</li>
+          <li class="fade pa-li c3"><i class="pa" data-thing="door" aria-hidden="true"></i><b>Siempre una invitación.</b>Los ojos pueden quedarse abiertos y sentarse en silencio también cuenta. Ningún niño está obligado a participar.</li>
+          <li class="fade pa-li c4"><i class="pa" data-thing="heart" aria-hidden="true"></i><b>No es terapia.</b>Son herramientas de todos los días. Un niño que está batallando merece un orientador, un médico o un terapeuta.</li>
         </ul>
       </div>
     </div>
@@ -460,7 +462,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <div class="eyebrow fade">Para leer más</div>
     <h2 class="fade">Libros que valen la pena.</h2>
-    <div class="books"><div class="book fade"><span class="spine" style="background:var(--butter)"></span><div><h3>Altered Traits</h3><div class="by">Daniel Goleman y Richard J. Davidson</div><p>Qué se sostiene de décadas de investigación sobre meditación y qué no, de un divulgador científico y un neurocientífico. En español: Rasgos alterados.</p></div></div><div class="book fade"><span class="spine" style="background:var(--mint)"></span><div><h3>The Way of Mindful Education</h3><div class="by">Daniel Rechtschaffen</div><p>Una guía práctica para llevar la atención plena al salón, empezando por la práctica del propio docente.</p></div></div><div class="book fade"><span class="spine" style="background:var(--sky)"></span><div><h3>Mindfulness for Teachers</h3><div class="by">Patricia A. Jennings</div><p>De la investigadora detrás del ensayo CARE, sobre cómo mantener la calma y la conexión en el salón.</p></div></div><div class="book fade"><span class="spine" style="background:var(--peach)"></span><div><h3>Happy Teachers Change the World</h3><div class="by">Thich Nhat Hanh y Katherine Weare</div><p>Prácticas sencillas para docentes, con un enfoque listo para la escuela.</p></div></div><div class="book fade"><span class="spine" style="background:var(--lilac)"></span><div><h3>Sitting Still Like a Frog</h3><div class="by">Eline Snel</div><p>Ejercicios cortos para niños de cinco a doce años, con audios guiados. En español: Tranquilos y atentos como una rana.</p></div></div><div class="book fade"><span class="spine" style="background:var(--butter)"></span><div><h3>The Mindful Child</h3><div class="by">Susan Kaiser Greenland</div><p>Cómo enseñar atención, equilibrio y bondad a los niños a través del juego.</p></div></div><div class="book fade"><span class="spine" style="background:var(--mint)"></span><div><h3>Mindful Teaching and Teaching Mindfulness</h3><div class="by">Deborah Schoeberlein David</div><p>Una guía para cualquiera que enseñe, con prácticas para el docente y para el grupo.</p></div></div><div class="book fade"><span class="spine" style="background:var(--sky)"></span><div><h3>Handbook of Mindfulness in Education</h3><div class="by">Kimberly A. Schonert-Reichl y Robert W. Roeser, editores</div><p>La referencia académica, con los científicos detrás de muchos de los estudios de esta página.</p></div></div></div>
+    <div class="books"><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="mountain" aria-hidden="true"></i></span><div><h3>Altered Traits</h3><div class="by">Daniel Goleman y Richard J. Davidson</div><p>Qué se sostiene de décadas de investigación sobre meditación y qué no, de un divulgador científico y un neurocientífico. En español: Rasgos alterados.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="school" aria-hidden="true"></i></span><div><h3>The Way of Mindful Education</h3><div class="by">Daniel Rechtschaffen</div><p>Una guía práctica para llevar la atención plena al salón, empezando por la práctica del propio docente.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="flowers" aria-hidden="true"></i></span><div><h3>Mindfulness for Teachers</h3><div class="by">Patricia A. Jennings</div><p>De la investigadora detrás del ensayo CARE, sobre cómo mantener la calma y la conexión en el salón.</p></div></div><div class="book fade"><span class="spine pa-spine c2" style="background:var(--pc)"><i class="pa" data-thing="sun" aria-hidden="true"></i></span><div><h3>Happy Teachers Change the World</h3><div class="by">Thich Nhat Hanh y Katherine Weare</div><p>Prácticas sencillas para docentes, con un enfoque listo para la escuela.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="frog" aria-hidden="true"></i></span><div><h3>Sitting Still Like a Frog</h3><div class="by">Eline Snel</div><p>Ejercicios cortos para niños de cinco a doce años, con audios guiados. En español: Tranquilos y atentos como una rana.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="sprout" aria-hidden="true"></i></span><div><h3>The Mindful Child</h3><div class="by">Susan Kaiser Greenland</div><p>Cómo enseñar atención, equilibrio y bondad a los niños a través del juego.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="board" aria-hidden="true"></i></span><div><h3>Mindful Teaching and Teaching Mindfulness</h3><div class="by">Deborah Schoeberlein David</div><p>Una guía para cualquiera que enseñe, con prácticas para el docente y para el grupo.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="book" aria-hidden="true"></i></span><div><h3>Handbook of Mindfulness in Education</h3><div class="by">Kimberly A. Schonert-Reichl y Robert W. Roeser, editores</div><p>La referencia académica, con los científicos detrás de muchos de los estudios de esta página.</p></div></div></div>
     <p class="fine fade">Los resúmenes están escritos en lenguaje sencillo a partir del resumen y los hallazgos publicados de cada estudio. Los enlaces llevan a los artículos completos, en inglés. Las prácticas de este sitio son educativas y no sustituyen la atención médica o psicológica.</p>
     <div class="btns fade"><a class="btn solid" href="/app/es/">Prueba una práctica ahora</a><a class="btn ghost" href="/es/#programs">Mira los programas</a></div>
   </div>
@@ -480,5 +482,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

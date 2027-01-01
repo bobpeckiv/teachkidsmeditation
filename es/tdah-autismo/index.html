@@ -142,6 +142,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .wrap h2+.sub{margin-top:8px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -185,7 +186,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="mint" data-on="ball:.9:.5 teddy:.77:.95" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow fade">Para familias y docentes</div>
     <h1 class="fade">Cuando quedarse quieto no funciona.</h1>
@@ -199,12 +201,12 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Seis cosas para probar</h2>
     <p class="sub fade">Una a la vez, en un día tranquilo, más o menos un minuto. Observa qué pasa.</p>
     <ul class="cards">
-      <li class="fade"><b>Caminar</b>Caminen despacio hasta la puerta y de regreso. Primero el talón, después los dedos.</li>
-      <li class="fade"><b>Empujar la pared</b>Manos abiertas, empuja fuerte mientras cuentas hasta cinco. Descansa. Tres veces.</li>
-      <li class="fade"><b>Apretar y soltar</b>Cierra los puños, cuenta hasta tres, ábrelos. Luego los hombros y los dedos de los pies.</li>
-      <li class="fade"><b>Dibujar la mano</b>Sube y baja con un dedo por cada dedo de la otra mano. Respirar al mismo tiempo es opcional.</li>
-      <li class="fade"><b>Un sonido</b>Toca una campana o un vaso. Levanta un dedo cuando ya no lo oigas.</li>
-      <li class="fade"><b>Sostener algo</b>Una piedra lisa o un peluche. Di cómo se siente: fresco, rugoso, suave.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="feet" aria-hidden="true"></i><b>Caminar</b>Caminen despacio hasta la puerta y de regreso. Primero el talón, después los dedos.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="push" aria-hidden="true"></i><b>Empujar la pared</b>Manos abiertas, empuja fuerte mientras cuentas hasta cinco. Descansa. Tres veces.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="ball" aria-hidden="true"></i><b>Apretar y soltar</b>Cierra los puños, cuenta hasta tres, ábrelos. Luego los hombros y los dedos de los pies.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="five" aria-hidden="true"></i><b>Dibujar la mano</b>Sube y baja con un dedo por cada dedo de la otra mano. Respirar al mismo tiempo es opcional.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="bell" aria-hidden="true"></i><b>Un sonido</b>Toca una campana o un vaso. Levanta un dedo cuando ya no lo oigas.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>Sostener algo</b>Una piedra lisa o un peluche. Di cómo se siente: fresco, rugoso, suave.</li>
     </ul>
   </div>
 </section>
@@ -212,18 +214,19 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <section class="wash">
   <div class="wrap">
     <h2 class="fade">Lo que puede empeorarlo</h2>
-    <ul class="plain">
-      <li class="fade">Exigir que no se mueva o que te mire a los ojos.</li>
-      <li class="fade">«Respira hondo» en pleno berrinche.</li>
-      <li class="fade">Cerrar los ojos o fijarse en lo que siente por dentro. A algunos niños les asusta.</li>
-      <li class="fade">Ruido, luz fuerte, que lo toquen sin avisar o demasiadas palabras.</li>
-      <li class="fade">Insistir cuando ya dijo que no.</li>
+    <ul class="plain pa-list">
+      <li class="fade c3"><i class="pa" data-thing="stop" aria-hidden="true"></i>Exigir que no se mueva o que te mire a los ojos.</li>
+      <li class="fade c4"><i class="pa" data-thing="breath" aria-hidden="true"></i>«Respira hondo» en pleno berrinche.</li>
+      <li class="fade c5"><i class="pa" data-thing="closed" aria-hidden="true"></i>Cerrar los ojos o fijarse en lo que siente por dentro. A algunos niños les asusta.</li>
+      <li class="fade c1"><i class="pa" data-thing="storm" aria-hidden="true"></i>Ruido, luz fuerte, que lo toquen sin avisar o demasiadas palabras.</li>
+      <li class="fade c2"><i class="pa" data-thing="door" aria-hidden="true"></i>Insistir cuando ya dijo que no.</li>
     </ul>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-scene="clearing" aria-hidden="true"></i>
     <h2 class="fade">En una crisis</h2>
     <p class="sub fade">Haz el lugar más silencioso y con menos luz. Usa muy pocas palabras y dale tiempo, como sugiere la <a href="https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences" target="_blank" rel="noopener">National Autistic Society</a> (en inglés). Quédate donde pueda verte. Hablen después, o no hablen de eso.</p>
     <p class="sub fade">Algo que le encanta puede ayudar un día y alterarlo al siguiente. Repetir una canción o un movimiento puede ser su manera de calmarse, así que déjalo.</p>
@@ -231,7 +234,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="wash">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <h2 class="fade">Lo que sabemos y lo que no</h2>
     <p class="sub fade">Los estudios sobre atención plena y TDAH no coinciden, y <a href="https://chadd.org/attention-article/mindfulness-interventions-for-adhd/" target="_blank" rel="noopener">una revisión de CHADD</a> (en inglés) encontró pocas señales de que sume algo a una buena terapia de conducta. Tómalas como pequeños apoyos. No tratan el TDAH ni el autismo.</p>
     <p class="sub fade">Enseñamos atención plena. No somos especialistas en TDAH ni en autismo. Los médicos, terapeutas y maestros que conocen a tu hijo saben más que una página web. Si se lastima o lastima a otros, o si los momentos difíciles empeoran, habla con su médico. En una emergencia, llama al 911.</p>
@@ -254,5 +258,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

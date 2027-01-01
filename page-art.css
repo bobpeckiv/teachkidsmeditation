@@ -1,0 +1,100 @@
+/* Color and pictures for the site's pages. The drawings come from /page-art.js, which explains the markup. */
+.pa{display:block;font-style:normal}
+.pa svg,.pa-sky svg,.pa-land svg{display:block;width:100%;height:100%}
+.c1{--pc:#fbe9a6}.c2{--pc:#f8c9a8}.c3{--pc:#cfc8ee}.c4{--pc:#9fd3ec}.c5{--pc:#b8e4cc}
+
+/* the landscape behind a page's title */
+.pa-sky{position:absolute;inset:0;background:linear-gradient(#fbe9a6,#f9d3b4 60%,#b8e4cc)}
+.pa-sky[data-sky=day]{background:linear-gradient(#bfe3f2,#dcf0ee 60%,#8fcdad)}
+.pa-sky[data-sky=dusk]{background:linear-gradient(#dcd3f2,#f0d2d8 60%,#9fd3c4)}
+.pa-sky[data-sky=snow]{background:linear-gradient(#c4d8ea,#dbe7f1 60%,#fffdf8)}
+.pa-sky[data-sky=mint]{background:linear-gradient(#cdebd9,#e6f1d8 60%,#8fcdad)}
+header.pa-head{padding-bottom:170px}
+header.pa-head::before,header.pa-head::after{display:none}
+header.pa-head .lede,header.pa-head .eyebrow,header.pa-head .crumb,header.pa-head p{color:#39425a}
+header.pa-head h1 em{background:linear-gradient(90deg,#b04f2c,#6a4fb8,#1f6a94);-webkit-background-clip:text;background-clip:text}
+header.pa-head .btn.ghost{background:rgba(255,253,248,.86)}
+header.pa-head .fade{opacity:1;transform:none}
+.pa-head+.photo-band{margin-top:-96px;position:relative;z-index:3}
+@media(max-width:760px){header.pa-head{padding-bottom:150px}.pa-head+.photo-band{margin-top:-70px}}
+
+/* the hills above the footer */
+.pa-land{height:150px;margin-bottom:-1px}
+.pa-land+footer{background:#b8e4cc;border-top:0;padding-top:30px;color:#33405a}
+
+/* a card with its picture at the left */
+ul.short>li.pa-li,ul.cards>li.pa-li{position:relative;background:var(--pc);border:0;border-radius:24px;padding:24px 24px 24px 142px;min-height:140px}
+.pa-li>.pa{position:absolute;left:22px;top:50%;width:100px;height:100px;margin-top:-50px}
+ul.short>li.pa-li,ul.cards>li.pa-li{color:#2b3448}ul.short>li.pa-li b,ul.cards>li.pa-li b{color:var(--ink)}
+ul.short>li.pa-li a{color:var(--ink)}
+.short.three>li.pa-li{padding:130px 22px 22px}.short.three>.pa-li>.pa{top:20px;left:18px;margin:0}
+@media(max-width:760px){ul.short>li.pa-li,ul.cards>li.pa-li,.short.three>li.pa-li{padding:20px 18px 20px 104px;min-height:112px}.pa-li>.pa,.short.three>.pa-li>.pa{left:14px;top:50%;width:76px;height:76px;margin-top:-38px}}
+
+/* numbered steps, with the picture at the right */
+.steps>li.pa-st{grid-template-columns:44px 1fr 112px;align-items:center;border:0;background:linear-gradient(90deg,rgba(255,253,248,.74),rgba(255,253,248,.34) 60%,rgba(255,253,248,0)),var(--pc);overflow:hidden}
+.steps>li.pa-st>.n{align-self:start}.steps>li.pa-st>.n+*{grid-column:2;grid-row:1}
+.pa-st>.pa{grid-column:3;grid-row:1;width:112px;height:112px}
+@media(max-width:760px){.steps>li.pa-st{grid-template-columns:44px 1fr;gap:12px 16px;padding:20px}.pa-st>.pa{grid-column:2;grid-row:1;width:92px;height:92px;justify-self:end;margin:-8px 0 -18px}.steps>li.pa-st>.n{grid-row:1}.steps>li.pa-st>.n+*{grid-column:1/-1;grid-row:2}}
+
+/* cards with the picture on top */
+.pa-top{background:var(--pc)!important;border:0!important}
+.pa-top>.pa{width:112px;height:112px;margin:-6px 0 12px -6px}
+.pa-top p,.pa-top .wc{color:#2b3448!important}
+@media(max-width:760px){.pa-top{position:relative;padding-right:112px!important}.pa-top>.pa{position:absolute;right:14px;top:16px;width:84px;height:84px;margin:0}}
+
+/* a section of words with a picture beside it */
+@media(min-width:861px){.pa-duo{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:60px}.pa-duo>*{grid-column:1}.pa-duo>.pa-fig{grid-column:2;grid-row:1/span 14;align-self:center}}
+.pa-fig{border-radius:32px;overflow:hidden;background:var(--pc,#fbe9a6);aspect-ratio:1/1}
+.pa-fig[data-thing]{padding:32px}
+@media(max-width:860px){.pa-fig{aspect-ratio:16/9;margin-bottom:26px;max-width:520px}.pa-fig[data-thing]{padding:14px}}
+
+/* a short list with small pictures instead of dots */
+ul.plain.pa-list{list-style:none;padding-left:0;max-width:50em}
+.pa-list>li{position:relative;min-height:64px;padding:16px 0 4px 84px;margin-top:14px!important;color:#2b3448}
+.pa-list>li>.pa{position:absolute;left:0;top:0;width:64px;height:64px;padding:8px;border-radius:18px;background:var(--pc)}
+
+/* inside colored boxes: read-aloud scripts and "try it" cards */
+.try>.pa{float:right;width:118px;height:118px;margin:-10px -12px 6px 14px}
+.script>.pa{float:right;width:168px;height:168px;margin:-18px -20px 10px 22px}
+@media(max-width:760px){.try>.pa{width:88px;height:88px}.script>.pa{width:104px;height:104px;margin:-8px -8px 6px 10px}}
+.glance th .pa{display:inline-block;width:54px;height:54px;padding:6px;border-radius:15px;background:#cfc8ee;vertical-align:middle;margin:-8px 14px -8px 0}
+.glance tr:nth-child(odd) th .pa{background:#b8e4cc}.glance tr:nth-child(3n) th .pa{background:#fbe9a6}
+.book .spine.pa-spine{width:88px;height:88px;border-radius:20px;padding:10px}
+@media(max-width:520px){.book .spine.pa-spine{width:62px;height:62px;border-radius:16px;padding:7px}.book{gap:14px}}
+.ico .pa{width:78%;height:78%}
+.swatch .pa{position:relative;width:min(150px,64%);height:auto;aspect-ratio:1;margin:auto}
+.reads li>a .pa,.pa-line .pa{float:left;width:72px;height:72px;margin:-4px 16px 0 -6px}
+.when li>.pa{width:96px;height:96px;margin:-6px 0 10px -4px}
+.jar>div>.pa{width:150px;height:150px;margin:0 0 8px -12px}
+@media(prefers-reduced-motion:no-preference){.pa-li,.pa-top{transition:transform .25s,opacity .7s}.pa-li.on:hover,.pa-top.on:hover{transform:translateY(-3px)}}
+
+/* what do I say right now? */
+.tiles a>.pa{flex:none;width:58px;height:58px}
+.tiles li>a{justify-content:flex-start;text-align:left;gap:10px}
+.say>.pa{float:right;width:76px;height:76px;margin:-4px -4px 4px 10px}
+@media(max-width:420px){.tiles a>.pa{width:48px;height:48px}.tiles li>a{padding:10px;gap:9px;font-size:17.5px}}
+
+/* small pages: links, privacy, not found */
+.pa-sky.pa-full{position:fixed;z-index:-1}
+.pa-sky.pa-strip{position:relative;inset:auto;height:210px}.pa-strip+main{padding-top:34px}
+.pa-lost{width:150px;height:150px;margin:0 auto}
+.pa-h{display:flex;align-items:center;gap:14px}.pa-h>.pa{flex:none;width:58px;height:58px;padding:7px;border-radius:16px;background:#cfc8ee}.pa-h:nth-of-type(even)>.pa{background:#fbe9a6}.pa-h:nth-of-type(3n)>.pa{background:#9fd3ec}
+@media(max-width:600px){.dl{flex-wrap:wrap}.dl>div:nth-of-type(1){flex:1 1 150px}}
+.pa-thumb{width:104px;height:78px;object-fit:cover;border-radius:14px;flex:none}
+a.b{position:relative;padding-left:96px;text-align:left}a.b>.pa{position:absolute;left:18px;top:50%;width:62px;height:62px;margin-top:-31px}
+.hero img.kit{display:block;width:100%;height:auto;border-radius:16px;margin:10px 0}
+
+/* how can we help? */
+.pa-find{position:relative;padding-bottom:190px!important}.pa-find>.wrap{position:relative;z-index:1}
+.opts button:has(.pa){display:flex;align-items:center;gap:14px}.opts .pa{flex:none;width:52px;height:52px}.who .pa{width:76px;height:76px}
+.quiz h2>.pa{float:right;width:96px;height:96px;margin:-8px 0 4px 14px}
+.pa-find+.pa-land{display:none}
+
+/* plain rows of text get a soft color each: questions, studies, what's in the download */
+.faq>details{border:0;border-radius:18px;padding:18px 22px;margin-top:10px;background:#fdf4d2}
+.faq>details:nth-of-type(5n+2){background:#fce4d4}.faq>details:nth-of-type(5n+3){background:#e7e3f6}.faq>details:nth-of-type(5n+4){background:#d6ecf6}.faq>details:nth-of-type(5n){background:#dcf2e6}
+.faq>details p{color:#39425a}
+.studies>*:nth-child(5n+1){background:#fdf4d2;border:0}.studies>*:nth-child(5n+2){background:#fce4d4;border:0}.studies>*:nth-child(5n+3){background:#e7e3f6;border:0}.studies>*:nth-child(5n+4){background:#d6ecf6;border:0}.studies>*:nth-child(5n){background:#dcf2e6;border:0}
+.srow .k.pa-k{width:76px;height:76px;border-radius:20px;padding:9px}.srow .pa-k .pa{width:100%}
+@media(max-width:600px){.srow .k.pa-k{width:56px;height:56px;border-radius:16px;padding:6px}}
+.tale.pa-duo{max-width:1060px}

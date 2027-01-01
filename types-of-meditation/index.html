@@ -134,6 +134,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(max-width:860px){.type{grid-template-columns:1fr;padding:40px 0}.try{padding:24px}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -177,7 +178,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dawn" data-on="hotair:.82:.95:.6" aria-hidden="true"></div>
   <div class="wrap">
     <p class="crumb"><a href="/how-to-teach-meditation/">How to teach meditation to a child</a> / Types of meditation</p>
     <h1>Types of meditation, <em>in plain English.</em></h1>
@@ -199,13 +201,13 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <table class="glance fade">
       <thead><tr><th scope="col">Type</th><th scope="col">What you do</th><th scope="col">Good when</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="#breath">Breath</a></th><td>Feel each breath, and come back when you wander</td><td>You want one simple thing to start with</td></tr>
-        <tr><th scope="row"><a href="#mindfulness">Mindfulness</a></th><td>Notice whatever is here, without judging it</td><td>They're old enough to be curious about their own thoughts</td></tr>
-        <tr><th scope="row"><a href="#body-scan">Body scan</a></th><td>Move your attention slowly from head to toe</td><td>It's bedtime</td></tr>
-        <tr><th scope="row"><a href="#loving-kindness">Loving-kindness</a></th><td>Silently wish someone well</td><td>They miss somebody, or there's been a squabble</td></tr>
-        <tr><th scope="row"><a href="#walking">Walking and movement</a></th><td>Feel your body as it moves</td><td>Sitting still turns into a fight</td></tr>
-        <tr><th scope="row"><a href="#visualization">Visualization</a></th><td>Picture a place or a scene</td><td>They love stories and pretending</td></tr>
-        <tr><th scope="row"><a href="#mantra">Mantra</a></th><td>Repeat one word or phrase</td><td>They like having words to hold on to</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="flower" aria-hidden="true"></i><a href="#breath">Breath</a></th><td>Feel each breath, and come back when you wander</td><td>You want one simple thing to start with</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="weather" aria-hidden="true"></i><a href="#mindfulness">Mindfulness</a></th><td>Notice whatever is here, without judging it</td><td>They're old enough to be curious about their own thoughts</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="bear" aria-hidden="true"></i><a href="#body-scan">Body scan</a></th><td>Move your attention slowly from head to toe</td><td>It's bedtime</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="heart" aria-hidden="true"></i><a href="#loving-kindness">Loving-kindness</a></th><td>Silently wish someone well</td><td>They miss somebody, or there's been a squabble</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="feet" aria-hidden="true"></i><a href="#walking">Walking and movement</a></th><td>Feel your body as it moves</td><td>Sitting still turns into a fight</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="mountain" aria-hidden="true"></i><a href="#visualization">Visualization</a></th><td>Picture a place or a scene</td><td>They love stories and pretending</td></tr>
+        <tr><th scope="row"><i class="pa" data-thing="speech" aria-hidden="true"></i><a href="#mantra">Mantra</a></th><td>Repeat one word or phrase</td><td>They like having words to hold on to</td></tr>
       </tbody>
     </table>
     <p class="fine fade">The "good when" notes are our own suggestions, not research findings. The types overlap, and one sitting often mixes two or three of them.</p>
@@ -219,31 +221,31 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="types">
       <article class="type" id="breath">
         <div class="fade"><h3>Breath meditation</h3><p>You pick one thing to pay attention to, usually the breath, and come back to it each time your mind wanders. Teachers and researchers often call this focused attention. A sound, a candle or a spot on the floor can stand in for the breath.</p><p><b>Where it comes from.</b> Paying attention to the breath is a very old practice in both Buddhist and yoga traditions, and it's where many secular classes start.</p></div>
-        <div class="try fade" style="background:var(--sky)"><b>Try it with a child</b><p>"Put a hand on your belly. Let's feel five breaths go in and out. If you lose count, just start again at one."</p><p>A good place to start at any age. If the breath feels uncomfortable, ring a bell and listen until the sound is gone. The <a href="/app/">practice app</a> has breathing they can see.</p></div>
+        <div class="try fade" style="background:var(--sky)"><i class="pa" data-thing="flower" aria-hidden="true"></i><b>Try it with a child</b><p>"Put a hand on your belly. Let's feel five breaths go in and out. If you lose count, just start again at one."</p><p>A good place to start at any age. If the breath feels uncomfortable, ring a bell and listen until the sound is gone. The <a href="/app/">practice app</a> has breathing they can see.</p></div>
       </article>
       <article class="type" id="mindfulness">
         <div class="fade"><h3>Mindfulness meditation</h3><p>You notice what's happening right now, without deciding whether it's good or bad. Many classes begin with the breath and then widen out to sounds, feelings and thoughts, letting each one come and go. That wider version is called open monitoring, or open awareness.</p><p><b>Where it comes from.</b> It grew out of Buddhist practice. In 1979 Jon Kabat-Zinn started a secular course for hospital patients, now known as mindfulness-based stress reduction, and many school programs draw on his work.</p></div>
-        <div class="try fade" style="background:var(--mint)"><b>Try it with a child</b><p>"Let's be quiet for one minute and see what shows up. Maybe a sound, an itch or a thought. You don't have to do anything about it. Afterward we'll each tell one thing we noticed."</p><p>"Whatever shows up" is a lot to ask of a small child, so start with sounds. Older kids can try noticing thoughts, too.</p></div>
+        <div class="try fade" style="background:var(--mint)"><i class="pa" data-thing="weather" aria-hidden="true"></i><b>Try it with a child</b><p>"Let's be quiet for one minute and see what shows up. Maybe a sound, an itch or a thought. You don't have to do anything about it. Afterward we'll each tell one thing we noticed."</p><p>"Whatever shows up" is a lot to ask of a small child, so start with sounds. Older kids can try noticing thoughts, too.</p></div>
       </article>
       <article class="type" id="body-scan">
         <div class="fade"><h3>Body scan</h3><p>You move your attention slowly through the body, one part at a time, and notice what you feel there. It's usually done lying down. Nothing has to relax, though it often does.</p><p><b>Where it comes from.</b> The version most classes teach comes largely from a Burmese style of Buddhist meditation, by way of the same hospital course. Yoga nidra, a longer guided rest from the yoga tradition, also moves attention around the body.</p></div>
-        <div class="try fade" style="background:var(--lilac)"><b>Try it with a child</b><p>"Say goodnight to your toes. Now your knees. Now your belly. Now your shoulders, and your nose." Go slowly, and let your voice get quieter.</p><p>Bedtime is the easiest time for it, and here's <a href="/body-scan-for-kids/">a full script to read aloud</a>. Some children don't like focusing on their bodies, especially after something frightening has happened to them. Listening to sounds is a gentler choice.</p></div>
+        <div class="try fade" style="background:var(--lilac)"><i class="pa" data-thing="bear" aria-hidden="true"></i><b>Try it with a child</b><p>"Say goodnight to your toes. Now your knees. Now your belly. Now your shoulders, and your nose." Go slowly, and let your voice get quieter.</p><p>Bedtime is the easiest time for it, and here's <a href="/body-scan-for-kids/">a full script to read aloud</a>. Some children don't like focusing on their bodies, especially after something frightening has happened to them. Listening to sounds is a gentler choice.</p></div>
       </article>
       <article class="type" id="loving-kindness">
         <div class="fade"><h3>Loving-kindness meditation</h3><p>You silently send good wishes to someone, such as "May you be happy." It often begins with yourself or someone easy to love, then widens to other people, and eventually to people you find difficult.</p><p><b>Where it comes from.</b> It's a Buddhist practice called <em>metta</em>, a word usually translated as loving-kindness or goodwill. Plain, everyday wishes are fine.</p></div>
-        <div class="try fade" style="background:var(--peach)"><b>Try it with a child</b><p>"Think of someone who makes you smile. In your head, tell them: I hope you have a good day. Now say it to yourself."</p><p>You can begin around preschool age, with a pet or a grandparent. Don't ask a child to send wishes to someone who hurt them.</p></div>
+        <div class="try fade" style="background:var(--peach)"><i class="pa" data-thing="heart" aria-hidden="true"></i><b>Try it with a child</b><p>"Think of someone who makes you smile. In your head, tell them: I hope you have a good day. Now say it to yourself."</p><p>You can begin around preschool age, with a pet or a grandparent. Don't ask a child to send wishes to someone who hurt them.</p></div>
       </article>
       <article class="type" id="walking">
         <div class="fade"><h3>Walking and movement meditation</h3><p>Your attention goes to the body as it moves, like the feeling of each foot meeting the ground. Slow, careful yoga, tai chi and qigong can all be done this way.</p><p><b>Where it comes from.</b> Walking meditation is practiced in many Buddhist traditions. Yoga comes from India. Tai chi began as a Chinese martial art.</p></div>
-        <div class="try fade" style="background:var(--butter)"><b>Try it with a child</b><p>"Let's walk to the tree so slowly that nobody can hear us. Can you feel your heel land first, and then your toes?"</p><p>Our first pick for kids who can't stand sitting still. The American Academy of Pediatrics suggests movement as a way in for them, too.</p></div>
+        <div class="try fade" style="background:var(--butter)"><i class="pa" data-thing="feet" aria-hidden="true"></i><b>Try it with a child</b><p>"Let's walk to the tree so slowly that nobody can hear us. Can you feel your heel land first, and then your toes?"</p><p>Our first pick for kids who can't stand sitting still. The American Academy of Pediatrics suggests movement as a way in for them, too.</p></div>
       </article>
       <article class="type" id="visualization">
         <div class="fade"><h3>Visualization</h3><p>You picture something on purpose, such as a quiet beach or a calm, steady mountain, and explore it with your senses. When someone talks you through it, it's often called guided imagery.</p><p><b>Where it comes from.</b> Several traditions use it, and Tibetan Buddhism has especially detailed forms. The kids' version is closer to a bedtime story, and therapists and hospitals use guided imagery as well.</p></div>
-        <div class="try fade" style="background:var(--sky)"><b>Try it with a child</b><p>"Imagine your favorite place. What can you see there? What can you hear? What does the air feel like? Stay as long as you like."</p><p>Children who love stories tend to take to it. Let them choose the place, and don't worry if they can't "see" anything. Remembering or pretending is fine.</p></div>
+        <div class="try fade" style="background:var(--sky)"><i class="pa" data-thing="mountain" aria-hidden="true"></i><b>Try it with a child</b><p>"Imagine your favorite place. What can you see there? What can you hear? What does the air feel like? Stay as long as you like."</p><p>Children who love stories tend to take to it. Let them choose the place, and don't worry if they can't "see" anything. Remembering or pretending is fine.</p></div>
       </article>
       <article class="type" id="mantra">
         <div class="fade"><h3>Mantra meditation</h3><p>You repeat a word, a sound or a short phrase, aloud or silently, and return to it whenever you drift. Transcendental Meditation, or TM, is one well-known form, taught by paid instructors.</p><p><b>Where it comes from.</b> Mantra is a Sanskrit word, and the practice has deep roots in Hindu and Buddhist traditions. Repeating a short prayer is part of other religions, too, including Christianity.</p></div>
-        <div class="try fade" style="background:var(--lilac)"><b>Try it with a child</b><p>"Pick a word you like, such as <em>calm</em> or <em>soft</em>. Say it out loud three times, then whisper it three times, then only think it."</p><p>Mantras are sacred to many people. In a mixed group or a public school, plain words the child picks are the simple, respectful choice.</p></div>
+        <div class="try fade" style="background:var(--lilac)"><i class="pa" data-thing="speech" aria-hidden="true"></i><b>Try it with a child</b><p>"Pick a word you like, such as <em>calm</em> or <em>soft</em>. Say it out loud three times, then whisper it three times, then only think it."</p><p>Mantras are sacred to many people. In a mixed group or a public school, plain words the child picks are the simple, respectful choice.</p></div>
       </article>
     </div>
   </div>
@@ -266,10 +268,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <h2 class="fade">Ready to try one?</h2>
     <ul class="short">
-      <li class="fade"><b><a href="/how-to-teach-meditation/">How to teach meditation to a child</a></b>Five steps, a three-minute script to read aloud, and what to do when it goes sideways.</li>
-      <li class="fade"><b><a href="/meditations/">Free guided meditations</a></b>Short videos we like, including breathing, a body relaxation, friendly wishes and a sleepy dragon story.</li>
-      <li class="fade"><b><a href="/#gift">The Take Five booklet</a></b>Five breathing practices with pictures, for ages 4 to 10. Free to print.</li>
-      <li class="fade"><b><a href="/science/">The science</a></b>What studies of mindfulness with kids and teachers have found, and how big the effects are.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="board" aria-hidden="true"></i><b><a href="/how-to-teach-meditation/">How to teach meditation to a child</a></b>Five steps, a three-minute script to read aloud, and what to do when it goes sideways.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="headphones" aria-hidden="true"></i><b><a href="/meditations/">Free guided meditations</a></b>Short videos we like, including breathing, a body relaxation, friendly wishes and a sleepy dragon story.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="balloon" aria-hidden="true"></i><b><a href="/#gift">The Take Five booklet</a></b>Five breathing practices with pictures, for ages 4 to 10. Free to print.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="target" aria-hidden="true"></i><b><a href="/science/">The science</a></b>What studies of mindfulness with kids and teachers have found, and how big the effects are.</li>
     </ul>
     <p class="fine fade">Where we checked our facts: the National Institutes of Health on <a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety" target="_blank" rel="noopener">meditation and mindfulness</a> and <a href="https://nccih.nih.gov/health/taichi" target="_blank" rel="noopener">tai chi</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2693206" target="_blank" rel="noopener">Lutz et al. (2008)</a> on focused attention and open monitoring, <a href="https://link.springer.com/article/10.1007/s12671-019-01259-8" target="_blank" rel="noopener">Anālayo (2020)</a> on the history of the body scan, UC Berkeley's <a href="https://ggia.berkeley.edu/practice/loving_kindness_meditation" target="_blank" rel="noopener">Greater Good in Action</a> on loving-kindness, and the <a href="https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/Just-Breathe-The-Importance-of-Meditation-Breaks-for-Kids.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> on kids. Meditation is an everyday tool and doesn't replace medical or psychological care.</p>
   </div>
@@ -289,5 +291,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

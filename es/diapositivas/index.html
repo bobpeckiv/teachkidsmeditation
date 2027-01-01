@@ -183,6 +183,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .trio h3{margin-top:14px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -226,7 +227,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dawn" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Gratis para docentes</div>
@@ -307,9 +309,9 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Google Slides</div>
     <h2 class="fade">Hazlas tuyas en un minuto.</h2>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">1</span><div><h3>Descarga las diapositivas</h3><p>Guarda el archivo en tu computadora. Si usas PowerPoint, ábrelo y ya está.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">2</span><div><h3>Súbelas a tu Google Drive</h3><p>En <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>, haz clic en Nuevo, luego en Subir archivo, y elige el archivo.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">3</span><div><h3>Ábrelas y cambia lo que quieras</h3><p>Haz doble clic y se abren en Google Slides. Todas las palabras se pueden editar, y hay ideas cortas en las notas.</p></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="download" aria-hidden="true"></i><span class="n" style="background:var(--butter)">1</span><div><h3>Descarga las diapositivas</h3><p>Guarda el archivo en tu computadora. Si usas PowerPoint, ábrelo y ya está.</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="folder" aria-hidden="true"></i><span class="n" style="background:var(--mint)">2</span><div><h3>Súbelas a tu Google Drive</h3><p>En <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>, haz clic en Nuevo, luego en Subir archivo, y elige el archivo.</p></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="pencil" aria-hidden="true"></i><span class="n" style="background:var(--sky)">3</span><div><h3>Ábrelas y cambia lo que quieras</h3><p>Haz doble clic y se abren en Google Slides. Todas las palabras se pueden editar, y hay ideas cortas en las notas.</p></div></li>
     </ol>
   </div>
 </section>
@@ -328,5 +330,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

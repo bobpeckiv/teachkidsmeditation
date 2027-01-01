@@ -172,6 +172,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(min-width:861px){.short.three{grid-template-columns:repeat(3,1fr)}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -215,7 +216,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="snow" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Free for teachers</div>
@@ -234,11 +236,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Five days, five <span style="white-space:nowrap">calm-downs</span>.</h2>
     <p class="sub fade">Each one takes a minute or two. Day 1 is whichever day you come back.</p>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">1</span><div><p class="when">Day 1 · First thing in the morning</p><h3>Look Who’s Here</h3><p>Find one thing that stayed the same, and one that changed.</p><details open><summary>Read the script</summary><div class="read" style="background:var(--butter)"><p>Good morning. It’s been a while. Let’s take a minute to get here.</p><p>Feel your feet on the floor. Feel the chair underneath you.</p><i>One breath</i><p>Look around the room, without talking. Find one thing that’s just how you left it.</p><i>Slow count of five</i><p>Now find one thing that’s different.</p><i>Slow count of five</i><p>Breathe in slowly. Breathe out even slower. Let’s do that two more times.</p><i>Two breaths</i><p>You’re here. I’m glad you’re here.</p></div><p class="tip">Then ask, “What did you find?” Two or three answers are plenty.</p></details></div></li>
-      <li class="fade"><span class="n" style="background:var(--peach)">2</span><div><p class="when">Day 2 · Right after recess</p><h3>Snow Globe</h3><p>Shake everything, stop, and let the snow settle.</p><details><summary>Read the script</summary><div class="read" style="background:var(--peach)"><p>Find some space around you. You’re a snow globe, and somebody just picked you up.</p><p>Shake your hands. Shake your arms. One foot, then the other. Now all of you! Five, four, three, two, one. And stop.</p><p>Stay as still as you can. The snow is drifting down, past your shoulders, past your knees, all the way to the floor.</p><i>Three slow breaths</i><p>Is any snow still falling? Let it land.</p><i>One breath</i><p>Now sit down as quietly as snow.</p></div><p class="tip">It works from a chair, too. Shaking just your fingers counts.</p></details></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">3</span><div><p class="when">Day 3 · Morning meeting</p><h3>What’s Your Weather?</h3><p>Name the weather inside, out loud or not.</p><details><summary>Read the script</summary><div class="read" style="background:var(--mint)"><p>Look down at your desk, or close your eyes if you like.</p><p>If the way you feel right now were weather, what would it be? Sunny? Foggy? Windy? A storm? It might be two kinds at once.</p><i>Slow count of five</i><p>You don’t have to tell anybody. Any weather is allowed in here.</p><p>Some people had a great break. Some people had a hard one. Lots of people had a bit of both.</p><i>One breath</i><p>Weather moves. You can check again after lunch. Take one slow breath, and look up when you’re ready.</p></div><p class="tip">If a child seems to be having a hard time, check in quietly later, and bring in your counselor if you’re worried.</p></details></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">4</span><div><p class="when">Day 4 · Before something tricky</p><h3>Five Fingers</h3><p>Trace your hand, one breath for each finger.</p><details><summary>Read the script</summary><div class="read" style="background:var(--sky)"><p>Hold up one hand like a star. Put a finger from your other hand at the bottom of your thumb.</p><p>Slide up your thumb and breathe in. Slide down the other side and breathe out.</p><p>Next finger. Up, breathe in. Down, breathe out.</p><p>Keep going at your own speed until you’ve traced all five.</p><i>Wait for most hands to finish</i><p>If you’re done, rest your hands and listen to the room.</p><p>You can do this one under your desk any time, and nobody has to know.</p></div><p class="tip">With little ones, draw a big hand on the board and trace it together.</p></details></div></li>
-      <li class="fade"><span class="n" style="background:var(--lilac)">5</span><div><p class="when">Day 5 · The last five minutes</p><h3>One Good Wish</h3><p>Remember something good, and wish someone well.</p><details><summary>Read the script</summary><div class="read" style="background:var(--lilac)"><p>We made it through the week. Let your hands rest.</p><p>Think of one thing that went okay. It can be tiny.</p><i>Slow count of five</i><p>Now think of somebody who helped you, or who was just nice to be near.</p><i>Slow count of five</i><p>In your head, tell them, “I hope you have a good weekend.”</p><i>One breath</i><p>Now say it to yourself. “I hope I have a good weekend.”</p><i>One breath</i><p>Pack up slowly. See you next week.</p></div><p class="tip">Before they go, take a vote. Which of the five should we keep?</p></details></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="raise" aria-hidden="true"></i><span class="n" style="background:var(--butter)">1</span><div><p class="when">Day 1 · First thing in the morning</p><h3>Look Who’s Here</h3><p>Find one thing that stayed the same, and one that changed.</p><details open><summary>Read the script</summary><div class="read" style="background:var(--butter)"><p>Good morning. It’s been a while. Let’s take a minute to get here.</p><p>Feel your feet on the floor. Feel the chair underneath you.</p><i>One breath</i><p>Look around the room, without talking. Find one thing that’s just how you left it.</p><i>Slow count of five</i><p>Now find one thing that’s different.</p><i>Slow count of five</i><p>Breathe in slowly. Breathe out even slower. Let’s do that two more times.</p><i>Two breaths</i><p>You’re here. I’m glad you’re here.</p></div><p class="tip">Then ask, “What did you find?” Two or three answers are plenty.</p></details></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="globe" aria-hidden="true"></i><span class="n" style="background:var(--peach)">2</span><div><p class="when">Day 2 · Right after recess</p><h3>Snow Globe</h3><p>Shake everything, stop, and let the snow settle.</p><details><summary>Read the script</summary><div class="read" style="background:var(--peach)"><p>Find some space around you. You’re a snow globe, and somebody just picked you up.</p><p>Shake your hands. Shake your arms. One foot, then the other. Now all of you! Five, four, three, two, one. And stop.</p><p>Stay as still as you can. The snow is drifting down, past your shoulders, past your knees, all the way to the floor.</p><i>Three slow breaths</i><p>Is any snow still falling? Let it land.</p><i>One breath</i><p>Now sit down as quietly as snow.</p></div><p class="tip">It works from a chair, too. Shaking just your fingers counts.</p></details></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="weather" aria-hidden="true"></i><span class="n" style="background:var(--mint)">3</span><div><p class="when">Day 3 · Morning meeting</p><h3>What’s Your Weather?</h3><p>Name the weather inside, out loud or not.</p><details><summary>Read the script</summary><div class="read" style="background:var(--mint)"><p>Look down at your desk, or close your eyes if you like.</p><p>If the way you feel right now were weather, what would it be? Sunny? Foggy? Windy? A storm? It might be two kinds at once.</p><i>Slow count of five</i><p>You don’t have to tell anybody. Any weather is allowed in here.</p><p>Some people had a great break. Some people had a hard one. Lots of people had a bit of both.</p><i>One breath</i><p>Weather moves. You can check again after lunch. Take one slow breath, and look up when you’re ready.</p></div><p class="tip">If a child seems to be having a hard time, check in quietly later, and bring in your counselor if you’re worried.</p></details></div></li>
+      <li class="fade pa-st c4"><i class="pa" data-thing="five" aria-hidden="true"></i><span class="n" style="background:var(--sky)">4</span><div><p class="when">Day 4 · Before something tricky</p><h3>Five Fingers</h3><p>Trace your hand, one breath for each finger.</p><details><summary>Read the script</summary><div class="read" style="background:var(--sky)"><p>Hold up one hand like a star. Put a finger from your other hand at the bottom of your thumb.</p><p>Slide up your thumb and breathe in. Slide down the other side and breathe out.</p><p>Next finger. Up, breathe in. Down, breathe out.</p><p>Keep going at your own speed until you’ve traced all five.</p><i>Wait for most hands to finish</i><p>If you’re done, rest your hands and listen to the room.</p><p>You can do this one under your desk any time, and nobody has to know.</p></div><p class="tip">With little ones, draw a big hand on the board and trace it together.</p></details></div></li>
+      <li class="fade pa-st c5"><i class="pa" data-thing="star" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">5</span><div><p class="when">Day 5 · The last five minutes</p><h3>One Good Wish</h3><p>Remember something good, and wish someone well.</p><details><summary>Read the script</summary><div class="read" style="background:var(--lilac)"><p>We made it through the week. Let your hands rest.</p><p>Think of one thing that went okay. It can be tiny.</p><i>Slow count of five</i><p>Now think of somebody who helped you, or who was just nice to be near.</p><i>Slow count of five</i><p>In your head, tell them, “I hope you have a good weekend.”</p><i>One breath</i><p>Now say it to yourself. “I hope I have a good weekend.”</p><i>One breath</i><p>Pack up slowly. See you next week.</p></div><p class="tip">Before they go, take a vote. Which of the five should we keep?</p></details></div></li>
     </ol>
   </div>
 </section>
@@ -248,9 +250,9 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Free to print</div>
     <h2 class="fade">What’s in the plan.</h2>
     <ul class="short three">
-      <li class="fade"><b>The week on one page</b>Put it on your clipboard, or tape it up by your desk.</li>
-      <li class="fade"><b>All five scripts</b>In large type, with the pauses marked.</li>
-      <li class="fade"><b>A page for students</b>One box a day to draw or write in, and a row of hills to trace with their breath.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="calendar" aria-hidden="true"></i><b>The week on one page</b>Put it on your clipboard, or tape it up by your desk.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="book" aria-hidden="true"></i><b>All five scripts</b>In large type, with the pauses marked.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="crayons" aria-hidden="true"></i><b>A page for students</b>One box a day to draw or write in, and a row of hills to trace with their breath.</li>
     </ul>
     <div class="btns fade"><a class="btn solid" href="/downloads/First-Week-Back-Calm-Plan.pdf" download>Get the free plan (PDF)</a><button type="button" class="tkm-share" hidden data-url="/first-week-back/" data-title="A free calm plan for the first week back" data-text="I thought you might like this for the first week back after break. It has five short calm practices, one a day, with every word written out so you can just read them aloud. It's free, with no email or sign-up.">Send this to a teacher friend</button></div>
   </div>
@@ -261,17 +263,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Make it easier</div>
     <h2 class="fade">Four things that help.</h2>
     <ul class="short">
-      <li class="fade"><b>Do it with them.</b>Your slow breath sets the speed for the room. If you’re watching to see who’s joining in, it feels like a test.</li>
-      <li class="fade"><b>Same signal every time.</b>Ring a chime, dim the lights or say, “Let’s get here.” By Wednesday they’ll know what’s coming.</li>
-      <li class="fade"><b>Nobody has to.</b>Eyes can stay open, and sitting quietly is a fine way to take part.</li>
-      <li class="fade"><b>Remember that break isn’t easy for everyone.</b>Skip “Who had an amazing vacation?” Day 3 leaves room for the kids who didn’t.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="group" aria-hidden="true"></i><b>Do it with them.</b>Your slow breath sets the speed for the room. If you’re watching to see who’s joining in, it feels like a test.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="bell" aria-hidden="true"></i><b>Same signal every time.</b>Ring a chime, dim the lights or say, “Let’s get here.” By Wednesday they’ll know what’s coming.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="door" aria-hidden="true"></i><b>Nobody has to.</b>Eyes can stay open, and sitting quietly is a fine way to take part.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="house" aria-hidden="true"></i><b>Remember that break isn’t easy for everyone.</b>Skip “Who had an amazing vacation?” Day 3 leaves room for the kids who didn’t.</li>
     </ul>
     <p class="fine fade">Want to explain what you’re doing first? Here’s <a href="/how-to-teach-meditation/">how to teach meditation to a child</a>. If a feeling gets too big for a one-minute script, see <a href="/right-now/">what to say right now</a>.</p>
   </div>
 </section>
 
 <section id="evidence">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <div class="eyebrow fade">Why it’s this short</div>
     <h2 class="fade">What we know, and what we don’t.</h2>
     <p class="sub fade">Teachers’ groups suggest easing back in. Responsive Classroom recommends <a href="https://www.responsiveclassroom.org/seven-tips-for-the-transition-back-to-school-from-winter-break/" target="_blank" rel="noopener">going over routines again and giving kids more time</a> to get back into learning. For the youngest ones, NAEYC suggests <a href="https://www.naeyc.org/resources/pubs/tyc/dec2018/helping-children-readjust-winter-break" target="_blank" rel="noopener">keeping the routine and repeating activities they already like</a>. So if your class has a favorite breath already, use that one.</p>
@@ -325,5 +328,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>
