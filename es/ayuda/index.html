@@ -275,6 +275,7 @@ section{padding:72px 0}.hero{padding:64px 0 72px}
 .quiz .set{margin-top:8px}.quiz .tip{font-size:16.5px;margin-top:20px}.quiz h2:focus{outline:none}.quiz{scroll-margin-top:84px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -318,7 +319,7 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
 </script>
 
-<main class="find" id="find"><div class="wrap">
+<main class="find pa-find" id="find"><div class="pa-sky" data-sky="dawn" data-on="hotair:.9:.8:1.4 tree:.06:.9" aria-hidden="true"></div><div class="wrap">
 <h1>Pregunta rápida: ¿cómo te ayudamos?</h1><p class="lede">Son cuatro toques. Recibes algo gratis para hacer ahora y una herramienta para la próxima vez.</p>
 <section class="quiz" id="quiz" aria-live="polite"><p>Esta página necesita JavaScript. También puedes <a href="/es/ahora-mismo/">buscar ayuda para un momento difícil</a> o <a href="/es/tienda/">ver la tienda</a>.</p></section>
 </div></main>
@@ -405,5 +406,7 @@ childhelp:'Si temes hacerle daño a tu hijo, llama a Childhelp al 1-800-422-4453
 }</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script>
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

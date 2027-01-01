@@ -166,6 +166,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .all h3{font-size:17px;border-radius:12px;padding:7px 14px}.all ul{list-style:none;margin-top:8px;padding:0 14px;font-size:16.5px;line-height:1.75;color:var(--ink-soft)}.all em{font-style:normal;font-size:13px;font-weight:700;color:var(--ink)}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -209,7 +210,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dusk" data-on="campfire:.78:.8 pine:.9:1.1 pine:.97:.8" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>Guided meditation scripts <em>for kids.</em></h1>
@@ -223,12 +225,12 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Six to start with</div>
     <h2 class="fade">What does today need?</h2>
     <ul class="pick">
-      <li class="fade"><a href="#the-kite" style="background:#fbe9a6"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5l11 12-15 14L17 14z"/><path d="M28 5l-4 26M17 14l22 3"/><path d="M24 31c-3 4 2 6-2 9s-7 0-11 4"/></svg></span><span><b>The Kite</b>What to do when your mind wanders off.</span></a></li>
-      <li class="fade"><a href="#the-sound-map" style="background:#b8e4cc"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="2.6" fill="#1d2433" stroke="none"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="18"/><circle cx="37" cy="11" r="2" fill="#1d2433" stroke="none"/><circle cx="15" cy="26" r="1.6" fill="#1d2433" stroke="none"/><circle cx="31" cy="40" r="2" fill="#1d2433" stroke="none"/></svg></span><span><b>The Sound Map</b>Listening near, far and farther.</span></a></li>
-      <li class="fade"><a href="#the-heavy-backpack" style="background:#f8c9a8"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 42V21a13 13 0 0126 0v21zM18 9V6h12v3M16 42V31h16v11M16 24h16"/></svg></span><span><b>The Heavy Backpack</b>Putting the day down for a few minutes.</span></a></li>
-      <li class="fade"><a href="#the-campfire" style="background:#cfc8ee"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c1 7 10 10 10 20a10 10 0 01-20 0c0-5 3-6 4-11 3 2 4 4 4 6 2-4 3-9 2-15z"/><path d="M8 43l32-6M8 37l32 6"/></svg></span><span><b>The Campfire</b>Sitting near a mad feeling without getting burned.</span></a></li>
-      <li class="fade"><a href="#the-porch-light" style="background:#fbe9a6"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v6M16 17l3-7h10l3 7zM17 17l2 17h10l2-17M20 34v4h8v-4"/><path d="M8 20l-5-2M8 28l-5 2M40 20l5-2M40 28l5 2"/></svg></span><span><b>The Porch Light</b>Kind wishes, one house at a time.</span></a></li>
-      <li class="fade"><a href="#the-town-at-night" style="background:#9fd3ec"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 42h42M6 42V26l7-7 7 7v16M20 42V31l8-8 8 8v11M36 42V27h7v15"/><path d="M36 6a6 6 0 107 8 7 7 0 01-7-8z"/><path d="M12 32h2M27 34h2"/></svg></span><span><b>The Town at Night</b>Turning off the lights in your body, one house at a time.</span></a></li>
+      <li class="fade"><a href="#the-kite" style="background:#fbe9a6"><span class="ico"><i class="pa" data-thing="kite" aria-hidden="true"></i></span><span><b>The Kite</b>What to do when your mind wanders off.</span></a></li>
+      <li class="fade"><a href="#the-sound-map" style="background:#b8e4cc"><span class="ico"><i class="pa" data-thing="ear" aria-hidden="true"></i></span><span><b>The Sound Map</b>Listening near, far and farther.</span></a></li>
+      <li class="fade"><a href="#the-heavy-backpack" style="background:#f8c9a8"><span class="ico"><i class="pa" data-thing="backpack" aria-hidden="true"></i></span><span><b>The Heavy Backpack</b>Putting the day down for a few minutes.</span></a></li>
+      <li class="fade"><a href="#the-campfire" style="background:#cfc8ee"><span class="ico"><i class="pa" data-thing="campfire" aria-hidden="true"></i></span><span><b>The Campfire</b>Sitting near a mad feeling without getting burned.</span></a></li>
+      <li class="fade"><a href="#the-porch-light" style="background:#fbe9a6"><span class="ico"><i class="pa" data-thing="porch" aria-hidden="true"></i></span><span><b>The Porch Light</b>Kind wishes, one house at a time.</span></a></li>
+      <li class="fade"><a href="#the-town-at-night" style="background:#9fd3ec"><span class="ico"><i class="pa" data-thing="town" aria-hidden="true"></i></span><span><b>The Town at Night</b>Turning off the lights in your body, one house at a time.</span></a></li>
     </ul>
   </div>
 </section>
@@ -238,10 +240,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Before you read</div>
     <h2 class="fade">You don’t need a special voice.</h2>
     <ul class="short">
-      <li class="fade"><b>Go slowly.</b>Read more slowly than feels natural. “Two slow breaths” means two of your own.</li>
-      <li class="fade"><b>Eyes can stay open.</b>Closing them is always a choice. Looking at one spot works just as well.</li>
-      <li class="fade"><b>Don’t tell them how to feel.</b>Ask what they noticed, and take any answer. “My foot itches” is a good one.</li>
-      <li class="fade"><b>Let anyone skip it.</b>Sitting quietly nearby counts. Never use a script as a punishment.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="snail" aria-hidden="true"></i><b>Go slowly.</b>Read more slowly than feels natural. “Two slow breaths” means two of your own.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="eye" aria-hidden="true"></i><b>Eyes can stay open.</b>Closing them is always a choice. Looking at one spot works just as well.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="speech" aria-hidden="true"></i><b>Don’t tell them how to feel.</b>Ask what they noticed, and take any answer. “My foot itches” is a good one.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="door" aria-hidden="true"></i><b>Let anyone skip it.</b>Sitting quietly nearby counts. Never use a script as a punishment.</li>
     </ul>
   </div>
 </section>
@@ -252,7 +254,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">The scripts.</h2>
     <p class="sub fade">The large words are for you to say. The small bold lines are pauses.</p>
     <article class="read" id="the-kite" style="background:#fbe9a6">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5l11 12-15 14L17 14z"/><path d="M28 5l-4 26M17 14l22 3"/><path d="M24 31c-3 4 2 6-2 9s-7 0-11 4"/></svg></span><h3>The Kite</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="kite" aria-hidden="true"></i></span><h3>The Kite</h3></div>
       <p class="m">About 4 minutes · Ages 6 to 12 · Good for: a first meditation<br>Sitting, on a chair or the floor.</p>
       <div class="w">
         <p>Find a way to sit that you could keep for a few minutes. You can close your eyes, or look at a spot on the floor.</p>
@@ -276,7 +278,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="n"><p><b>Ask after:</b> Where did your kite go?</p><p><b>Change it:</b> For ages 4 and 5, skip the breath and use your hands. Hold up a pretend string, let the kite fly, and wind it in together three times.</p></div>
     </article>
     <article class="read" id="the-sound-map" style="background:#b8e4cc">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="2.6" fill="#1d2433" stroke="none"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="18"/><circle cx="37" cy="11" r="2" fill="#1d2433" stroke="none"/><circle cx="15" cy="26" r="1.6" fill="#1d2433" stroke="none"/><circle cx="31" cy="40" r="2" fill="#1d2433" stroke="none"/></svg></span><h3>The Sound Map</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="ear" aria-hidden="true"></i></span><h3>The Sound Map</h3></div>
       <p class="m">About 4 minutes · Ages 5 to 12 · Good for: a loud room, or kids who don’t like focusing on breath<br>Anywhere, even outside. Eyes can stay open.</p>
       <div class="w">
         <p>For this one, all you need is your ears.</p>
@@ -301,7 +303,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="n"><p><b>Ask after:</b> What was the farthest thing you heard?</p><p><b>Change it:</b> Give out paper first. Kids put a dot in the middle and draw each sound where they heard it. It works well for kids who find sitting still hard.</p></div>
     </article>
     <article class="read" id="the-heavy-backpack" style="background:#f8c9a8">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 42V21a13 13 0 0126 0v21zM18 9V6h12v3M16 42V31h16v11M16 24h16"/></svg></span><h3>The Heavy Backpack</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="backpack" aria-hidden="true"></i></span><h3>The Heavy Backpack</h3></div>
       <p class="m">About 4 minutes · Ages 6 to 12 · Good for: after school, or a hard morning<br>Sitting or standing.</p>
       <div class="w">
         <p>Sit or stand, whichever feels better.</p>
@@ -327,7 +329,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="n"><p><b>Ask after:</b> Is there something you’d like to leave out of the bag?</p><p><b>Change it:</b> Use real backpacks. Everyone puts theirs on, holds it for one breath, and sets it down at the same time.</p></div>
     </article>
     <article class="read" id="the-campfire" style="background:#cfc8ee">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c1 7 10 10 10 20a10 10 0 01-20 0c0-5 3-6 4-11 3 2 4 4 4 6 2-4 3-9 2-15z"/><path d="M8 43l32-6M8 37l32 6"/></svg></span><h3>The Campfire</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="campfire" aria-hidden="true"></i></span><h3>The Campfire</h3></div>
       <p class="m">About 4 minutes · Ages 7 to 12 · Good for: after the worst of it has passed, or for practice on a calm day<br>Sitting, with some space around each child.</p>
       <div class="w">
         <p>Getting mad isn’t bad. Everybody does. Today we’re going to find a good place to sit while it burns down.</p>
@@ -352,7 +354,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="n"><p><b>Ask after:</b> What was one of your sticks?</p><p><b>Change it:</b> In the middle of a real blow-up, don’t read this. Say less, stay close, and save the script for later.</p></div>
     </article>
     <article class="read" id="the-porch-light" style="background:#fbe9a6">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4v6M16 17l3-7h10l3 7zM17 17l2 17h10l2-17M20 34v4h8v-4"/><path d="M8 20l-5-2M8 28l-5 2M40 20l5-2M40 28l5 2"/></svg></span><h3>The Porch Light</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="porch" aria-hidden="true"></i></span><h3>The Porch Light</h3></div>
       <p class="m">About 4 minutes · Ages 5 to 12 · Good for: a class or family that needs a softer day<br>Sitting.</p>
       <div class="w">
         <p>Get comfortable. Let your hands rest.</p>
@@ -377,7 +379,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <div class="n"><p><b>Ask after:</b> Who was the easiest? Who was the hardest?</p><p><b>Change it:</b> Skip the person who’s bugging them for kids under seven, and never ask a child to send wishes to someone who has hurt them.</p></div>
     </article>
     <article class="read" id="the-town-at-night" style="background:#9fd3ec">
-      <div class="t"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 42h42M6 42V26l7-7 7 7v16M20 42V31l8-8 8 8v11M36 42V27h7v15"/><path d="M36 6a6 6 0 107 8 7 7 0 01-7-8z"/><path d="M12 32h2M27 34h2"/></svg></span><h3>The Town at Night</h3></div>
+      <div class="t"><span class="ico"><i class="pa" data-thing="town" aria-hidden="true"></i></span><h3>The Town at Night</h3></div>
       <p class="m">About 4 minutes · Ages 4 to 10 · Good for: bedtime<br>Lying down, lights low. Read it very slowly.</p>
       <div class="w">
         <p>Lie down, and let your bed hold you up.</p>
@@ -464,5 +466,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

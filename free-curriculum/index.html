@@ -139,6 +139,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .wrap h2+.sub{margin-top:8px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -182,7 +183,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="kite:.84:.9:.8 tree:.93:.8" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow fade">Free, no sign-up</div>
     <h1 class="fade">Eight weeks of calm, in order.</h1>
@@ -195,14 +197,14 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <h2 class="fade">The eight weeks</h2>
     <ul class="cards">
-      <li class="fade"><b>Week 1. Breathing</b>Read the Take Five booklet together. Try Balloon and Flower + Candle. Let one child pick a breath each morning.<br><br>Ask: "Which one did you like, if any?"<br><br><a href="/downloads/Take-Five-Booklet.pdf">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 2. Senses</b>Do 5, 4, 3, 2, 1 out loud with the whole group. Use it coming in from lunch.<br><br>Ask: "What did you notice that you hadn't before?"<br><br><a href="/5-4-3-2-1-grounding-for-kids/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 3. The body</b>Read the one-minute classroom body scan. Eyes can stay open. Read it again after recess.<br><br>Ask: "Did any part of you feel warm, tight or busy?"<br><br><a href="/body-scan-for-kids/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 4. Naming feelings</b>Use the feelings check-in slides. Kids answer with fingers. One slide each morning. Nobody has to explain.<br><br>Ask: "Is it the same as yesterday?"<br><br><a href="/feelings-check-in-slides/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 5. A place to settle</b>Set up a small calm corner and walk everyone through it. Let two children a day try it when things are calm.<br><br>Ask: "What should stay in the corner?"<br><br><a href="/calmcorner/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 6. Choosing</b>Play Roll a Calm Moment. Roll once a day before a transition.<br><br>Ask: "Which one would you pick on your own?"<br><br><a href="/roll-a-calm-moment/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 7. Kindness</b>Send kind wishes to someone easy to love, then to yourself. One wish at the end of the day.<br><br>Ask: "Who got your wish?"<br><br><a href="/kindness/">Open this week's free piece</a></li>
-      <li class="fade"><b>Week 8. Before something hard</b>Practice the calm before the test pack on an ordinary day. Let the class choose its three favorite practices and keep them.<br><br>Ask: "What will you use next time you're nervous?"<br><br><a href="/calm-before-the-test/">Open this week's free piece</a></li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="balloon" aria-hidden="true"></i><b>Week 1. Breathing</b>Read the Take Five booklet together. Try Balloon and Flower + Candle. Let one child pick a breath each morning.<br><br>Ask: "Which one did you like, if any?"<br><br><a href="/downloads/Take-Five-Booklet.pdf">Open this week's free piece</a></li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="eye" aria-hidden="true"></i><b>Week 2. Senses</b>Do 5, 4, 3, 2, 1 out loud with the whole group. Use it coming in from lunch.<br><br>Ask: "What did you notice that you hadn't before?"<br><br><a href="/5-4-3-2-1-grounding-for-kids/">Open this week's free piece</a></li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="snail" aria-hidden="true"></i><b>Week 3. The body</b>Read the one-minute classroom body scan. Eyes can stay open. Read it again after recess.<br><br>Ask: "Did any part of you feel warm, tight or busy?"<br><br><a href="/body-scan-for-kids/">Open this week's free piece</a></li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="weather" aria-hidden="true"></i><b>Week 4. Naming feelings</b>Use the feelings check-in slides. Kids answer with fingers. One slide each morning. Nobody has to explain.<br><br>Ask: "Is it the same as yesterday?"<br><br><a href="/feelings-check-in-slides/">Open this week's free piece</a></li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="cushion" aria-hidden="true"></i><b>Week 5. A place to settle</b>Set up a small calm corner and walk everyone through it. Let two children a day try it when things are calm.<br><br>Ask: "What should stay in the corner?"<br><br><a href="/calmcorner/">Open this week's free piece</a></li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="dice" aria-hidden="true"></i><b>Week 6. Choosing</b>Play Roll a Calm Moment. Roll once a day before a transition.<br><br>Ask: "Which one would you pick on your own?"<br><br><a href="/roll-a-calm-moment/">Open this week's free piece</a></li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="heart" aria-hidden="true"></i><b>Week 7. Kindness</b>Send kind wishes to someone easy to love, then to yourself. One wish at the end of the day.<br><br>Ask: "Who got your wish?"<br><br><a href="/kindness/">Open this week's free piece</a></li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="pencil" aria-hidden="true"></i><b>Week 8. Before something hard</b>Practice the calm before the test pack on an ordinary day. Let the class choose its three favorite practices and keep them.<br><br>Ask: "What will you use next time you're nervous?"<br><br><a href="/calm-before-the-test/">Open this week's free piece</a></li>
     </ul>
   </div>
 </section>
@@ -210,11 +212,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <section class="wash">
   <div class="wrap">
     <h2 class="fade">Before you start</h2>
-    <ul class="plain">
-      <li class="fade">Every day it's an offer. Anyone can sit quietly, draw or read instead.</li>
-      <li class="fade">Tell families what you're doing. There's a <a href="/how-to-teach-meditation/#families">note you can copy</a>.</li>
-      <li class="fade">Practice a quiet signal on an easy day. Wait for it, and don't talk over the class.</li>
-      <li class="fade">This is a plan for short practices. It isn't therapy or a full social and emotional curriculum.</li>
+    <ul class="plain pa-list">
+      <li class="fade c1"><i class="pa" data-thing="gift" aria-hidden="true"></i>Every day it's an offer. Anyone can sit quietly, draw or read instead.</li>
+      <li class="fade c2"><i class="pa" data-thing="mail" aria-hidden="true"></i>Tell families what you're doing. There's a <a href="/how-to-teach-meditation/#families">note you can copy</a>.</li>
+      <li class="fade c3"><i class="pa" data-thing="bell" aria-hidden="true"></i>Practice a quiet signal on an easy day. Wait for it, and don't talk over the class.</li>
+      <li class="fade c4"><i class="pa" data-thing="sprout" aria-hidden="true"></i>This is a plan for short practices. It isn't therapy or a full social and emotional curriculum.</li>
     </ul>
   </div>
 </section>
@@ -233,5 +235,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

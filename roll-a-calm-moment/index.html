@@ -184,6 +184,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(prefers-reduced-motion:reduce){.die.go svg{animation:none}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -227,7 +228,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="mint" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">A free dice game for ages 4 and up</div>
@@ -287,10 +289,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Ways to play</div>
     <h2 class="fade">Where a roll fits.</h2>
     <ul class="short">
-      <li class="fade"><b>Morning meeting</b>One kid rolls and everyone does it. Tomorrow, somebody else gets the die.</li>
-      <li class="fade"><b>Between lessons</b>Roll once, do it together, and go on to the next thing.</li>
-      <li class="fade"><b>In the calm corner</b>Hang the page at eye level and leave a die in the basket. Kids can roll, or just pick a favorite. Here’s <a href="/calmcorner/">how to set one up</a>.</li>
-      <li class="fade"><b>At bedtime</b>Roll twice, then lights out. If they land on Bumblebee, hum quietly.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Morning meeting</b>One kid rolls and everyone does it. Tomorrow, somebody else gets the die.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="board" aria-hidden="true"></i><b>Between lessons</b>Roll once, do it together, and go on to the next thing.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="cushion" aria-hidden="true"></i><b>In the calm corner</b>Hang the page at eye level and leave a die in the basket. Kids can roll, or just pick a favorite. Here’s <a href="/calmcorner/">how to set one up</a>.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="moon" aria-hidden="true"></i><b>At bedtime</b>Roll twice, then lights out. If they land on Bumblebee, hum quietly.</li>
     </ul>
     <p class="fine fade">Dice are small enough to choke on, so for kids under three, use a big foam die or roll on the screen.</p>
   </div>
@@ -362,5 +364,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

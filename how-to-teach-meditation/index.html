@@ -144,6 +144,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .good span{margin-top:auto;padding-top:10px;font-weight:800;font-size:15px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -187,7 +188,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dusk" data-on="tree:.8:1.05 tree:.93:.8" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>How to teach meditation <em>to a child.</em></h1>
@@ -207,10 +209,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Before you start</div>
     <h2 class="fade">Four things that make it easier.</h2>
     <ul class="short">
-      <li class="fade"><b>Settle yourself first.</b>Take three slow breaths before you say a word. Children pick up on your pace and your voice long before they follow your instructions.</li>
-      <li class="fade"><b>Invite, don't assign.</b>"Want to try something with me?" works better than "Sit still and breathe." A child who says no can draw, or just sit nearby while you do it.</li>
-      <li class="fade"><b>Pick a calm moment.</b>Nobody learns to swim in a storm. Practice when things are fine, and the skill has a chance of being there when they aren't.</li>
-      <li class="fade"><b>Stop while it's still going well.</b>One good minute beats five minutes of squirming. You want them to remember it as something they liked.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="ground" aria-hidden="true"></i><b>Settle yourself first.</b>Take three slow breaths before you say a word. Children pick up on your pace and your voice long before they follow your instructions.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="gift" aria-hidden="true"></i><b>Invite, don't assign.</b>"Want to try something with me?" works better than "Sit still and breathe." A child who says no can draw, or just sit nearby while you do it.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Pick a calm moment.</b>Nobody learns to swim in a storm. Practice when things are fine, and the skill has a chance of being there when they aren't.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="sandtimer" aria-hidden="true"></i><b>Stop while it's still going well.</b>One good minute beats five minutes of squirming. You want them to remember it as something they liked.</li>
     </ul>
   </div>
 </section>
@@ -220,11 +222,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">The first time</div>
     <h2 class="fade">Teach it in five steps.</h2>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">1</span><div><h3>Tell them why, in one sentence.</h3><p>For a young child: "This helps our bodies slow down." For an older one: "This is practice for your attention, the way drills are practice for soccer." Then move on. The doing explains it better than you can.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--peach)">2</span><div><h3>Get the wiggles out.</h3><p>Shake your hands, jump ten times, stretch up to the ceiling. It's much easier to notice stillness right after you've moved.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--lilac)">3</span><div><h3>Get comfortable.</h3><p>A chair, the floor, a bed or your lap are all fine. Eyes can close, or rest on a spot on the floor. Let the child choose.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">4</span><div><h3>Give them one thing to notice.</h3><p>Hands rising on the belly. The sound of a bell until it's completely gone. Feet on the floor. When their mind wanders, and it will, they come back to that one thing. Coming back is the whole exercise, so a wandering mind isn't a mistake.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">5</span><div><h3>Close it, then ask one question.</h3><p>Ring a bell, stretch, or say "welcome back." Then ask, "What did you notice?" Whatever they answer is right, including "nothing" and "my nose itches." If they'd rather not say, that's fine too.</p></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="speech" aria-hidden="true"></i><span class="n" style="background:var(--butter)">1</span><div><h3>Tell them why, in one sentence.</h3><p>For a young child: "This helps our bodies slow down." For an older one: "This is practice for your attention, the way drills are practice for soccer." Then move on. The doing explains it better than you can.</p></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="feet" aria-hidden="true"></i><span class="n" style="background:var(--peach)">2</span><div><h3>Get the wiggles out.</h3><p>Shake your hands, jump ten times, stretch up to the ceiling. It's much easier to notice stillness right after you've moved.</p></div></li>
+      <li class="fade pa-st c4"><i class="pa" data-thing="cushion" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">3</span><div><h3>Get comfortable.</h3><p>A chair, the floor, a bed or your lap are all fine. Eyes can close, or rest on a spot on the floor. Let the child choose.</p></div></li>
+      <li class="fade pa-st c5"><i class="pa" data-thing="bell" aria-hidden="true"></i><span class="n" style="background:var(--sky)">4</span><div><h3>Give them one thing to notice.</h3><p>Hands rising on the belly. The sound of a bell until it's completely gone. Feet on the floor. When their mind wanders, and it will, they come back to that one thing. Coming back is the whole exercise, so a wandering mind isn't a mistake.</p></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="question" aria-hidden="true"></i><span class="n" style="background:var(--mint)">5</span><div><h3>Close it, then ask one question.</h3><p>Ring a bell, stretch, or say "welcome back." Then ask, "What did you notice?" Whatever they answer is right, including "nothing" and "my nose itches." If they'd rather not say, that's fine too.</p></div></li>
     </ol>
   </div>
 </section>
@@ -234,7 +236,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Read this aloud</div>
     <h2 class="fade">A three-minute script.</h2>
     <p class="sub fade">Read it slowly, in your normal voice, and do it along with them. Keep part of your attention on the practice and part on the room. Skip any line that doesn't suit your child.</p>
-    <div class="script fade">
+    <div class="script fade"><i class="pa" data-thing="bell" aria-hidden="true"></i>
       <p>Let's take a few quiet minutes together. Sit or lie down any way that feels good. You can close your eyes, or look at one spot on the floor.</p>
       <i>Wait until they've settled, more or less.</i>
       <p>Put one hand on your belly. See if you can feel it move when you breathe. You don't have to change anything. Just feel your hand go up, and feel it go down.</p>
@@ -258,10 +260,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">What to try, and for how long.</h2>
     <p class="sub fade">These are places to start. You know your child, so go shorter whenever you need to.</p>
     <div class="ages">
-      <div class="age fade"><b>Ages 3 to 5</b><span class="t" style="background:var(--butter)">About 1 minute</span><p>Make it a game. Put a stuffed animal on their belly and give it a slow ride up and down. Smell the flower, blow out the candle. Hum like bees. Songs and stories count. Here are <a href="/meditations/#preschoolers">a preschool script</a> and <a href="/meditations/#toddlers">one for toddlers</a>.</p></div>
-      <div class="age fade"><b>Ages 6 to 8</b><span class="t" style="background:var(--mint)">1 to 3 minutes</span><p>Trace one hand with a finger, breathing in on the way up and out on the way down. Listen to a bell fade. Let them hold the timer or ring the bell.</p></div>
-      <div class="age fade"><b>Ages 9 to 12</b><span class="t" style="background:var(--sky)">3 to 5 minutes</span><p>They can handle a real explanation, so tell them what it's for. Try counting ten breaths and starting over when they lose track, or a slow <a href="/body-scan-for-kids/" style="color:var(--ink);font-weight:600">body scan</a> at bedtime.</p></div>
-      <div class="age fade"><b>Teens</b><span class="t" style="background:var(--lilac)">5 minutes and up</span><p>Offer it and back off. Let them pick the practice, the time and whether you're in the room. Writing for a few minutes afterward suits many teens better than talking.</p></div>
+      <div class="age fade pa-top c1"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>Ages 3 to 5</b><span class="t" style="background:var(--butter)">About 1 minute</span><p>Make it a game. Put a stuffed animal on their belly and give it a slow ride up and down. Smell the flower, blow out the candle. Hum like bees. Songs and stories count. Here are <a href="/meditations/#preschoolers">a preschool script</a> and <a href="/meditations/#toddlers">one for toddlers</a>.</p></div>
+      <div class="age fade pa-top c2"><i class="pa" data-thing="balloon" aria-hidden="true"></i><b>Ages 6 to 8</b><span class="t" style="background:var(--mint)">1 to 3 minutes</span><p>Trace one hand with a finger, breathing in on the way up and out on the way down. Listen to a bell fade. Let them hold the timer or ring the bell.</p></div>
+      <div class="age fade pa-top c3"><i class="pa" data-thing="apple" aria-hidden="true"></i><b>Ages 9 to 12</b><span class="t" style="background:var(--sky)">3 to 5 minutes</span><p>They can handle a real explanation, so tell them what it's for. Try counting ten breaths and starting over when they lose track, or a slow <a href="/body-scan-for-kids/" style="color:var(--ink);font-weight:600">body scan</a> at bedtime.</p></div>
+      <div class="age fade pa-top c4"><i class="pa" data-thing="headphones" aria-hidden="true"></i><b>Teens</b><span class="t" style="background:var(--lilac)">5 minutes and up</span><p>Offer it and back off. Let them pick the practice, the time and whether you're in the room. Writing for a few minutes afterward suits many teens better than talking.</p></div>
     </div>
     <p class="fine fade">For comparison, the American Academy of Pediatrics suggests a few minutes a day for preschoolers, 3 to 10 minutes twice a day for grade schoolers, and 5 to 45 minutes a day for teens. <a href="https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/Just-Breathe-The-Importance-of-Meditation-Breaks-for-Kids.aspx" target="_blank" rel="noopener">Read their advice for parents</a>.</p>
     <div class="btns fade"><a class="btn ghost" href="/types-of-meditation/">See seven types of meditation</a></div>
@@ -279,10 +281,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <figure class="fade"><img src="/img/photos/meadow.jpg" alt="Tall grass covered in dew in early morning light" loading="lazy" width="1800" height="600"></figure>
     </div>
     <ul class="short">
-      <li class="fade"><b>A slow walk.</b>Walk across the yard as slowly as you can. Feel the heel, then the toes. Name what you see, hear and feel on your skin.</li>
-      <li class="fade"><b>One careful bite.</b>Take a raisin or a slice of orange. Look at it, smell it, then chew it slowly and notice how the taste changes.</li>
-      <li class="fade"><b>Two minutes of listening.</b>One person talks and the other only listens, with no advice and no interrupting. Then trade. With younger kids, thirty seconds is plenty.</li>
-      <li class="fade"><b>A feelings weather report.</b>"What's the weather inside you right now?" Stormy, foggy and sunny are easier to say than sad or worried, and weather always changes.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="feet" aria-hidden="true"></i><b>A slow walk.</b>Walk across the yard as slowly as you can. Feel the heel, then the toes. Name what you see, hear and feel on your skin.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="apple" aria-hidden="true"></i><b>One careful bite.</b>Take a raisin or a slice of orange. Look at it, smell it, then chew it slowly and notice how the taste changes.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="ear" aria-hidden="true"></i><b>Two minutes of listening.</b>One person talks and the other only listens, with no advice and no interrupting. Then trade. With younger kids, thirty seconds is plenty.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="weather" aria-hidden="true"></i><b>A feelings weather report.</b>"What's the weather inside you right now?" Stormy, foggy and sunny are easier to say than sad or worried, and weather always changes.</li>
     </ul>
     <p class="fine fade">Want them to help choose? <a href="/roll-a-calm-moment/">Roll a Calm Moment</a> is a free dice game with six short practices. You can roll on the screen or print it.</p>
   </div>
@@ -323,17 +325,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Your first week.</h2>
     <p class="sub fade">Tie it to something you already do every day, like getting into bed or sitting down after recess. Then keep it small.</p>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter);font-size:14px">1–2</span><div><h3>Days 1 and 2: five belly breaths together.</h3><p>Same time, same place, both days. That's all.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--peach);font-size:14px">3–4</span><div><h3>Days 3 and 4: add listening.</h3><p>Ring a bell, or tap a glass, and listen until the sound is gone. Then take your five breaths.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky);font-size:14px">5–6</span><div><h3>Days 5 and 6: read the script.</h3><p>Try the <a href="#script">three-minute script</a>, or half of it.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">7</span><div><h3>Day 7: let them lead.</h3><p>Ask your child to pick a favorite and teach it to you. Follow their instructions exactly.</p></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="balloon" aria-hidden="true"></i><span class="n" style="background:var(--butter);font-size:14px">1–2</span><div><h3>Days 1 and 2: five belly breaths together.</h3><p>Same time, same place, both days. That's all.</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="ear" aria-hidden="true"></i><span class="n" style="background:var(--peach);font-size:14px">3–4</span><div><h3>Days 3 and 4: add listening.</h3><p>Ring a bell, or tap a glass, and listen until the sound is gone. Then take your five breaths.</p></div></li>
+      <li class="fade pa-st c4"><i class="pa" data-thing="book" aria-hidden="true"></i><span class="n" style="background:var(--sky);font-size:14px">5–6</span><div><h3>Days 5 and 6: read the script.</h3><p>Try the <a href="#script">three-minute script</a>, or half of it.</p></div></li>
+      <li class="fade pa-st c5"><i class="pa" data-thing="star" aria-hidden="true"></i><span class="n" style="background:var(--mint)">7</span><div><h3>Day 7: let them lead.</h3><p>Ask your child to pick a favorite and teach it to you. Follow their instructions exactly.</p></div></li>
     </ol>
     <p class="fine fade">Missed a day? Just start again the next one.</p>
   </div>
 </section>
 
 <section class="wash">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <div class="eyebrow fade">Does it work?</div>
     <h2 class="fade">What you can fairly expect.</h2>
     <p class="sub fade">In a Stanford study of 342 children, about seven years old on average, a one-minute video that led them through a few slow breaths lowered their heart rates. A similar video without the breathing did not. <a href="https://doi.org/10.1002/dev.22214" target="_blank" rel="noopener">Obradović et al., 2021</a>.</p>
@@ -348,10 +351,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Where to go next</div>
     <h2 class="fade">Pick one and try it this week.</h2>
     <ul class="short">
-      <li class="fade"><b><a href="/#gift">The Take Five booklet</a></b>Five breathing practices with pictures, for ages 4 to 10. Free to print.</li>
-      <li class="fade"><b><a href="/app/">The practice app</a></b>Breathing your child can see and hear, plus a quiet timer. Free, with no sign-up.</li>
-      <li class="fade"><b><a href="/parents/">The Mindful Parent</a></b>A fourteen-lesson course for you first, then five ways to share the practice at home.</li>
-      <li class="fade"><b><a href="/educators/">The Aware Educator</a></b>A mindfulness course for teachers and counselors, with practices for the classroom.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="book" aria-hidden="true"></i><b><a href="/#gift">The Take Five booklet</a></b>Five breathing practices with pictures, for ages 4 to 10. Free to print.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="phone" aria-hidden="true"></i><b><a href="/app/">The practice app</a></b>Breathing your child can see and hear, plus a quiet timer. Free, with no sign-up.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="house" aria-hidden="true"></i><b><a href="/parents/">The Mindful Parent</a></b>A fourteen-lesson course for you first, then five ways to share the practice at home.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="school" aria-hidden="true"></i><b><a href="/educators/">The Aware Educator</a></b>A mindfulness course for teachers and counselors, with practices for the classroom.</li>
     </ul>
     <p class="fine fade">Two books we'd hand to a friend: <em>Crying Is Like the Rain</em> by Heather Hawk Feinberg, a picture book that treats feelings like weather, and <em>Mindful Teaching and Teaching Mindfulness</em> by Deborah Schoeberlein David. There are more on <a href="/books/">our books page</a>.</p>
   </div>
@@ -385,5 +388,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

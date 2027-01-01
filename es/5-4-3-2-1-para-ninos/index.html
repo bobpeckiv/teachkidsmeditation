@@ -177,6 +177,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(prefers-reduced-motion:reduce){.orb .rings,.orb.in .rings{transform:scale(.85);transition:none}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -220,7 +221,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="flowers:.78:1 tree:.92:1.05" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Para familias, maestros y consejeros</div>
     <h1>5-4-3-2-1 <em>para niños.</em></h1>
@@ -252,11 +254,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Cómo hacer el 5-4-3-2-1.</h2>
     <p class="sub fade">Pueden decir cada cosa en voz alta, susurrarla, señalarla o solo pensarla. Hazlo junto con ellos y túrnense si les gusta.</p>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">5</span><div><h3>Cinco cosas que puedes ver</h3><p>Mira a tu alrededor. Busca algo que casi nunca notas, como una grieta en el techo o el color de las agujetas de alguien.</p><p class="tip"><b>Pregunta:</b> ¿Qué hay aquí que nunca habías notado?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--peach)">4</span><div><h3>Cuatro cosas que puedes tocar</h3><p>Pon atención en lo que tu cuerpo siente ahora mismo: la tela de tu ropa, los pies dentro de los zapatos, la mesa lisa bajo tus manos.</p><p class="tip"><b>Pregunta:</b> ¿Está tibio o fresco? ¿Es liso o rugoso?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">3</span><div><h3>Tres cosas que puedes oír</h3><p>Escucha los sonidos del fondo. Pueden ser los pájaros afuera o un aparato que zumba en el cuarto de al lado.</p><p class="tip"><b>Pregunta:</b> ¿Cuál es el sonido más lejano que oyes?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">2</span><div><h3>Dos cosas que puedes oler</h3><p>Busca el olor de los árboles o de la comida en la cocina. Si no hueles nada, huele tu manga o recuerda dos olores que te gustan.</p><p class="tip"><b>Pregunta:</b> ¿A qué huele tu cocina favorita?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--lilac)">1</span><div><h3>Una respiración lenta</h3><p>Inhala por la nariz y exhala despacio. Muchas versiones terminan con una cosa que puedes saborear. Nosotros preferimos una respiración porque siempre la llevas contigo, pero un sorbo de agua también sirve.</p><p class="tip"><b>Pregunta:</b> ¿Cómo te sientes ahora? Cualquier respuesta está bien.</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="eye" aria-hidden="true"></i><span class="n" style="background:var(--butter)">5</span><div><h3>Cinco cosas que puedes ver</h3><p>Mira a tu alrededor. Busca algo que casi nunca notas, como una grieta en el techo o el color de las agujetas de alguien.</p><p class="tip"><b>Pregunta:</b> ¿Qué hay aquí que nunca habías notado?</p></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="hand" aria-hidden="true"></i><span class="n" style="background:var(--peach)">4</span><div><h3>Cuatro cosas que puedes tocar</h3><p>Pon atención en lo que tu cuerpo siente ahora mismo: la tela de tu ropa, los pies dentro de los zapatos, la mesa lisa bajo tus manos.</p><p class="tip"><b>Pregunta:</b> ¿Está tibio o fresco? ¿Es liso o rugoso?</p></div></li>
+      <li class="fade pa-st c4"><i class="pa" data-thing="ear" aria-hidden="true"></i><span class="n" style="background:var(--mint)">3</span><div><h3>Tres cosas que puedes oír</h3><p>Escucha los sonidos del fondo. Pueden ser los pájaros afuera o un aparato que zumba en el cuarto de al lado.</p><p class="tip"><b>Pregunta:</b> ¿Cuál es el sonido más lejano que oyes?</p></div></li>
+      <li class="fade pa-st c5"><i class="pa" data-thing="nose" aria-hidden="true"></i><span class="n" style="background:var(--sky)">2</span><div><h3>Dos cosas que puedes oler</h3><p>Busca el olor de los árboles o de la comida en la cocina. Si no hueles nada, huele tu manga o recuerda dos olores que te gustan.</p><p class="tip"><b>Pregunta:</b> ¿A qué huele tu cocina favorita?</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="breath" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">1</span><div><h3>Una respiración lenta</h3><p>Inhala por la nariz y exhala despacio. Muchas versiones terminan con una cosa que puedes saborear. Nosotros preferimos una respiración porque siempre la llevas contigo, pero un sorbo de agua también sirve.</p><p class="tip"><b>Pregunta:</b> ¿Cómo te sientes ahora? Cualquier respuesta está bien.</p></div></li>
     </ol>
   </div>
 </section>
@@ -279,10 +281,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Puedes cambiar los números.</h2>
     <p class="sub fade">Nadie lleva la cuenta. Estas son ideas para empezar, así que quédate con lo que le guste a tu niño.</p>
     <div class="ages">
-      <div class="age fade"><b>De 3 a 5 años</b><span class="t" style="background:var(--butter)">Un solo sentido</span><p>Olvida la cuenta. "¿Puedes encontrar tres cosas rojas?" es suficiente, y también lo es escuchar juntos un sonido.</p></div>
-      <div class="age fade"><b>De 6 a 8 años</b><span class="t" style="background:var(--mint)">3-2-1</span><p>Tres cosas que ves, dos que oyes, una que tocas. Pasen a los cinco sentidos cuando la versión corta sea fácil.</p></div>
-      <div class="age fade"><b>De 9 a 12 años</b><span class="t" style="background:var(--sky)">Completo</span><p>Pueden hacerlo por su cuenta. Que usen la tarjeta de bolsillo o lo hagan en silencio en su escritorio.</p></div>
-      <div class="age fade"><b>Adolescentes</b><span class="t" style="background:var(--lilac)">A su manera</span><p>Explícales para qué sirve y deja que lo hagan en su mente. Nadie a su alrededor tiene que saberlo.</p></div>
+      <div class="age fade pa-top c1"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>De 3 a 5 años</b><span class="t" style="background:var(--butter)">Un solo sentido</span><p>Olvida la cuenta. "¿Puedes encontrar tres cosas rojas?" es suficiente, y también lo es escuchar juntos un sonido.</p></div>
+      <div class="age fade pa-top c2"><i class="pa" data-thing="backpack" aria-hidden="true"></i><b>De 6 a 8 años</b><span class="t" style="background:var(--mint)">3-2-1</span><p>Tres cosas que ves, dos que oyes, una que tocas. Pasen a los cinco sentidos cuando la versión corta sea fácil.</p></div>
+      <div class="age fade pa-top c3"><i class="pa" data-thing="pencil" aria-hidden="true"></i><b>De 9 a 12 años</b><span class="t" style="background:var(--sky)">Completo</span><p>Pueden hacerlo por su cuenta. Que usen la tarjeta de bolsillo o lo hagan en silencio en su escritorio.</p></div>
+      <div class="age fade pa-top c4"><i class="pa" data-thing="headphones" aria-hidden="true"></i><b>Adolescentes</b><span class="t" style="background:var(--lilac)">A su manera</span><p>Explícales para qué sirve y deja que lo hagan en su mente. Nadie a su alrededor tiene que saberlo.</p></div>
     </div>
     <p class="fine fade">Deja fuera cualquier sentido que no esté disponible o que no sea agradable, y repite otro. A algunos niños los ruidos o los olores ya les resultan demasiado. Con ellos, quédate con mirar, o con un objeto que les guste tener en la mano.</p>
   </div>
@@ -293,17 +295,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Cuándo usarlo</div>
     <h2 class="fade">Cuatro cosas que ayudan.</h2>
     <ul class="short">
-      <li class="fade"><b>Practiquen en un buen día.</b>En la fila, en un paseo, en el auto. Es más fácil usarlo en un día difícil si ya lo conocen.</li>
-      <li class="fade"><b>Empieza tú.</b>"Yo veo una taza azul. ¿Tú qué ves?" es una invitación. "Haz tu ejercicio" puede sonar a orden.</li>
-      <li class="fade"><b>Vayan despacio.</b>Si lo hacen a toda prisa, pregunta por una de las cosas. ¿De qué color es? ¿Qué forma tiene?</li>
-      <li class="fade"><b>Deja que paren.</b>Si algo que notan les molesta, <a href="https://raisingchildren.net.au/school-age/health-daily-care/mental-health/grounding-calming-exercise-children-teenagers" target="_blank" rel="noopener">sugiere otra cosa con suavidad</a> (en inglés), o déjenlo por hoy.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Practiquen en un buen día.</b>En la fila, en un paseo, en el auto. Es más fácil usarlo en un día difícil si ya lo conocen.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="raise" aria-hidden="true"></i><b>Empieza tú.</b>"Yo veo una taza azul. ¿Tú qué ves?" es una invitación. "Haz tu ejercicio" puede sonar a orden.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="snail" aria-hidden="true"></i><b>Vayan despacio.</b>Si lo hacen a toda prisa, pregunta por una de las cosas. ¿De qué color es? ¿Qué forma tiene?</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="door" aria-hidden="true"></i><b>Deja que paren.</b>Si algo que notan les molesta, <a href="https://raisingchildren.net.au/school-age/health-daily-care/mental-health/grounding-calming-exercise-children-teenagers" target="_blank" rel="noopener">sugiere otra cosa con suavidad</a> (en inglés), o déjenlo por hoy.</li>
     </ul>
     <p class="fine fade">¿Necesitas palabras para un momento difícil? Mira <a href="/es/ahora-mismo/">qué decir ahora mismo</a>. Y si quieres un lugar para practicar, aquí explicamos <a href="/es/calmcorner/">cómo armar un rincón de la calma</a>.</p>
   </div>
 </section>
 
 <section id="evidence">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <div class="eyebrow fade">¿Funciona?</div>
     <h2 class="fade">Lo que sabemos hasta ahora.</h2>
     <p class="sub fade">Muchos terapeutas enseñan este ejercicio, y hay hospitales infantiles que lo comparten con las familias, como <a href="https://www.strong4life.com/en/emotional-wellness/coping/grounding-your-body-and-mind" target="_blank" rel="noopener">Children's Healthcare of Atlanta</a>. La investigación todavía no se ha puesto al día. Una revisión de 2025 sobre estas técnicas encontró que nadie había probado bien si funcionan. <a href="https://doi.org/10.1177/15248380251343189" target="_blank" rel="noopener">Hammond y Brown, 2025</a> (en inglés).</p>
@@ -382,5 +385,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

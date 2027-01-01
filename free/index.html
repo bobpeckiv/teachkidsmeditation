@@ -241,6 +241,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get,.jump a,.reads a{transition:none}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -284,7 +285,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dawn" data-on="gift:.84:.9" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For teachers and counselors</div>
     <h1>Free for your <em>classroom.</em></h1>
@@ -364,10 +366,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">To read</div>
     <h2 class="fade">When you need the words.</h2>
     <ul class="reads">
-      <li class="fade"><a href="/right-now/" style="background:var(--butter)"><b>What do I say right now?</b>Ten hard moments, with words to say slowly.</a></li>
-      <li class="fade"><a href="/how-to-teach-meditation/" style="background:var(--mint)"><b>How to teach meditation</b>The steps, a script and tips by age.</a></li>
-      <li class="fade"><a href="/breathing-exercises-for-kids/" style="background:var(--sky)"><b>Eight breathing exercises</b>Each one takes about a minute to teach.</a></li>
-      <li class="fade"><a href="/meditations/" style="background:var(--lilac)"><b>Guided meditations we like</b>Ten short videos from other channels.</a></li>
+      <li class="fade"><a href="/right-now/" style="background:var(--butter)"><i class="pa" data-thing="speech" aria-hidden="true"></i><b>What do I say right now?</b>Ten hard moments, with words to say slowly.</a></li>
+      <li class="fade"><a href="/how-to-teach-meditation/" style="background:var(--mint)"><i class="pa" data-thing="bell" aria-hidden="true"></i><b>How to teach meditation</b>The steps, a script and tips by age.</a></li>
+      <li class="fade"><a href="/breathing-exercises-for-kids/" style="background:var(--sky)"><i class="pa" data-thing="balloon" aria-hidden="true"></i><b>Eight breathing exercises</b>Each one takes about a minute to teach.</a></li>
+      <li class="fade"><a href="/meditations/" style="background:var(--lilac)"><i class="pa" data-thing="headphones" aria-hidden="true"></i><b>Guided meditations we like</b>Ten short videos from other channels.</a></li>
     </ul>
     <div class="es fade" id="spanish" style="margin-top:56px" lang="es">
       <h2>También en español.</h2>
@@ -435,5 +437,7 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

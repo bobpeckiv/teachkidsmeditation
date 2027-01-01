@@ -177,6 +177,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(prefers-reduced-motion:reduce){.orb .rings,.orb.in .rings{transform:scale(.85);transition:none}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -220,7 +221,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="flowers:.78:1 tree:.92:1.05" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>5-4-3-2-1 grounding <em>for kids.</em></h1>
@@ -252,11 +254,11 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">How to do 5-4-3-2-1.</h2>
     <p class="sub fade">Say each one out loud, whisper it, point to it or just think it. Do it along with them, and take turns if they like.</p>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">5</span><div><h3>Five things you can see</h3><p>Look around you. Try to pick out something you don't usually notice, like a crack in the ceiling or the color of somebody's shoelaces.</p><p class="tip"><b>Ask:</b> What's something in here you've never noticed before?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--peach)">4</span><div><h3>Four things you can feel</h3><p>Bring your attention to what's touching you right now: the texture of your clothes, your feet in your shoes, the smooth top of the table under your hands.</p><p class="tip"><b>Ask:</b> Is it warm or cool? Smooth or bumpy?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">3</span><div><h3>Three things you can hear</h3><p>Listen for sounds in the background. It could be birds outside, or something humming in the next room.</p><p class="tip"><b>Ask:</b> What's the farthest sound you can hear?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">2</span><div><h3>Two things you can smell</h3><p>Catch a whiff of the trees outside, or food cooking in the kitchen. If you can't smell anything, sniff your sleeve, or remember two smells you like.</p><p class="tip"><b>Ask:</b> What does your favorite kitchen smell like?</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--lilac)">1</span><div><h3>One slow breath</h3><p>Breathe in through your nose, and let it out slowly. Many versions end with one thing you can taste instead. We like a breath because you always have one with you, but a sip of water works too.</p><p class="tip"><b>Ask:</b> How do you feel now? Any answer is fine.</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="eye" aria-hidden="true"></i><span class="n" style="background:var(--butter)">5</span><div><h3>Five things you can see</h3><p>Look around you. Try to pick out something you don't usually notice, like a crack in the ceiling or the color of somebody's shoelaces.</p><p class="tip"><b>Ask:</b> What's something in here you've never noticed before?</p></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="hand" aria-hidden="true"></i><span class="n" style="background:var(--peach)">4</span><div><h3>Four things you can feel</h3><p>Bring your attention to what's touching you right now: the texture of your clothes, your feet in your shoes, the smooth top of the table under your hands.</p><p class="tip"><b>Ask:</b> Is it warm or cool? Smooth or bumpy?</p></div></li>
+      <li class="fade pa-st c4"><i class="pa" data-thing="ear" aria-hidden="true"></i><span class="n" style="background:var(--mint)">3</span><div><h3>Three things you can hear</h3><p>Listen for sounds in the background. It could be birds outside, or something humming in the next room.</p><p class="tip"><b>Ask:</b> What's the farthest sound you can hear?</p></div></li>
+      <li class="fade pa-st c5"><i class="pa" data-thing="nose" aria-hidden="true"></i><span class="n" style="background:var(--sky)">2</span><div><h3>Two things you can smell</h3><p>Catch a whiff of the trees outside, or food cooking in the kitchen. If you can't smell anything, sniff your sleeve, or remember two smells you like.</p><p class="tip"><b>Ask:</b> What does your favorite kitchen smell like?</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="breath" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">1</span><div><h3>One slow breath</h3><p>Breathe in through your nose, and let it out slowly. Many versions end with one thing you can taste instead. We like a breath because you always have one with you, but a sip of water works too.</p><p class="tip"><b>Ask:</b> How do you feel now? Any answer is fine.</p></div></li>
     </ol>
   </div>
 </section>
@@ -279,10 +281,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">You can change the numbers.</h2>
     <p class="sub fade">Nobody's checking the count. These are places to start, so go with what your child enjoys.</p>
     <div class="ages">
-      <div class="age fade"><b>Ages 3 to 5</b><span class="t" style="background:var(--butter)">Just one sense</span><p>Skip the countdown. "Can you find three red things?" is plenty, and so is listening for one sound together.</p></div>
-      <div class="age fade"><b>Ages 6 to 8</b><span class="t" style="background:var(--mint)">3-2-1</span><p>Three things you see, two you hear, one you feel. Move up to all five when the short one is easy.</p></div>
-      <div class="age fade"><b>Ages 9 to 12</b><span class="t" style="background:var(--sky)">The whole thing</span><p>They can run it themselves. Let them use the pocket card, or do it silently at a desk.</p></div>
-      <div class="age fade"><b>Teens</b><span class="t" style="background:var(--lilac)">Their way</span><p>Tell them what it's for and let them do it in their head. Nobody around them has to know.</p></div>
+      <div class="age fade pa-top c1"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>Ages 3 to 5</b><span class="t" style="background:var(--butter)">Just one sense</span><p>Skip the countdown. "Can you find three red things?" is plenty, and so is listening for one sound together.</p></div>
+      <div class="age fade pa-top c2"><i class="pa" data-thing="backpack" aria-hidden="true"></i><b>Ages 6 to 8</b><span class="t" style="background:var(--mint)">3-2-1</span><p>Three things you see, two you hear, one you feel. Move up to all five when the short one is easy.</p></div>
+      <div class="age fade pa-top c3"><i class="pa" data-thing="pencil" aria-hidden="true"></i><b>Ages 9 to 12</b><span class="t" style="background:var(--sky)">The whole thing</span><p>They can run it themselves. Let them use the pocket card, or do it silently at a desk.</p></div>
+      <div class="age fade pa-top c4"><i class="pa" data-thing="headphones" aria-hidden="true"></i><b>Teens</b><span class="t" style="background:var(--lilac)">Their way</span><p>Tell them what it's for and let them do it in their head. Nobody around them has to know.</p></div>
     </div>
     <p class="fine fade">Leave out any sense that isn't available or isn't pleasant, and use another one twice. Some kids find noises or smells too much already. For them, stay with looking, or with one thing that feels good to hold.</p>
   </div>
@@ -293,17 +295,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">When to use it</div>
     <h2 class="fade">Four things that help.</h2>
     <ul class="short">
-      <li class="fade"><b>Practice on a good day.</b>Waiting in line, on a walk, in the car. It's easier to use on a hard day if they already know it.</li>
-      <li class="fade"><b>Go first.</b>"I can see a blue cup. What can you see?" is an invitation. "Do your grounding" can sound like an order.</li>
-      <li class="fade"><b>Go slowly.</b>If they race through it, ask about one thing they found. What color is it? What shape?</li>
-      <li class="fade"><b>Let them stop.</b>If something they notice upsets them, <a href="https://raisingchildren.net.au/school-age/health-daily-care/mental-health/grounding-calming-exercise-children-teenagers" target="_blank" rel="noopener">gently suggest something else</a>, or put it away for today.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Practice on a good day.</b>Waiting in line, on a walk, in the car. It's easier to use on a hard day if they already know it.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="raise" aria-hidden="true"></i><b>Go first.</b>"I can see a blue cup. What can you see?" is an invitation. "Do your grounding" can sound like an order.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="snail" aria-hidden="true"></i><b>Go slowly.</b>If they race through it, ask about one thing they found. What color is it? What shape?</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="door" aria-hidden="true"></i><b>Let them stop.</b>If something they notice upsets them, <a href="https://raisingchildren.net.au/school-age/health-daily-care/mental-health/grounding-calming-exercise-children-teenagers" target="_blank" rel="noopener">gently suggest something else</a>, or put it away for today.</li>
     </ul>
     <p class="fine fade">Need words for a hard moment? See <a href="/right-now/">what to say right now</a>. For kids who'd rather breathe, here are <a href="/breathing-exercises-for-kids/">eight breathing exercises</a>, and for bedtime there's a <a href="/body-scan-for-kids/">body scan</a>.</p>
   </div>
 </section>
 
 <section id="evidence">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <div class="eyebrow fade">Does it work?</div>
     <h2 class="fade">What we know so far.</h2>
     <p class="sub fade">Therapists teach this one a lot, and children's hospitals share it with families, <a href="https://www.strong4life.com/en/emotional-wellness/coping/grounding-your-body-and-mind" target="_blank" rel="noopener">Children's Healthcare of Atlanta</a> among them. The research hasn't caught up. A 2025 review of grounding techniques found that nobody had yet properly tested whether they work. <a href="https://doi.org/10.1177/15248380251343189" target="_blank" rel="noopener">Hammond and Brown, 2025</a>.</p>
@@ -382,5 +385,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

@@ -90,6 +90,7 @@ details li a{color:var(--ink)}
 footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-height:2;color:var(--ink-soft)}
 </style>
 <script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 <header>
@@ -104,23 +105,23 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
     <h1 tabindex="-1">¿Qué le digo ahora mismo?</h1>
     <p class="sub">Toca lo que está pasando. Lee las palabras en voz alta.</p>
     <ul class="tiles">
-      <li><a href="#store" style="background:var(--butter)">Berrinche en la tienda</a></li>
-      <li><a href="#sleep" style="background:var(--peach)">No se duerme</a></li>
-      <li><a href="#screens" style="background:var(--mint)">Se acabó la pantalla</a></li>
-      <li><a href="#dentist" style="background:var(--lilac)">Miedo al dentista</a></li>
-      <li><a href="#hitting" style="background:var(--sky)">Pega o patea</a></li>
-      <li><a href="#goodbye" style="background:var(--mint)">No quiere que me vaya</a></li>
-      <li><a href="#dream" style="background:var(--butter)">Pesadilla</a></li>
-      <li><a href="#shot" style="background:var(--peach)">Miedo a la vacuna</a></li>
-      <li><a href="#panic" style="background:var(--lilac)">Pánico o mucha angustia</a></li>
-      <li><a href="#me" style="background:var(--sky)">Estoy por explotar</a></li>
+      <li><a href="#store" style="background:var(--butter)"><i class="pa" data-thing="cart" aria-hidden="true"></i>Berrinche en la tienda</a></li>
+      <li><a href="#sleep" style="background:var(--peach)"><i class="pa" data-thing="moon" aria-hidden="true"></i>No se duerme</a></li>
+      <li><a href="#screens" style="background:var(--mint)"><i class="pa" data-thing="tablet" aria-hidden="true"></i>Se acabó la pantalla</a></li>
+      <li><a href="#dentist" style="background:var(--lilac)"><i class="pa" data-thing="tooth" aria-hidden="true"></i>Miedo al dentista</a></li>
+      <li><a href="#hitting" style="background:var(--sky)"><i class="pa" data-thing="storm" aria-hidden="true"></i>Pega o patea</a></li>
+      <li><a href="#goodbye" style="background:var(--mint)"><i class="pa" data-thing="bye" aria-hidden="true"></i>No quiere que me vaya</a></li>
+      <li><a href="#dream" style="background:var(--butter)"><i class="pa" data-thing="bed" aria-hidden="true"></i>Pesadilla</a></li>
+      <li><a href="#shot" style="background:var(--peach)"><i class="pa" data-thing="bandage" aria-hidden="true"></i>Miedo a la vacuna</a></li>
+      <li><a href="#panic" style="background:var(--lilac)"><i class="pa" data-thing="wave" aria-hidden="true"></i>Pánico o mucha angustia</a></li>
+      <li><a href="#me" style="background:var(--sky)"><i class="pa" data-thing="kettle" aria-hidden="true"></i>Estoy por explotar</a></li>
     </ul>
     <p class="sos">¿Hay peligro o le cuesta respirar? <a href="tel:911">Llama al 911</a></p>
   </div>
 
   <article class="card" id="store">
     <h2 tabindex="-1">Berrinche en la tienda</h2>
-    <div class="say" style="background:var(--butter)">
+    <div class="say" style="background:var(--butter)"><i class="pa" data-thing="cart" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Sé que esto es muy difícil.</p>
       <p>Aquí estoy contigo.</p>
@@ -136,7 +137,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="sleep">
     <h2 tabindex="-1">No se duerme</h2>
-    <div class="say" style="background:var(--peach)">
+    <div class="say" style="background:var(--peach)"><i class="pa" data-thing="moon" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>No tienes que dormirte.</p>
       <p>Solo deja descansar tu cuerpo.</p>
@@ -152,7 +153,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="screens">
     <h2 tabindex="-1">Se acabó la pantalla</h2>
-    <div class="say" style="background:var(--mint)">
+    <div class="say" style="background:var(--mint)"><i class="pa" data-thing="tablet" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Por hoy se acabaron las pantallas.</p>
       <p>Querías más tiempo. Es difícil parar.</p>
@@ -168,7 +169,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="dentist">
     <h2 tabindex="-1">Miedo al dentista</h2>
-    <div class="say" style="background:var(--lilac)">
+    <div class="say" style="background:var(--lilac)"><i class="pa" data-thing="tooth" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Está bien tener miedo.</p>
       <p>Si necesitas una pausa, levanta la mano.</p>
@@ -184,7 +185,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="hitting">
     <h2 tabindex="-1">Pega o patea</h2>
-    <div class="say" style="background:var(--sky)">
+    <div class="say" style="background:var(--sky)"><i class="pa" data-thing="storm" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>No voy a dejar que pegues.</p>
       <p>Está bien sentir enojo.</p>
@@ -200,7 +201,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="goodbye">
     <h2 tabindex="-1">No quiere que me vaya</h2>
-    <div class="say" style="background:var(--mint)">
+    <div class="say" style="background:var(--mint)"><i class="pa" data-thing="bye" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Sé que es difícil despedirse.</p>
       <p>Aquí estás a salvo.</p>
@@ -216,7 +217,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="dream">
     <h2 tabindex="-1">Pesadilla</h2>
-    <div class="say" style="background:var(--butter)">
+    <div class="say" style="background:var(--butter)"><i class="pa" data-thing="bed" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Aquí estoy. Estás a salvo.</p>
       <p>Fue una pesadilla y ya pasó.</p>
@@ -232,7 +233,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="shot">
     <h2 tabindex="-1">Miedo a la vacuna</h2>
-    <div class="say" style="background:var(--peach)">
+    <div class="say" style="background:var(--peach)"><i class="pa" data-thing="bandage" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Vas a sentir un piquete rápido.</p>
       <p>Aquí te tengo.</p>
@@ -249,7 +250,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
   <article class="card" id="panic">
     <h2 tabindex="-1">Pánico o mucha angustia</h2>
     <p class="first"><b>Revisa primero</b>Si lucha por cada respiración, casi no puede hablar o parece confundido, <a href="tel:911">llama al 911</a>.</p>
-    <div class="say" style="background:var(--lilac)">
+    <div class="say" style="background:var(--lilac)"><i class="pa" data-thing="wave" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Esto da mucho miedo, y va a pasar.</p>
       <p>Aquí estoy contigo.</p>
@@ -265,7 +266,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="me">
     <h2 tabindex="-1">Estoy por explotar</h2>
-    <div class="say" style="background:var(--sky)">
+    <div class="say" style="background:var(--sky)"><i class="pa" data-thing="kettle" aria-hidden="true"></i>
       <h3>Di esto, despacio</h3>
       <p>Me estoy alterando mucho.</p>
       <p>Estás a salvo. Necesito un minuto.</p>
@@ -306,6 +307,8 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
     <footer><a href="/es/">Inicio</a> · <a href="/es/calmcorner/">Rincón de la calma</a> · <a href="/app/es/">App de práctica</a> · <a href="/privacy.html">Privacidad</a><br><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><br>© 2026 Teach Kids Meditation</footer>
   </div>
 </main>
+<div class="pa-land" aria-hidden="true"></div>
+
 <script>
 (function(){
   var main=document.querySelector('main'),lang=document.querySelector('.langtg'),other=lang.getAttribute('href'),last=null,y=0;
@@ -340,5 +343,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

@@ -183,6 +183,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .trio h3{margin-top:14px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -226,7 +227,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Free for teachers</div>
@@ -244,7 +246,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Read it aloud</div>
     <h2 class="fade">The whole script.</h2>
     <p class="sub fade">Use it before the test materials go out. The small lines are for you.</p>
-    <div class="script fade">
+    <div class="script fade"><i class="pa" data-thing="pencil" aria-hidden="true"></i>
       <p>“Before we start, let’s take a minute together. Put your feet on the floor and let your hands rest. You can look at your desk, look out the window, or close your eyes if you like.”</p>
       <p>“Maybe you feel ready. Maybe your stomach is jumpy, or your heart is going fast. That can happen when something matters to you. You don’t have to make it stop before you begin.”</p>
       <p>“Picture a cloudy sky. When you breathe in, the sun gets bigger. When you breathe out, one cloud drifts away.”</p>
@@ -309,5 +311,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>
