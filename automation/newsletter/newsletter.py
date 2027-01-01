@@ -27,6 +27,8 @@ AUDIENCES = {"teachers": 27894277, "counselors": 27894288, "parents": 27894296} 
 TUESDAY, FRIDAY = 1, 4
 CENTRAL = ZoneInfo("America/Chicago")
 DRY = "--dry-run" in sys.argv
+ART = os.environ.get("ART") or "https://teachkidsmeditation.com/email-art"  # drawn by draw_art.js
+FONT = "Figtree,'Trebuchet MS',Verdana,sans-serif"
 
 
 def send_day(today):
@@ -72,14 +74,51 @@ def retag(tid, people):
         time.sleep(0.6)
 
 
+def art(name, alt, width, style=""):
+    return (f'<img src="{ART}/{name}.jpg" alt="{alt}" width="{width}" '
+            f'style="display:block;border:0;width:100%;max-width:{width}px;height:auto;{style}">')
+
+
 def body(key, links):
-    """The email's HTML with each {{name}} swapped for its address and a campaign tag."""
-    def fill(m):
-        address, _, spot = links[m[1]].partition("#")
-        address += f"?utm_source=newsletter&utm_medium=email&utm_campaign={key}"
-        return html.escape(address + (f"#{spot}" if spot else ""))
+    """The email's HTML, with a painted banner on top and each {{name}} link filled in.
+
+    A paragraph with a link gets a colored panel and a small picture, which art.json picks. Email
+    apps ignore style sheets, so every style is written on its own tag."""
+    def address(name):
+        page, _, spot = links[name].partition("#")
+        page += f"?utm_source=newsletter&utm_medium=email&utm_campaign={key}"
+        return html.escape(page + (f"#{spot}" if spot else ""))
+
+    with open(os.path.join(HERE, "art.json")) as f:
+        things = json.load(f)["links"]
     with open(os.path.join(HERE, "emails", f"{key}.html")) as f:
-        return re.sub(r"\{\{([\w-]+)\}\}", fill, f.read())
+        paragraphs = re.findall(r"<p>(.*?)</p>", f.read(), re.S)
+    text = f"font-family:{FONT};font-size:18px;line-height:1.6;color:#1d2433;"
+
+    def panel(inside, color, text):
+        return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr>'
+                f'<td style="padding:18px 20px;background:{color};border-radius:18px;{text}">{inside}</td></tr></table>')
+
+    rows = []
+    for words in paragraphs:
+        names = re.findall(r"\{\{([\w-]+)\}\}", words)
+        words = re.sub(r'<a href="\{\{([\w-]+)\}\}">', lambda m: f'<a href="{address(m[1])}" style="color:#2b6e53;font-weight:bold;text-decoration:underline">', words)
+        if names and not words.startswith("PS"):
+            picture = (f'<a href="{address(names[0])}"><img src="{ART}/thing-{things[names[0]]}.jpg" alt="" width="84" height="84" '
+                       f'align="left" style="float:left;border:0;width:84px;height:84px;border-radius:14px;margin:4px 16px 6px 0"></a>')
+            rows.append(panel(picture + words, "#eef6ef", text))
+        elif re.fullmatch("“[^”]*”", words) and len(words) > 60:  # words to say out loud
+            rows.append(panel(words, "#f1edfa", text))
+        else:
+            rows.append(f'<p style="margin:0 0 18px;{text}">{words}</p>')
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+        'style="max-width:600px;background:#fffdf8;border-radius:22px">'
+        f'<tr><td style="background:#dcf0ee;border-radius:22px 22px 0 0">{art(key, "", 600, "border-radius:22px 22px 0 0;")}</td></tr>'
+        f'<tr><td align="left" style="padding:28px 26px 6px">{"".join(rows)}</td></tr>'
+        f'<tr><td>{art("hills", "", 600, "border-radius:0 0 22px 22px;")}</td></tr>'
+        '</table></td></tr></table>')
 
 
 def schedule(name, key, email, people, links, day, tag=None):
@@ -133,7 +172,21 @@ def specials(today, done, links):
             schedule(name, email["key"], email, people, links, date.fromisoformat(email["date"]))
 
 
+def preview(key):
+    """Save one email in Kit as a draft, to look at. Nobody is sent anything."""
+    with open(os.path.join(HERE, "emails.json")) as f:
+        email = json.load(f)[key]
+    with open(os.path.join(HERE, "links.json")) as f:
+        links = json.load(f)
+    call("POST", "/broadcasts", {
+        "subject": email["subject"], "preview_text": email["preview"], "content": body(key, links),
+        "description": f"Preview {key}", "public": False, "published_at": None, "send_at": None, "email_address": None})
+    print(f"Saved a draft of {key}")
+
+
 def main():
+    if os.environ.get("PREVIEW"):
+        return preview(os.environ["PREVIEW"])
     # From noon on, work on tomorrow's emails, so a timer that runs hours late still makes 8:15.
     today = (datetime.now(timezone.utc).astimezone(CENTRAL) + timedelta(hours=12)).date()
     with open(os.path.join(HERE, "emails.json")) as f:
