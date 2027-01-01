@@ -11,15 +11,18 @@ MENU = {
    (MINT, 'K to 2', 'Pictures, movement and play', [
      ('Feelings check-in slides', '', '/feelings-check-in-slides/'),
      ('Breathing dice game', '', '/roll-a-calm-moment/'),
-     ('Calm game for the big screen', '', '/calm-island/')]),
+     ('Calm game for the big screen', '', '/calm-island/'),
+     ('The full K to 2 set', '$15', G+'k-2-calm-classroom-set')]),
    (SKY, 'Grades 3 to 5', 'Short skills they can learn', [
      ('Meditations to read aloud', '', '/meditation-scripts/'),
      ('5-4-3-2-1 page and cards', '', '/5-4-3-2-1-grounding-for-kids/'),
-     ('An eight-week plan', '', '/free-curriculum/')]),
+     ('An eight-week plan', '', '/free-curriculum/'),
+     ('The full 3 to 5 set', '$15', G+'grades-3-5-mind-muscle-set')]),
    (LILAC, 'Grades 6 to 8', 'Plain and quiet, for older kids', [
      ('Calm before a test', '', '/calm-before-the-test/'),
      ('Quiet timers for the board', '', '/timers/'),
-     ('Scripts for older kids', '$5', G+'quiet-minutes-older-kids')]),
+     ('Scripts for older kids', '$5', G+'quiet-minutes-older-kids'),
+     ('The full 6 to 8 set', '$12', G+'grades-6-8-quiet-minutes-set')]),
    (PEACH, 'Any grade', 'Start here if you’re new', [
      ('How to teach meditation', '', '/how-to-teach-meditation/'),
      ('Set up a calm corner', '', '/calmcorner/'),
