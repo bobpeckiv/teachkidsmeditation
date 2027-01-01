@@ -48,6 +48,7 @@ MENU = {
      ('Easy breathing exercises', '', '/breathing-exercises-for-kids/'),
      ('ADHD and autism', '', '/adhd-autism/'),
      ('A course for parents', 'from $19', '/parents/')])]),
+  ('Schools', '/schools/'),
   ('Free', '/free/'),
   ('Shop', '/shop/')],
  'es': [
@@ -86,6 +87,7 @@ MENU = {
      ('Folleto gratis Respira Cinco', '', '/es/#gift'),
      ('TDAH y autismo', '', '/es/tdah-autismo/'),
      ('Curso para familias', 'desde $19, en inglés', '/parents/')])]),
+  ('Escuelas', '/schools/'),
   ('Gratis', '/free/#spanish'),
   ('Tienda', '/es/tienda/')]}
 
