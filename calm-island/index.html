@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calm Island: A Free Calm Game for the Classroom | Teach Kids Meditation</title>
-<meta name="claude:search" content="Calm Island is a calm browser game for a teacher to play with a class on a big screen. A small glowing light wanders a gray, sleeping beach and wakes it with two short practices: breathing with the waves at a tide pool and a listening game at a seashell. Painted in soft dawn colours with real ocean, bird and wind recordings. A mindfulness and meditation game for kids with no scores and no way to lose.">
-<meta name="description" content="A free calm game to play with a class on the big screen. Steer a small light along a sleeping beach, breathe with the waves, play a listening game, and watch the colour come back. No sign-up, no ads.">
+<meta name="claude:search" content="Calm Island is a calm browser game for a teacher to play with a class on a big screen. A small glowing light wanders a gray, sleeping island and wakes it with five short practices: breathing with the waves, a listening game, a body scan at an old tree, cloud watching on a hill and kind wishes by a campfire. Soft painted scenes with real nature recordings. A mindfulness and meditation game for kids with no scores and no way to lose.">
+<meta name="description" content="A free calm game to play with a class on the big screen. Steer a small light across a sleeping island: breathe with the waves, play a listening game, sit like an old tree, watch clouds and send kind wishes by a campfire. No sign-up, no ads.">
 <meta property="og:title" content="Calm Island — Teach Kids Meditation">
-<meta property="og:description" content="A free calm game for the big screen: breathe with the waves, listen, and wake a sleeping beach. No sign-up.">
+<meta property="og:description" content="A free calm game for the big screen: five one-minute practices that wake a sleeping island. No sign-up.">
 <meta property="og:url" content="https://teachkidsmeditation.com/calm-island/">
 <meta property="og:image" content="https://teachkidsmeditation.com/img/free/calm-island.jpg">
 <meta property="og:image:width" content="960">
@@ -44,6 +44,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #hud{position:fixed;right:14px;top:14px;display:flex;gap:8px}
 #hud button{font-size:14px;font-weight:700;background:rgba(255,253,248,.85);border-radius:999px;padding:8px 14px}
 #hud button:hover{background:var(--paper)}
+#places{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,253,248,.7);border-radius:999px;padding:5px}
+#places button{font-size:14px;font-weight:700;border-radius:999px;padding:7px 14px;color:var(--soft)}
+#places button:hover{color:var(--ink)}
+#places button.on{background:var(--ink);color:var(--paper)}
+body.night #big{color:var(--paper);text-shadow:0 2px 0 rgba(29,36,51,.55),0 0 28px rgba(29,36,51,.9)}
 
 /* the cards at the start and the end */
 .veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(207,200,238,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow:auto}
@@ -60,7 +65,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="A quiet beach at dawn with a small glowing light"></canvas>
+<canvas id="c" aria-label="A quiet island with a small glowing light"></canvas>
 
 <div id="say" class="off" aria-live="polite"><div id="big"></div><div id="sub"></div><div id="dots"></div></div>
 <div id="hint" class="off"></div>
@@ -70,13 +75,17 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   <button id="bFull">Full screen</button>
 </div>
 
+<div id="places" hidden aria-label="Places on the island">
+  <button class="on">Beach</button><button>Forest</button><button>Hilltop</button><button>Campfire</button>
+</div>
+
 <div class="veil" id="title">
   <div class="card">
     <div class="eyebrow">A calm game to play together</div>
     <h1>Calm Island</h1>
-    <p>This beach has fallen asleep and its colours have faded. A small <b>light</b> can wake it up, with your help. Find a glowing spot, be still together for a minute, and watch what comes back.</p>
+    <p>This island has fallen asleep and its colours have faded. A small <b>light</b> can wake it up, with your help. Find a glowing spot, be still together for a minute, and watch what comes back.</p>
     <button class="go" id="bBegin">Begin</button>
-    <p class="how"><b>For the grown-up:</b> put this on the big screen with the sound up. You steer with the arrow keys or by tapping, and the class breathes and listens. Each spot takes about a minute. Nothing to win and no way to lose.</p>
+    <p class="how"><b>For the grown-up:</b> put this on the big screen with the sound up. You steer with the arrow keys or by tapping, and the class breathes and listens. There are five spots in four places, and each takes about a minute. Nothing to win and no way to lose.</p>
     <p class="by">Free from <a href="https://teachkidsmeditation.com/">Teach Kids Meditation</a></p>
   </div>
 </div>
@@ -84,9 +93,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <div class="veil" id="done" hidden>
   <div class="card">
     <div class="eyebrow">You did it together</div>
-    <h1>The beach is awake</h1>
+    <h1>The island is awake</h1>
     <p>Look around. What changed? What can you hear now that you couldn't hear before?</p>
-    <p>The rest of the island is still sleeping. More quiet spots are on the way.</p>
+    <p>Every quiet spot is still there whenever you want it again.</p>
     <button class="go" id="bStay">Keep wandering</button><button class="go quiet" id="bAgain">Put it back to sleep</button>
     <p class="by">More to do together: the <a href="https://teachkidsmeditation.com/app/">practice app</a> and <a href="https://teachkidsmeditation.com/free/">everything free</a></p>
   </div>
@@ -94,20 +103,33 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <script>
 'use strict';
-/* Calm Island: a first beach. One file, no libraries. The world is drawn in full colour and the
-   sleeping parts are washed to gray on top, so waking a place is just fading that wash away. */
+/* Calm Island. One file, no libraries. Four places, each drawn in full colour; the sleeping parts are
+   washed to gray on top, so waking a place is just fading that wash away. */
 
 var cv=document.getElementById('c'),g=cv.getContext('2d');
-var VH=900,WW=3000,VW=1600,S=1,cam=0;            // the world is 900 tall and 3000 wide; S is screen pixels per world unit
+var VH=900,VW=1600,S=1,cam=0;                      // every place is 900 tall; S is screen pixels per world unit
 var HORIZON=380,SHORE=540;
+
+// The five quiet spots. life is how awake each one is, 0 to 1.
 var SPOTS=[
-  {id:'pool', x:950, y:775, name:'Tide Pool',       ask:'breathe with the sea'},
-  {id:'shell',x:2050,y:770, name:'Listening Shell', ask:'play the listening game'}
+  {id:'pool', scene:0,x:950, y:775,name:'Tide Pool',      ask:'breathe with the sea'},
+  {id:'shell',scene:0,x:2050,y:770,name:'Listening Shell',ask:'play the listening game'},
+  {id:'tree', scene:1,x:1150,y:770,name:'Old Tree',       ask:'sit like a tree'},
+  {id:'cloud',scene:2,x:1150,y:725,name:'Lookout Stone',  ask:'watch the clouds'},
+  {id:'fire', scene:3,x:1150,y:760,name:'Campfire',       ask:'send kind wishes'}
 ];
-var life=[0,0],woke=[false,false];                 // how awake each half of the beach is, 0 to 1
-var me={x:330,y:650,tx:330,face:1,trail:[]};
+var life=[0,0,0,0,0],woke=[false,false,false,false,false];
+var SCENES=[
+  {id:'beach', name:'Beach',   w:3000,hover:650,back:beachBack, glow:null,      mix:function(){want.ocean=0.42;want.birds=0.34*life[1];want.wind=0.16*life[1];}},
+  {id:'forest',name:'Forest',  w:2000,hover:650,back:forestBack,glow:forestGlow,mix:function(){want.stream=0.4;want.birds=0.3*life[2];}},
+  {id:'hill',  name:'Hilltop', w:2000,hover:600,back:hillBack,  glow:hillGlow,  mix:function(){want.wind=0.3;want.birds=0.28*life[3];}},
+  {id:'fire',  name:'Campfire',w:2000,hover:640,back:fireBack,  glow:fireGlow,  mix:function(){want.crickets=0.1+0.16*life[4];want.fire=0.5*life[4];},night:true}
+];
+var cur=0,sc=SCENES[0],going=null,veil=0;
+var me={x:330,y:650,by:650,tx:330,face:1,trail:[]};
 var mode='title',near=null,keys={},t=0,last=0,toldDone=false;
 var breath=0,dim=0,heard={birds:0,wind:0},ring=0;
+var cloud={k:0,drift:0,on:false},wish=0;           // the practice cloud on the hill, and how warm the fire is from wishes
 
 function fit(){
   var dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -120,33 +142,66 @@ addEventListener('resize',fit);fit();
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function lerp(a,b,k){return a+(b-a)*k;}
 function ease(k){k=clamp(k,0,1);return k*k*(3-2*k);}
-function lifeAt(x){return lerp(life[0],life[1],ease((x-1250)/500));}
+function lifeAt(x){return cur===0?lerp(life[0],life[1],ease((x-1250)/500)):life[cur+1];}
 function shore(x){
   var bump=Math.exp(-Math.pow((x-SPOTS[0].x)/700,2));
   return SHORE+12*Math.sin(x/190+t*0.5)+7*Math.sin(x/71-t*0.8)+10*Math.sin(t*0.45)+breath*112*bump;
 }
 function blob(x,y,rx,ry,fill){g.fillStyle=fill;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();}
+function sky(stops,h){var k=g.createLinearGradient(0,0,0,h);stops.forEach(function(s,i){k.addColorStop(i/(stops.length-1),s);});g.fillStyle=k;g.fillRect(0,0,VW,h+2);}
+function clouds(n,y0,span,alpha){
+  for(var i=0;i<n;i++){
+    var cx=((i*520+t*6*(0.6+i%3*0.3))%(sc.w+600))-300-cam*0.15,cy=y0+(i*67)%span,w=110+(i*37)%80;
+    g.globalAlpha=alpha;blob(cx,cy,w,26,'#fffaf2');blob(cx-w*0.4,cy+8,w*0.6,20,'#fffaf2');blob(cx+w*0.35,cy-12,w*0.55,24,'#fffaf2');g.globalAlpha=1;
+  }
+}
+function flower(fx,fy,c,n,a){
+  if(a<0.02)return;g.globalAlpha=a;
+  var sw=Math.sin(t*1.2+n)*4*(1+heard.wind);
+  g.strokeStyle='#6fbf8c';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(fx,fy+26);g.quadraticCurveTo(fx+sw*0.5,fy+12,fx+sw,fy);g.stroke();
+  for(var q=0;q<5;q++){var a2=q*1.2566+t*0.1;blob(fx+sw+Math.cos(a2)*8,fy+Math.sin(a2)*8,6.5,6.5,c);}
+  blob(fx+sw,fy,4.5,4.5,'#fff6cf');g.globalAlpha=1;
+}
+function flutter(x,y,c,n,a){                       // a butterfly, or at night a firefly if c is null
+  if(a<0.02)return;
+  var bx=x+Math.sin(t*0.5+n*2.1)*90+Math.sin(t*1.3+n)*20,by=y+Math.cos(t*0.7+n*1.3)*46;
+  g.globalAlpha=a;
+  if(!c){var tw=0.5+0.5*Math.sin(t*2.2+n*1.9);blob(bx,by,14,14,'rgba(255,240,150,'+(0.16*tw)+')');blob(bx,by,3.2,3.2,'rgba(255,246,190,'+(0.4+0.6*tw)+')');}
+  else{var f=Math.abs(Math.sin(t*9+n))*9+2;blob(bx-f*0.6,by,f,8,c);blob(bx+f*0.6,by,f,8,c);blob(bx,by,1.6,6,'#4a5468');}
+  g.globalAlpha=1;
+}
+function pill(text,x,y){
+  g.font='800 30px Figtree, Helvetica, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';
+  var w=g.measureText(text).width+44;
+  g.fillStyle='rgba(255,253,248,0.92)';g.beginPath();g.roundRect?g.roundRect(x-w/2,y-25,w,50,25):g.rect(x-w/2,y-25,w,50);g.fill();
+  g.fillStyle='#1d2433';g.fillText(text,x,y+1);
+}
 
-/* ---------- sound: three real recordings, each a loop with half a second repeated at its end ---------- */
+/* ---------- sound: real recordings, each a loop with half a second repeated at its end ---------- */
 var ac=null,master=null,muted=false,fade=1.2;
-var TRACKS={ocean:{file:'ocean-pebbles',len:40},birds:{file:'birds-dawn',len:39},wind:{file:'wind-grass',len:40}};
-var want={ocean:0,birds:0,wind:0};
+var TRACKS={ocean:{file:'ocean-pebbles',len:40},birds:{file:'birds-dawn',len:39},wind:{file:'wind-grass',len:40},
+            stream:{file:'stream',len:39},crickets:{file:'crickets',len:39},fire:{file:'campfire',len:39,amp:2.2}};
+var want={};
+function quiet(){for(var k in TRACKS)want[k]=0;}
+quiet();
 function startSound(){
   var A=window.AudioContext||window.webkitAudioContext;if(!A||ac)return;
   try{ac=new A();}catch(e){ac=null;return;}
   master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);
-  Object.keys(TRACKS).forEach(function(k){
-    var tr=TRACKS[k];tr.gain=ac.createGain();tr.gain.gain.value=0;tr.gain.connect(master);
-    fetch('sounds/'+tr.file+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
-      .then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a,ok,no);});})
-      .then(function(b){var s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0.1;s.loopEnd=0.1+tr.len;s.connect(tr.gain);s.start(0,0.1);})
-      .catch(function(){});
-  });
+}
+function load(tr){                                 // each recording is fetched the first time its place needs it
+  tr.gain=ac.createGain();tr.gain.gain.value=0;tr.gain.connect(master);
+  fetch('sounds/'+tr.file+'.mp3').then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+    .then(function(a){return new Promise(function(ok,no){ac.decodeAudioData(a,ok,no);});})
+    .then(function(b){var s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=0.1;s.loopEnd=0.1+tr.len;s.connect(tr.gain);s.start(0,0.1);})
+    .catch(function(){});
 }
 function mixSound(){
   if(!ac)return;
   if(ac.state==='suspended')ac.resume().catch(function(){});
-  for(var k in TRACKS){var tr=TRACKS[k];if(tr.gain)tr.gain.gain.setTargetAtTime(want[k],ac.currentTime,fade);}
+  for(var k in TRACKS){var tr=TRACKS[k];
+    if(!tr.gain){if(want[k]>0.001)load(tr);else continue;}
+    tr.gain.gain.setTargetAtTime(want[k]*(tr.amp||1),ac.currentTime,fade);}
 }
 function bell(){
   if(!ac)return;var n=ac.currentTime;
@@ -157,9 +212,10 @@ function bell(){
   });
 }
 
-/* ---------- the two practices, as lists of steps ---------- */
-var seq=null,step=-1,stepT=0,spot=null;
-function breathing(){
+/* ---------- the practices, as lists of steps ---------- */
+var seq=null,step=-1,stepT=0,spot=null,pmix=null;
+var PRACTICE={
+pool:function(){
   var a=[{big:'Breathe with the sea',sub:'Sit tall. Rest your hands. Watch the water.',dur:7}];
   for(var i=0;i<5;i++){
     a.push({big:'Breathe in',sub:'The wave comes in.',dur:4,kind:'in',dot:i});
@@ -167,37 +223,70 @@ function breathing(){
   }
   a.push({big:'Look. The tide pool is waking up.',sub:'Take one more easy breath on your own.',dur:9,kind:'wake'});
   return a;
-}
-function listening(){
+},
+shell:function(){
   return [
-    {big:'The listening game',sub:'Close your eyes, or look down at your hands.',dur:8,mix:{ocean:0.5,birds:0,wind:0},dark:0.45},
+    {big:'The listening game',sub:'Close your eyes, or look down at your hands.',dur:8,mix:{ocean:0.5},dark:0.45},
     {big:'Listen to the sea',sub:'',dur:14,dark:0.45},
-    {big:'A new sound is coming',sub:'Point up when you hear it.',dur:17,mix:{ocean:0.3,birds:0.5,wind:0},dark:0.45,fade:3},
+    {big:'A new sound is coming',sub:'Point up when you hear it.',dur:17,mix:{ocean:0.3,birds:0.5},dark:0.45,fade:3},
     {big:'One more',sub:'Touch your ear when you hear it.',dur:17,mix:{ocean:0.22,birds:0.3,wind:0.55},dark:0.45,fade:3},
     {big:'Now listen to your own room',sub:'What is the quietest sound you can find?',dur:15,mix:{ocean:0.04,birds:0.03,wind:0.03},dark:0.45,fade:2.5},
     {big:'Open your eyes',sub:'What did you hear? The shell is waking up.',dur:10,kind:'wake',fade:1.5}
   ];
-}
+},
+tree:function(){                                   // a body scan: the light climbs the tree as attention climbs the body
+  return [
+    {big:'Sit like a tree',sub:'Feet flat on the floor. Back tall. Follow the light.',dur:9},
+    {big:'Feet',sub:'Feel them on the ground, heavy, like roots.',dur:11,rise:705},
+    {big:'Legs',sub:'Let your legs go still.',dur:11,rise:590},
+    {big:'Belly',sub:'Feel it move as you breathe.',dur:11,rise:470},
+    {big:'Shoulders',sub:'Let them drop, like branches after rain.',dur:11,rise:350},
+    {big:'Face',sub:'Soften your forehead, your eyes, your jaw.',dur:11,rise:235},
+    {big:'Your whole body, all at once',sub:'One slow breath. The old tree is waking up.',dur:10,kind:'wake',rise:235}
+  ];
+},
+cloud:function(){                                  // noticing thoughts and letting them go
+  return [
+    {big:'Cloud watching',sub:'Sit still. Let your eyes rest on the sky.',dur:8},
+    {big:'Notice a thought',sub:'Any thought. A worry, a song, what\'s for lunch.',dur:10,kind:'form'},
+    {big:'Put it on the cloud',sub:'',dur:6,kind:'hold'},
+    {big:'Watch it float away',sub:'You don\'t have to follow it.',dur:13,kind:'drift'},
+    {big:'Here comes another thought',sub:'Put that one on a cloud, too.',dur:10,kind:'form'},
+    {big:'Let it drift',sub:'Breathe out slowly as it goes.',dur:13,kind:'drift'},
+    {big:'The sky is still here',sub:'Thoughts come and go. You can just watch. The hill is waking up.',dur:10,kind:'wake'}
+  ];
+},
+fire:function(){                                   // kind wishes: each one feeds the fire and lights more stars
+  return [
+    {big:'Kind wishes',sub:'Put a hand on your heart, if you like.',dur:8,lvl:0.12},
+    {big:'Think of yourself',sub:'Say it inside: May I be happy. May I be calm.',dur:13,lvl:0.35},
+    {big:'Think of someone you love',sub:'May you be happy. May you be calm.',dur:13,lvl:0.55},
+    {big:'Think of everyone in this room',sub:'May we be happy. May we be calm.',dur:13,lvl:0.78},
+    {big:'Think of everyone, everywhere',sub:'May all of us be happy. May all of us be calm.',dur:13,lvl:1},
+    {big:'Feel the warmth',sub:'Kind wishes warm the one who sends them, too. The campfire is awake.',dur:10,kind:'wake',lvl:1}
+  ];
+}};
 function begin(s){
-  spot=s;mode='practice';seq=s.id==='pool'?breathing():listening();step=-1;next();
+  spot=s;mode='practice';seq=PRACTICE[s.id]();step=-1;pmix={};cloud.on=false;cloud.k=0;cloud.drift=0;next();
   document.getElementById('bStop').hidden=false;
-  var d=document.getElementById('dots');d.innerHTML=s.id==='pool'?'<i></i><i></i><i></i><i></i><i></i>':'';
+  document.getElementById('dots').innerHTML=s.id==='pool'?'<i></i><i></i><i></i><i></i><i></i>':'';
 }
 function next(){
   step++;stepT=0;
   if(step>=seq.length){finish();return;}
   var st=seq[step];
   say(st.big,st.sub);
-  if(st.mix){want.ocean=st.mix.ocean;want.birds=st.mix.birds;want.wind=st.mix.wind;}
+  if(st.mix)pmix=st.mix;
   fade=st.fade||(spot.id==='pool'?0.25:1.5);
   if(st.kind==='in'||st.kind==='out'){var ds=document.getElementById('dots').children;for(var i=0;i<ds.length;i++)ds[i].className=i<=st.dot?'on':'';}
+  if(st.kind==='form'){cloud.on=true;cloud.k=0;cloud.drift=0;}
   if(st.kind==='wake'){bell();woke[SPOTS.indexOf(spot)]=true;keep();}
 }
 function finish(){
-  mode='walk';seq=null;spot=null;breath=0;fade=1.5;
+  mode='walk';seq=null;spot=null;breath=0;fade=1.5;cloud.on=false;
   document.getElementById('bStop').hidden=true;document.getElementById('dots').innerHTML='';
   say('','');
-  if(woke[0]&&woke[1]&&!toldDone){toldDone=true;setTimeout(function(){if(mode==='walk'){mode='done';document.getElementById('done').hidden=false;}},2600);}
+  if(woke.every(Boolean)&&!toldDone){toldDone=true;setTimeout(function(){if(mode==='walk'){mode='done';document.getElementById('done').hidden=false;}},2600);}
 }
 function say(big,sub){
   var box=document.getElementById('say');
@@ -206,45 +295,74 @@ function say(big,sub){
 }
 function hint(html){var h=document.getElementById('hint');if(html){h.innerHTML=html;h.className='';}else h.className='off';}
 
+/* ---------- going from place to place ---------- */
+function go(i,side){if(mode!=='walk'||going||i===cur||!SCENES[i])return;going={to:i,side:side};}
+function arrive(i,side){
+  cur=i;sc=SCENES[i];
+  me.x=side==='right'?sc.w-200:200;me.tx=side==='right'?sc.w-360:360;me.by=sc.hover;me.trail=[];
+  cam=clamp(me.x-VW/2,0,Math.max(0,sc.w-VW));
+  document.body.className=sc.night?'night':'';
+  [].forEach.call(document.querySelectorAll('#places button'),function(b,n){b.className=n===cur?'on':'';});
+}
+
 /* ---------- moving about ---------- */
 function update(dt){
   t+=dt;
-  for(var i=0;i<2;i++)life[i]+=((woke[i]?1:0)-life[i])*Math.min(1,dt*0.35);
+  for(var i=0;i<life.length;i++)life[i]+=((woke[i]?1:0)-life[i])*Math.min(1,dt*0.35);
+  quiet();
+
+  if(going){veil+=dt*2.4;if(veil>=1){veil=1;arrive(going.to,going.side);going=null;}}
+  else veil=Math.max(0,veil-dt*1.6);
 
   if(mode==='walk'){
     var dir=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);
-    if(dir){me.tx=clamp(me.x+dir*200,120,WW-160);}
-    want.ocean=0.42;want.birds=0.34*life[1];want.wind=0.16*life[1];
-    near=null;SPOTS.forEach(function(s){if(Math.abs(me.x-s.x)<190)near=s;});
+    var lo=cur>0?40:120,hi=cur<SCENES.length-1?sc.w-40:sc.w-160;
+    if(dir&&!going)me.tx=clamp(me.x+dir*200,lo,hi);
+    me.tx=clamp(me.tx,lo,hi);
+    if(!going){if(cur<SCENES.length-1&&me.x>sc.w-110)go(cur+1,'left');else if(cur>0&&me.x<110)go(cur-1,'right');}
+    sc.mix();
+    near=null;SPOTS.forEach(function(s){if(s.scene===cur&&Math.abs(me.x-s.x)<190)near=s;});
     if(near)hint('Press <kbd>space</kbd> or tap the glow to '+near.ask+(woke[SPOTS.indexOf(near)]?' again':''));
-    else if(me.x>WW-420)hint('The path goes on, but the rest of the island is still asleep.');
-    else if(t<14&&!woke[0]&&!woke[1])hint('Use the <kbd>←</kbd> <kbd>→</kbd> arrow keys, or tap where you want the light to go.');
+    else if(cur<SCENES.length-1&&me.x>sc.w-460)hint('Keep going to reach the '+SCENES[cur+1].name.toLowerCase()+'.');
+    else if(cur>0&&me.x<460)hint('Keep going to get back to the '+SCENES[cur-1].name.toLowerCase()+'.');
+    else if(cur===0&&t<14&&!woke.some(Boolean))hint('Use the <kbd>←</kbd> <kbd>→</kbd> arrow keys, or tap where you want the light to go.');
     else hint('');
   }else{hint('');near=null;}
 
+  var rise=sc.hover,lvl=0;
   if(mode==='practice'){
-    me.tx=spot.x;stepT+=dt;
+    me.tx=spot.id==='fire'?spot.x-250:spot.x;stepT+=dt;          // by the fire the light sits to one side, so the flames show
     var st=seq[step],k=clamp(stepT/st.dur,0,1);
     if(st.kind==='in')breath=ease(k);
     else if(st.kind==='out')breath=1-ease(k);
     else breath+=(0-breath)*Math.min(1,dt*2);
     if(spot.id==='pool'){want.ocean=0.2+0.6*breath;want.birds=0.34*life[1];want.wind=0.16*life[1];}
+    else if(spot.id==='shell'){for(var m in pmix)want[m]=pmix[m];}
+    else if(spot.id==='tree'){want.stream=0.42;want.birds=0.3*life[2];if(st.rise)rise=st.rise;}
+    else if(spot.id==='cloud'){
+      if(st.kind==='form')cloud.k=ease(k);
+      if(st.kind==='drift')cloud.drift=ease(k);
+      want.wind=0.22+(st.kind==='drift'?0.42*Math.sin(Math.PI*k):0);want.birds=0.28*life[3];
+    }
+    else if(spot.id==='fire'){lvl=st.lvl||0;want.crickets=0.2;want.fire=0.1+0.45*wish;}
     dim+=((st.dark||0)-dim)*Math.min(1,dt*0.8);
     if(stepT>=st.dur)next();
   }else dim+=(0-dim)*Math.min(1,dt*0.8);
+  wish+=(lvl-wish)*Math.min(1,dt*0.5);
 
   heard.birds+=(clamp(want.birds*3,0,1)-heard.birds)*Math.min(1,dt*0.4);
   heard.wind+=(clamp(want.wind*2.5,0,1)-heard.wind)*Math.min(1,dt*0.4);
 
   var dx=me.tx-me.x,sp=clamp(dx*2.2,-330,330);
   me.x+=sp*dt;if(Math.abs(dx)>4)me.face=dx>0?1:-1;
-  me.y=650+Math.sin(t*1.7)*9;
+  me.by+=(rise-me.by)*Math.min(1,dt*0.7);
+  me.y=me.by+Math.sin(t*1.7)*9;
   if(Math.random()<dt*14)me.trail.push({x:me.x-me.face*10+(Math.random()-0.5)*24,y:me.y+(Math.random()-0.5)*24,a:1,r:2+Math.random()*4});
   me.trail.forEach(function(p){p.a-=dt*0.9;p.y-=dt*14;});
   me.trail=me.trail.filter(function(p){return p.a>0;});
 
-  var goal=clamp((mode==='practice'?spot.x:me.x)-VW/2,0,Math.max(0,WW-VW));
-  if(VW>=WW)goal=(WW-VW)/2;
+  var goal=clamp((mode==='practice'?spot.x:me.x)-VW/2,0,Math.max(0,sc.w-VW));
+  if(VW>=sc.w)goal=(sc.w-VW)/2;
   cam+=(goal-cam)*Math.min(1,dt*2.2);
   ring+=dt;
   mixSound();
@@ -253,35 +371,51 @@ function update(dt){
 /* ---------- painting ---------- */
 function draw(){
   g.setTransform(S,0,0,S,0,0);
+  var i,x0=cam-40,x1=cam+VW+40;
+  sc.back(x0,x1);
+
+  // put the sleeping parts to sleep: take the colour out, then lay a little mist over them
+  var wash=g.createLinearGradient(0,0,VW,0),mist=g.createLinearGradient(0,0,VW,0),mc=sc.night?'120,122,140,':'214,212,224,';
+  for(i=0;i<=8;i++){var sl=1-lifeAt(cam+VW*i/8);wash.addColorStop(i/8,'rgba(128,128,128,'+(sl*0.9).toFixed(3)+')');mist.addColorStop(i/8,'rgba('+mc+(sl*0.26).toFixed(3)+')');}
+  g.globalCompositeOperation='saturation';g.fillStyle=wash;g.fillRect(0,0,VW,VH);
+  g.globalCompositeOperation='source-over';g.fillStyle=mist;g.fillRect(0,0,VW,VH);
+
+  // eyes-closed dimming for the listening game
+  if(dim>0.01){g.fillStyle='rgba(29,36,51,'+dim.toFixed(3)+')';g.fillRect(0,0,VW,VH);}
+
+  g.save();g.translate(-cam,0);
+  if(sc.glow)sc.glow();
+  if(mode==='walk'||mode==='done'){
+    SPOTS.forEach(function(s){if(s.scene===cur)marker(s);});
+    if(cur<SCENES.length-1)pill(SCENES[cur+1].name+' →',sc.w-150,560);
+    if(cur>0)pill('← '+SCENES[cur-1].name,150,560);
+  }
+  if(mode==='practice')practiceGlow();
+  light();
+  g.restore();
+
+  if(veil>0.005){g.fillStyle='rgba(255,253,248,'+veil.toFixed(3)+')';g.fillRect(0,0,VW,VH);}
+}
+
+/* ----- the beach ----- */
+function beachBack(x0,x1){
   var L=(life[0]+life[1])/2,i,x;
-
-  // sky
-  var sk=g.createLinearGradient(0,0,0,HORIZON);
-  sk.addColorStop(0,'#b7b1e8');sk.addColorStop(0.55,'#f3c3b4');sk.addColorStop(1,'#fde9a8');
-  g.fillStyle=sk;g.fillRect(0,0,VW,HORIZON+2);
-
+  sky(['#b7b1e8','#f3c3b4','#fde9a8'],HORIZON);
   // sun, low on the water. It grows as the beach wakes.
   var sx=VW*0.6-cam*0.05,sr=70+30*L;
   var sg=g.createRadialGradient(sx,HORIZON-20,10,sx,HORIZON-20,sr*4.2);
   sg.addColorStop(0,'rgba(255,246,205,'+(0.55+0.4*L)+')');sg.addColorStop(1,'rgba(255,246,205,0)');
   g.fillStyle=sg;g.fillRect(0,0,VW,HORIZON);
   blob(sx,HORIZON-20,sr,sr,'#fff6cf');
+  clouds(7,70,190,0.75);
 
-  // clouds
-  for(i=0;i<7;i++){
-    var cx=((i*520+t*6*(0.6+i%3*0.3))%(WW+600))-300-cam*0.15,cy=70+(i*67)%190,w=110+(i*37)%80;
-    g.globalAlpha=0.75;blob(cx,cy,w,26,'#fffaf2');blob(cx-w*0.4,cy+8,w*0.6,20,'#fffaf2');blob(cx+w*0.35,cy-12,w*0.55,24,'#fffaf2');g.globalAlpha=1;
-  }
-
-  // the rest of the island, far off to the right, still asleep
+  // the hills of the island, far off to the right
   g.save();g.translate(-cam*0.45,0);
-  g.fillStyle='#bdb9cc';g.beginPath();g.moveTo(1850,HORIZON);g.quadraticCurveTo(2150,170,2420,250);g.quadraticCurveTo(2600,120,2850,230);g.quadraticCurveTo(3100,300,3500,HORIZON);g.fill();
-  g.fillStyle='#cfccda';g.beginPath();g.moveTo(1650,HORIZON);g.quadraticCurveTo(1900,270,2150,330);g.quadraticCurveTo(2350,290,2600,HORIZON);g.fill();
+  g.fillStyle='#b5c9b9';g.beginPath();g.moveTo(1850,HORIZON);g.quadraticCurveTo(2150,170,2420,250);g.quadraticCurveTo(2600,120,2850,230);g.quadraticCurveTo(3100,300,3500,HORIZON);g.fill();
+  g.fillStyle='#c6d8c4';g.beginPath();g.moveTo(1650,HORIZON);g.quadraticCurveTo(1900,270,2150,330);g.quadraticCurveTo(2350,290,2600,HORIZON);g.fill();
   g.restore();
 
   g.save();g.translate(-cam,0);
-  var x0=cam-40,x1=cam+VW+40;
-
   // sand
   var sa=g.createLinearGradient(0,SHORE-40,0,VH);
   sa.addColorStop(0,'#f8e6b6');sa.addColorStop(1,'#f2c99c');
@@ -305,7 +439,7 @@ function draw(){
   }
   g.globalAlpha=0.5;g.strokeStyle='#eefaff';g.lineWidth=3;g.lineCap='round';
   for(i=0;i<46;i++){
-    var wx=(i*211.7)%WW,wy=HORIZON+14+(i*53)%130,ww=18+(i*13)%38,dr=Math.sin(t*0.8+i*2.1)*14;
+    var wx=(i*211.7)%sc.w,wy=HORIZON+14+(i*53)%130,ww=18+(i*13)%38,dr=Math.sin(t*0.8+i*2.1)*14;
     if(wx<x0-60||wx>x1+60||wy>shore(wx)-14)continue;
     g.beginPath();g.moveTo(wx+dr,wy);g.quadraticCurveTo(wx+dr+ww/2,wy-4,wx+dr+ww,wy);g.stroke();
   }
@@ -320,31 +454,15 @@ function draw(){
 
   // pebbles and shells scattered about
   for(i=0;i<40;i++){
-    var px=(i*173.3+60)%WW,py=700+(i*97)%185;
+    var px=(i*173.3+60)%sc.w,py=700+(i*97)%185;
     if(px<x0||px>x1)continue;
     blob(px,py,6+(i%4)*2.5,3.5+(i%3)*1.5,['#e3c9a4','#d7c3c9','#f7efe2','#c9b8a0'][i%4]);
   }
 
   [430,1480,1585,2560].forEach(function(px,n){if(px>x0-260&&px<x1+260)palm(px,655+n%2*10,n);});
   pool();shell();crab();
-  birds();
-  grass(x0,x1);
-
-  g.restore();
-
-  // put the sleeping parts to sleep: take the colour out, then lay a little mist over them
-  var wash=g.createLinearGradient(0,0,VW,0),mist=g.createLinearGradient(0,0,VW,0);
-  for(i=0;i<=8;i++){var sl=1-lifeAt(cam+VW*i/8);wash.addColorStop(i/8,'rgba(128,128,128,'+(sl*0.9).toFixed(3)+')');mist.addColorStop(i/8,'rgba(214,212,224,'+(sl*0.26).toFixed(3)+')');}
-  g.globalCompositeOperation='saturation';g.fillStyle=wash;g.fillRect(0,0,VW,VH);
-  g.globalCompositeOperation='source-over';g.fillStyle=mist;g.fillRect(0,0,VW,VH);
-
-  // eyes-closed dimming for the listening game
-  if(dim>0.01){g.fillStyle='rgba(29,36,51,'+dim.toFixed(3)+')';g.fillRect(0,0,VW,VH);}
-
-  g.save();g.translate(-cam,0);
-  if(mode==='walk'||mode==='done')SPOTS.forEach(marker);
-  if(mode==='practice')practiceGlow();
-  light();
+  birds(2050,170,Math.max(life[1],heard.birds));
+  grass(x0,x1,'#86c79a','#a8d8a2');
   g.restore();
 }
 
@@ -381,10 +499,10 @@ function pool(){
   }
   star(p.x+168,p.y+34,19,'#f4896b');
   g.globalAlpha=1;
-  // rocks round the rim
-  [[-170,4,40,26],[-128,40,34,20],[-60,54,30,16],[36,56,36,18],[118,44,32,20],[172,2,30,22],[-150,-30,26,15],[140,-32,28,14]].forEach(function(r,n){
-    blob(p.x+r[0],p.y+r[1],r[2],r[3],n%2?'#a9a3bd':'#bcb6cc');blob(p.x+r[0]-6,p.y+r[1]-5,r[2]*0.5,r[3]*0.4,'rgba(255,255,255,0.25)');
-  });
+  rocks(p.x,p.y,[[-170,4,40,26],[-128,40,34,20],[-60,54,30,16],[36,56,36,18],[118,44,32,20],[172,2,30,22],[-150,-30,26,15],[140,-32,28,14]],'#a9a3bd','#bcb6cc');
+}
+function rocks(x,y,list,c1,c2){
+  list.forEach(function(r,n){blob(x+r[0],y+r[1],r[2],r[3],n%2?c1:c2);blob(x+r[0]-6,y+r[1]-5,r[2]*0.5,r[3]*0.4,'rgba(255,255,255,0.25)');});
 }
 function star(x,y,r,c){
   g.fillStyle=c;g.beginPath();
@@ -402,14 +520,7 @@ function shell(){
   }
   blob(p.x+34,p.y+16,30,20,'#e59f8f');blob(p.x+38,p.y+18,19,12,'#c97f78');
   // flowers come up beside it when it wakes
-  g.globalAlpha=life[1];
-  [[-150,30,'#f39ab0'],[-112,52,'#fbd66b'],[136,40,'#cdb8f2'],[176,18,'#f39ab0'],[-190,6,'#fbd66b']].forEach(function(f,n){
-    var fx=p.x+f[0],fy=p.y+f[1],sw=Math.sin(t*1.2+n)*4*(1+heard.wind);
-    g.strokeStyle='#6fbf8c';g.lineWidth=4;g.beginPath();g.moveTo(fx,fy+26);g.quadraticCurveTo(fx+sw*0.5,fy+12,fx+sw,fy);g.stroke();
-    for(var q=0;q<5;q++){var a2=q*1.2566+t*0.1;blob(fx+sw+Math.cos(a2)*8,fy+Math.sin(a2)*8,6.5,6.5,f[2]);}
-    blob(fx+sw,fy,4.5,4.5,'#fff6cf');
-  });
-  g.globalAlpha=1;
+  [[-150,30,'#f39ab0'],[-112,52,'#fbd66b'],[136,40,'#cdb8f2'],[176,18,'#f39ab0'],[-190,6,'#fbd66b']].forEach(function(f,n){flower(p.x+f[0],p.y+f[1],f[2],n,life[1]);});
 }
 
 function crab(){
@@ -422,39 +533,215 @@ function crab(){
   g.globalAlpha=1;
 }
 
-function birds(){
-  var a=Math.max(life[1],heard.birds);if(a<0.02)return;
+function birds(cx,cy,a){
+  if(a<0.02)return;
   g.globalAlpha=a*0.9;g.strokeStyle='#5d6480';g.lineWidth=4;g.lineCap='round';
   for(var i=0;i<6;i++){
-    var bx=2050+Math.cos(t*0.16+i*1.05)*(330+i*38),by=170+Math.sin(t*0.23+i*1.7)*62+i*13,fl=Math.sin(t*5+i*2)*10,s=1-i*0.07;
+    var bx=cx+Math.cos(t*0.16+i*1.05)*(330+i*38),by=cy+Math.sin(t*0.23+i*1.7)*62+i*13,fl=Math.sin(t*5+i*2)*10,s=1-i*0.07;
     g.beginPath();g.moveTo(bx-22*s,by-fl*s);g.quadraticCurveTo(bx-9*s,by-7*s,bx,by);g.quadraticCurveTo(bx+9*s,by-7*s,bx+22*s,by-fl*s);g.stroke();
   }
   g.globalAlpha=1;
 }
 
-function grass(x0,x1){
+function grass(x0,x1,c1,c2){
   g.lineCap='round';
   for(var i=0;i<30;i++){
-    var gx=(i*101.3+30)%WW;if(gx<x0-60||gx>x1+60||Math.abs(gx-SPOTS[0].x)<250||Math.abs(gx-SPOTS[1].x)<210)continue;
+    var gx=(i*101.3+30)%sc.w,skip=gx<x0-60||gx>x1+60;
+    SPOTS.forEach(function(s){if(s.scene===cur&&Math.abs(gx-s.x)<250)skip=true;});
+    if(skip)continue;
     var by=VH+6,sw=Math.sin(t*0.9+i)*(6+26*heard.wind);
     for(var b=0;b<7;b++){
       var h=44+((i*7+b*13)%40),ox=(b-3)*8;
-      g.strokeStyle=b%2?'#86c79a':'#a8d8a2';g.lineWidth=6;
+      g.strokeStyle=b%2?c1:c2;g.lineWidth=6;
       g.beginPath();g.moveTo(gx+ox,by);g.quadraticCurveTo(gx+ox*1.6,by-h*0.6,gx+ox*2.3+sw,by-h);g.stroke();
     }
   }
 }
 
+/* ----- the forest ----- */
+function forestBack(x0,x1){
+  var L=life[2],i,x;
+  sky(['#bfe3d6','#e4f0cf','#fbf0c4'],640);
+  // slanting light between the trees
+  g.save();g.translate(-cam*0.2,0);
+  for(i=0;i<6;i++){g.fillStyle='rgba(255,248,205,'+(0.14+0.16*L)+')';g.beginPath();var lx=200+i*330;g.moveTo(lx,0);g.lineTo(lx+90,0);g.lineTo(lx-170,640);g.lineTo(lx-330,640);g.fill();}
+  g.restore();
+  // two rows of far trees
+  [[0.3,'#b5d6bd','#a7c0ad',150,560,0.8],[0.6,'#8fc4a0','#9a8a76',210,600,1.1]].forEach(function(r,n){
+    g.save();g.translate(-cam*r[0],0);
+    for(i=-1;i<16;i++){
+      var tx=i*r[3]+(n?70:0)+((i*53)%40),h=(230+((i*71)%120))*r[5];
+      g.fillStyle=r[2];g.fillRect(tx-9*r[5],r[4]-h*0.5,18*r[5],h*0.5+40);
+      blob(tx,r[4]-h*0.78,70*r[5],h*0.42,r[1]);blob(tx-34*r[5],r[4]-h*0.6,52*r[5],h*0.26,r[1]);blob(tx+36*r[5],r[4]-h*0.62,50*r[5],h*0.27,r[1]);
+    }
+    g.restore();
+  });
+  g.save();g.translate(-cam,0);
+  // mossy ground
+  var gr=g.createLinearGradient(0,600,0,VH);gr.addColorStop(0,'#b4dba6');gr.addColorStop(1,'#83c393');
+  g.fillStyle=gr;g.beginPath();g.moveTo(x0,VH);
+  for(x=x0;x<=x1;x+=40)g.lineTo(x,612+10*Math.sin(x/230)+5*Math.sin(x/83));
+  g.lineTo(x1,VH);g.fill();
+  // a stream that winds down toward us
+  var wa=g.createLinearGradient(0,620,0,VH);wa.addColorStop(0,'#a9dcea');wa.addColorStop(1,'#7cc3dc');
+  g.fillStyle=wa;g.beginPath();g.moveTo(360,620);g.bezierCurveTo(470,700,300,760,420,VH);g.lineTo(640,VH);g.bezierCurveTo(540,770,640,690,410,620);g.fill();
+  g.strokeStyle='rgba(255,255,255,0.7)';g.lineWidth=3;g.lineCap='round';
+  for(i=0;i<9;i++){var k=((t*0.18+i/9)%1),sy=630+k*270,sxx=395+Math.sin(k*5+i)*36+k*90;g.globalAlpha=Math.sin(Math.PI*k)*0.9;g.beginPath();g.moveTo(sxx-10-k*10,sy);g.quadraticCurveTo(sxx,sy-4,sxx+10+k*10,sy);g.stroke();}
+  g.globalAlpha=1;
+  rocks(430,700,[[-70,6,30,18],[66,40,34,20],[-40,120,36,20],[150,150,40,22]],'#a9a3bd','#bcb6cc');
+  // ferns and toadstools
+  for(i=0;i<9;i++){
+    var fx=(i*233+140)%sc.w,fy=690+(i*61)%130;if(Math.abs(fx-1150)<260||(fx>250&&fx<700))continue;
+    g.strokeStyle=i%2?'#6fb98a':'#86c79a';g.lineWidth=7;
+    for(var b=-2;b<=2;b++){g.beginPath();g.moveTo(fx,fy);g.quadraticCurveTo(fx+b*22,fy-44,fx+b*46+Math.sin(t+i)*4,fy-30+Math.abs(b)*12);g.stroke();}
+  }
+  g.globalAlpha=L;
+  [[820,760],[1480,742],[1560,800],[760,820]].forEach(function(m,n){g.fillStyle='#f7efe2';g.fillRect(m[0]-4,m[1]-14,8,16);g.fillStyle=n%2?'#f28b6b':'#f4a05a';g.beginPath();g.ellipse(m[0],m[1]-14,17,12,0,Math.PI,0);g.fill();blob(m[0]-6,m[1]-19,2.6,2.6,'#fff6e6');blob(m[0]+6,m[1]-17,2.2,2.2,'#fff6e6');});
+  g.globalAlpha=1;
+  oldTree(SPOTS[2].x,SPOTS[2].y);
+  [[900,420,'#f39ab0'],[1420,360,'#fbd66b'],[1000,560,'#cdb8f2'],[1340,520,'#f4a05a']].forEach(function(b,n){flutter(b[0],b[1],b[2],n,L);});
+  [[880,790,'#fbd66b'],[960,820,'#f39ab0'],[1390,800,'#cdb8f2'],[1450,830,'#fbd66b']].forEach(function(f,n){flower(f[0],f[1],f[2],n,L);});
+  grass(x0,x1,'#6fb98a','#9ad0a0');
+  g.restore();
+}
+function oldTree(x,y){
+  var i;
+  blob(x,y+14,250,30,'rgba(60,80,60,0.18)');
+  // roots
+  g.strokeStyle='#8d745e';g.lineCap='round';
+  [[-210,24,34],[-130,40,38],[120,42,38],[215,22,34],[0,46,40]].forEach(function(r){g.lineWidth=r[2];g.beginPath();g.moveTo(x+r[0]*0.25,y-70);g.quadraticCurveTo(x+r[0]*0.55,y-6,x+r[0],y+r[1]-14);g.stroke();});
+  // trunk, wide at the foot and narrower as it goes up out of sight
+  g.fillStyle='#9a7f66';g.beginPath();g.moveTo(x-105,y-20);g.bezierCurveTo(x-70,y-200,x-84,y-420,x-70,y-660);g.lineTo(x+66,y-660);g.bezierCurveTo(x+84,y-420,x+72,y-200,x+108,y-20);g.fill();
+  g.strokeStyle='rgba(90,66,48,0.32)';g.lineWidth=5;
+  for(i=0;i<7;i++){var bx=x-56+i*19;g.beginPath();g.moveTo(bx,y-60-(i%3)*30);g.quadraticCurveTo(bx+8*Math.sin(i),y-300,bx-4,y-520+(i%2)*60);g.stroke();}
+  blob(x-8,y-250,22,30,'#6f5946');blob(x-8,y-246,13,20,'#55443a');
+  // two big branches
+  g.strokeStyle='#9a7f66';g.lineWidth=44;g.beginPath();g.moveTo(x-40,y-430);g.quadraticCurveTo(x-190,y-520,x-300,y-640);g.stroke();
+  g.lineWidth=40;g.beginPath();g.moveTo(x+40,y-470);g.quadraticCurveTo(x+200,y-540,x+310,y-670);g.stroke();
+  // the crown
+  var sw=Math.sin(t*0.5)*6;
+  [[-330,-650,170,'#7fc196'],[300,-690,180,'#7fc196'],[-120,-740,210,'#8fcea2'],[140,-760,200,'#9bd6a8'],[-470,-560,110,'#8fcea2'],[460,-590,120,'#9bd6a8'],[0,-640,150,'#a9dcb0']].forEach(function(c,n){blob(x+c[0]+sw*(n%2?1:-1),y+c[1],c[2],c[2]*0.72,c[3]);});
+}
+function forestGlow(){
+  if(mode==='practice'&&spot.id==='tree'&&me.by<sc.hover-10){
+    // a band of light across the trunk, level with the part of the body we are feeling
+    var b=g.createRadialGradient(me.x,me.y,10,me.x,me.y,230);b.addColorStop(0,'rgba(255,246,205,0.55)');b.addColorStop(1,'rgba(255,246,205,0)');
+    g.save();g.translate(me.x,me.y);g.scale(1,0.34);g.translate(-me.x,-me.y);g.fillStyle=b;g.fillRect(me.x-240,me.y-240,480,480);g.restore();
+  }
+}
+
+/* ----- the hilltop ----- */
+function hillY(x){return 668-46*Math.sin(clamp(x/sc.w,0,1)*Math.PI)+6*Math.sin(x/140);}
+function hillBack(x0,x1){
+  var L=life[3],i,x;
+  sky(['#9fcdf0','#cfe8f4','#fdf0c2'],520);
+  var sx=VW*0.24-cam*0.04;
+  var sg=g.createRadialGradient(sx,150,10,sx,150,330);sg.addColorStop(0,'rgba(255,246,205,'+(0.5+0.4*L)+')');sg.addColorStop(1,'rgba(255,246,205,0)');
+  g.fillStyle=sg;g.fillRect(0,0,VW,520);blob(sx,150,58+14*L,58+14*L,'#fff6cf');
+  clouds(6,90,210,0.85);
+  // the sea, a long way down
+  g.fillStyle='#a6d6ec';g.fillRect(0,470,VW,60);
+  g.globalAlpha=0.5;for(i=0;i<12;i++)blob(((i*190+t*4)%(VW+200))-100,482+(i*17)%36,22+(i%3)*10,1.8,'#f4fbff');g.globalAlpha=1;
+  // rolling hills, far to near
+  [[0.25,'#bfe0b6',500,70,520],[0.5,'#a9d6a4',560,54,370]].forEach(function(h){
+    g.save();g.translate(-cam*h[0],0);g.fillStyle=h[1];g.beginPath();g.moveTo(-200,VH);
+    for(x=-200;x<=sc.w+400;x+=40)g.lineTo(x,h[2]-h[3]*Math.sin(x/h[4])-h[3]*0.4*Math.sin(x/(h[4]*0.37)+1));
+    g.lineTo(sc.w+400,VH);g.fill();g.restore();
+  });
+  g.save();g.translate(-cam,0);
+  var gr=g.createLinearGradient(0,600,0,VH);gr.addColorStop(0,'#a8d99c');gr.addColorStop(1,'#7fc48c');
+  g.fillStyle=gr;g.beginPath();g.moveTo(x0,VH);for(x=x0;x<=x1;x+=30)g.lineTo(x,hillY(x));g.lineTo(x1,VH);g.fill();
+  // a path worn over the top
+  g.strokeStyle='rgba(247,230,182,0.75)';g.lineWidth=30;g.lineCap='round';g.beginPath();
+  for(x=0;x<=sc.w;x+=50){var py=hillY(x)+120+16*Math.sin(x/260);if(x===0)g.moveTo(x,py);else g.lineTo(x,py);}
+  g.stroke();
+  // one round tree, leaning a little from the wind
+  var tx=520,ty=hillY(520)+30,sw=Math.sin(t*0.7)*(5+16*heard.wind);
+  blob(tx+6,ty+6,86,14,'rgba(60,90,60,0.18)');
+  g.strokeStyle='#9a7f66';g.lineWidth=26;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx-8,ty-130,tx+24+sw*0.5,ty-230);g.stroke();
+  [[0,-300,120,'#7fc196'],[-80,-250,84,'#8fcea2'],[96,-262,90,'#9bd6a8'],[26,-362,84,'#a9dcb0']].forEach(function(c){blob(tx+26+c[0]+sw,ty+c[1],c[2],c[2]*0.8,c[3]);});
+  // the lookout stone
+  var p=SPOTS[3];
+  blob(p.x+4,p.y+44,150,18,'rgba(60,80,60,0.18)');
+  rocks(p.x,p.y,[[0,14,120,40],[-96,30,50,24],[104,32,46,22],[-10,-14,84,26]],'#b3adc6','#c5c0d6');
+  // wildflowers all over the hill when it wakes
+  for(i=0;i<14;i++){var fx=(i*149+90)%sc.w;if(Math.abs(fx-p.x)<170)continue;flower(fx,hillY(fx)+60+(i*47)%130,['#f39ab0','#fbd66b','#cdb8f2','#f4a05a'][i%4],i,L);}
+  [[800,430,'#fbd66b'],[1500,470,'#f39ab0'],[1350,380,'#cdb8f2']].forEach(function(b,n){flutter(b[0],b[1],b[2],n+3,L);});
+  birds(1300,200,Math.max(L,heard.birds)*0.9);
+  grass(x0,x1,'#78bd8a','#a2d6a0');
+  g.restore();
+}
+function hillGlow(){
+  if(!cloud.on)return;
+  // the thought cloud: it gathers over the light, then drifts off and thins out
+  var k=cloud.k,d=cloud.drift,x=SPOTS[3].x+d*760,y=300-d*70+Math.sin(t*0.8)*6,a=(0.96-d*0.96)*Math.min(1,k*1.6),s=0.35+0.65*k;
+  if(a<0.01)return;g.globalAlpha=a;
+  blob(x,y+26*s,190*s,20*s,'rgba(159,211,236,0.35)');
+  [[0,0,150,58],[-96,14,96,44],[104,12,100,46],[-30,-36,84,50],[52,-30,78,46]].forEach(function(c){blob(x+c[0]*s,y+c[1]*s,c[2]*s,c[3]*s,'#fffdf8');});
+  g.globalAlpha=1;
+}
+
+/* ----- the campfire ----- */
+function fireBack(x0,x1){
+  var L=Math.max(life[4],wish),i,x;
+  sky(['#232850','#4a4580','#a9779a','#f0a98a'],600);
+  // stars: a few at first, many once the wishes have gone up
+  for(i=0;i<90;i++){
+    var sx=(i*197.3)%VW,sy=(i*83.7)%430,need=i/90,a=clamp((0.25+L-need)*3,0,1)*(0.6+0.4*Math.sin(t*1.5+i*2.3));
+    if(a>0.02)blob(sx,sy,i%7?1.6:2.6,i%7?1.6:2.6,'rgba(255,250,225,'+a.toFixed(3)+')');
+  }
+  var mx=VW*0.78-cam*0.03;blob(mx,130,44,44,'#fdf3cf');blob(mx+18,120,40,40,'#343868');
+  // far mountains, then a wall of pines
+  g.save();g.translate(-cam*0.3,0);g.fillStyle='#4a477c';g.beginPath();g.moveTo(-200,620);
+  for(x=-200;x<=sc.w+300;x+=60)g.lineTo(x,470-70*Math.abs(Math.sin(x/310))-30*Math.sin(x/97));
+  g.lineTo(sc.w+300,620);g.fill();g.restore();
+  g.save();g.translate(-cam*0.65,0);g.fillStyle='#2e335c';
+  for(i=-1;i<22;i++){var px=i*118+((i*37)%50),h=210+((i*67)%130);for(var k=0;k<4;k++){var w=(74-k*14),yy=620-h*(0.25+k*0.2);g.beginPath();g.moveTo(px-w,yy+h*0.22);g.lineTo(px,yy-h*0.2);g.lineTo(px+w,yy+h*0.22);g.fill();}g.fillRect(px-7,560,14,70);}
+  g.restore();
+  g.save();g.translate(-cam,0);
+  var gr=g.createLinearGradient(0,600,0,VH);gr.addColorStop(0,'#4b5a6e');gr.addColorStop(1,'#34405a');
+  g.fillStyle=gr;g.beginPath();g.moveTo(x0,VH);for(x=x0;x<=x1;x+=40)g.lineTo(x,612+8*Math.sin(x/210));g.lineTo(x1,VH);g.fill();
+  // a tent, and two logs to sit on
+  g.fillStyle='#e8b58c';g.beginPath();g.moveTo(560,720);g.lineTo(720,520);g.lineTo(880,720);g.fill();
+  g.fillStyle='#c98f70';g.beginPath();g.moveTo(690,720);g.lineTo(720,560);g.lineTo(750,720);g.fill();
+  g.strokeStyle='#8d745e';g.lineWidth=40;g.lineCap='round';
+  g.beginPath();g.moveTo(1370,800);g.lineTo(1560,772);g.stroke();g.beginPath();g.moveTo(760,812);g.lineTo(930,840);g.stroke();
+  blob(1560,772,13,20,'#c9ae8e');blob(760,812,13,20,'#c9ae8e');
+  // the fire ring and its logs
+  var p=SPOTS[4];
+  blob(p.x,p.y+18,150,40,'#2b3349');
+  rocks(p.x,p.y,[[-130,14,30,18],[-84,40,30,17],[-26,52,30,16],[34,52,30,16],[90,40,30,17],[132,14,30,18],[-112,-12,24,13],[112,-12,24,13]],'#8f8aa6','#a39ebb');
+  g.strokeStyle='#6e5a48';g.lineWidth=24;g.beginPath();g.moveTo(p.x-70,p.y+22);g.lineTo(p.x+60,p.y-6);g.stroke();g.beginPath();g.moveTo(p.x+72,p.y+22);g.lineTo(p.x-58,p.y-6);g.stroke();
+  grass(x0,x1,'#4f7a72','#5f8f80');
+  g.restore();
+}
+function fireGlow(){
+  var p=SPOTS[4],L=Math.max(life[4],wish),i,bx=p.x,by=p.y+4;
+  // embers, even when the fire is asleep
+  for(i=0;i<5;i++)blob(bx-40+i*20,by+6+(i%2)*6,7,4,'rgba(240,120,70,'+(0.35+0.25*Math.sin(t*2+i*1.7))+')');
+  if(L<0.02)return;
+  var R=520*L,wg=g.createRadialGradient(bx,by,10,bx,by,R);wg.addColorStop(0,'rgba(255,170,90,'+(0.38*L)+')');wg.addColorStop(1,'rgba(255,170,90,0)');
+  g.fillStyle=wg;g.fillRect(bx-R,by-R,R*2,R*2);
+  [['#f2854a',1,62],['#fbb24d',0.72,44],['#fff0b4',0.42,26]].forEach(function(f,n){
+    var h=(60+150*L)*f[1]*(0.9+0.1*Math.sin(t*7+n*2)),w=f[2]*(0.6+0.5*L),lean=Math.sin(t*3.1+n)*10*f[1];
+    g.fillStyle=f[0];g.beginPath();g.moveTo(bx-w,by);
+    g.bezierCurveTo(bx-w*1.1,by-h*0.45,bx-w*0.2+lean,by-h*0.6,bx+lean,by-h);
+    g.bezierCurveTo(bx+w*0.3+lean,by-h*0.6,bx+w*1.1,by-h*0.45,bx+w,by);
+    g.quadraticCurveTo(bx,by+16,bx-w,by);g.fill();
+  });
+  // sparks that climb and turn into stars
+  for(i=0;i<14;i++){var k=((t*0.16+i/14)%1),sxx=bx+Math.sin(i*7.3+k*5)*70*k,syy=by-60-k*560;blob(sxx,syy,2.8*(1-k*0.5),2.8*(1-k*0.5),'rgba(255,220,150,'+((1-k)*L).toFixed(3)+')');}
+  [[760,560],[1480,520],[980,470],[1350,610],[620,640]].forEach(function(f,n){flutter(f[0],f[1],null,n,life[4]);});
+}
+
+/* ----- things drawn on top, in every place ----- */
 function marker(s){
   var done=woke[SPOTS.indexOf(s)],y=s.y-44,k=(ring*0.5)%1;
   g.strokeStyle='rgba(255,246,205,'+((1-k)*0.95)+')';g.lineWidth=6;g.beginPath();g.ellipse(s.x,s.y,150+k*90,50+k*30,0,0,7);g.stroke();
   var gl=g.createRadialGradient(s.x,y-20,4,s.x,y-20,120);gl.addColorStop(0,'rgba(255,246,205,'+(done?0.25:0.6)+')');gl.addColorStop(1,'rgba(255,246,205,0)');
   g.fillStyle=gl;g.fillRect(s.x-130,y-150,260,260);
   if(near===s)return;                                   // the words at the top say it now, and the label would hide the light
-  g.font='800 30px Figtree, Helvetica, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';
-  var w=g.measureText(s.name).width+44,ly=s.y-150+Math.sin(t*1.4+s.x)*5;
-  g.fillStyle='rgba(255,253,248,0.92)';g.beginPath();g.roundRect?g.roundRect(s.x-w/2,ly-25,w,50,25):g.rect(s.x-w/2,ly-25,w,50);g.fill();
-  g.fillStyle='#1d2433';g.fillText(s.name,s.x,ly+1);
+  pill(s.name,s.x,s.y-150+Math.sin(t*1.4+s.x)*5);
 }
 
 function practiceGlow(){
@@ -463,7 +750,7 @@ function practiceGlow(){
     var r=70+breath*150;
     g.strokeStyle='rgba(255,246,205,0.9)';g.lineWidth=7;g.beginPath();g.arc(me.x,me.y,r,0,7);g.stroke();
     g.strokeStyle='rgba(255,246,205,0.35)';g.lineWidth=22;g.beginPath();g.arc(me.x,me.y,r,0,7);g.stroke();
-  }else{
+  }else if(spot.id==='shell'){
     // slow circles of sound leaving the shell
     for(var i=0;i<4;i++){var k=((ring*0.12+i/4)%1);g.strokeStyle='rgba(255,246,205,'+((1-k)*0.55)+')';g.lineWidth=5;g.beginPath();g.ellipse(spot.x,spot.y-10,60+k*520,24+k*200,0,0,7);g.stroke();}
   }
@@ -471,8 +758,8 @@ function practiceGlow(){
 
 function light(){
   me.trail.forEach(function(p){blob(p.x,p.y,p.r,p.r,'rgba(255,240,170,'+(p.a*0.8)+')');});
-  var big=1+breath*0.35,R=120*big;
-  blob(me.x,me.y+150-(me.y-650),38,9,'rgba(60,50,70,0.13)');
+  var big=1+breath*0.35,R=120*big,up=clamp((sc.hover-me.by)/200,0,1);
+  blob(me.x,sc.hover+150,38,9,'rgba(60,50,70,'+(0.13*(1-up))+')');
   var gl=g.createRadialGradient(me.x,me.y,6,me.x,me.y,R);
   gl.addColorStop(0,'rgba(255,244,190,0.95)');gl.addColorStop(0.35,'rgba(255,236,160,0.45)');gl.addColorStop(1,'rgba(255,236,160,0)');
   g.fillStyle=gl;g.fillRect(me.x-R,me.y-R,R*2,R*2);
@@ -495,13 +782,13 @@ function light(){
 
 function frame(now){
   var dt=Math.min(0.05,(now-last)/1000||0);last=now;
-  if(mode!=='title')update(dt);else{t+=dt;cam+=(Math.max(0,Math.min(200,WW-VW))-cam)*0.02;}
+  if(mode!=='title')update(dt);else{t+=dt;cam+=(Math.max(0,Math.min(200,sc.w-VW))-cam)*0.02;}
   draw();
   requestAnimationFrame(frame);
 }
 
 /* ---------- buttons, keys and taps ---------- */
-function tryBegin(){if(mode==='walk'&&near)begin(near);}
+function tryBegin(){if(mode==='walk'&&near&&!going)begin(near);}
 addEventListener('keydown',function(e){
   if(e.key===' '||e.key==='Enter'){if(mode==='walk'&&near&&e.target.tagName!=='BUTTON'){e.preventDefault();tryBegin();}return;}
   if(e.key==='Escape'&&mode==='practice'){stop();return;}
@@ -510,17 +797,18 @@ addEventListener('keydown',function(e){
 });
 addEventListener('keyup',function(e){keys[e.key.length===1?e.key.toLowerCase():e.key]=false;});
 cv.addEventListener('pointerdown',function(e){
-  if(mode!=='walk')return;
+  if(mode!=='walk'||going)return;
   var wx=cam+e.clientX/innerWidth*VW,wy=e.clientY/innerHeight*VH;
-  var hit=null;SPOTS.forEach(function(s){if(Math.abs(wx-s.x)<190&&wy>s.y-220&&wy<s.y+90)hit=s;});
+  var hit=null;SPOTS.forEach(function(s){if(s.scene===cur&&Math.abs(wx-s.x)<190&&wy>s.y-260&&wy<s.y+90)hit=s;});
   if(hit&&near===hit){tryBegin();return;}
-  me.tx=clamp(hit?hit.x:wx,120,WW-160);
+  me.tx=hit?hit.x:wx;
 });
 function stop(){if(mode==='practice'){dim=0;finish();}}
 document.getElementById('bStop').onclick=stop;
-[].forEach.call(document.querySelectorAll('#hud button'),function(b){b.addEventListener('click',function(){b.blur();});});   // so the space bar goes back to the game
+[].forEach.call(document.querySelectorAll('#hud button, #places button'),function(b){b.addEventListener('click',function(){b.blur();});});   // so the space bar goes back to the game
+[].forEach.call(document.querySelectorAll('#places button'),function(b,n){b.addEventListener('click',function(){go(n,'left');});});
 document.getElementById('bBegin').onclick=function(){
-  document.getElementById('title').hidden=true;document.getElementById('hud').hidden=false;
+  document.getElementById('title').hidden=true;document.getElementById('hud').hidden=false;document.getElementById('places').hidden=false;
   startSound();mode='walk';t=0;
 };
 document.getElementById('bSound').onclick=function(){
@@ -531,12 +819,12 @@ document.getElementById('bFull').onclick=function(){
   try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}catch(e){}
 };
 document.getElementById('bStay').onclick=function(){document.getElementById('done').hidden=true;mode='walk';};
-document.getElementById('bAgain').onclick=function(){document.getElementById('done').hidden=true;woke=[false,false];toldDone=false;me.tx=330;mode='walk';keep();};
+document.getElementById('bAgain').onclick=function(){document.getElementById('done').hidden=true;woke=woke.map(function(){return false;});toldDone=false;mode='walk';keep();go(0,'left');if(cur===0)me.tx=330;};
 
 /* If the page is refreshed under us, remember which spots were awake. */
 function keep(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return {woke:woke};});}catch(e){}}
 function boot(d){
-  if(d&&d.woke&&d.woke.length===2){woke=[!!d.woke[0],!!d.woke[1]];life=[woke[0]?1:0,woke[1]?1:0];toldDone=woke[0]&&woke[1];}
+  if(d&&d.woke&&d.woke.length){woke=woke.map(function(w,i){return !!d.woke[i];});life=woke.map(function(w){return w?1:0;});toldDone=woke.every(Boolean);}
   keep();requestAnimationFrame(frame);
 }
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot(window.claude&&window.claude.hot&&window.claude.hot.data);
