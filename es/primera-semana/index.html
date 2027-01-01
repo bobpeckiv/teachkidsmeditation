@@ -171,6 +171,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .steps .tip{color:var(--ink-soft)}
 @media(min-width:861px){.short.three{grid-template-columns:repeat(3,1fr)}}
 </style>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 
@@ -180,17 +181,34 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fbe9a6"/><circle cx="32" cy="32" r="21" fill="#b8e4cc"/><circle cx="32" cy="32" r="12" fill="#9fd3ec"/><circle cx="32" cy="32" r="4" fill="#1d2433"/></svg>
       <span>teach kids <b>meditation</b></span>
     </a>
-    <ul>
-      <li><a href="/app/es/">App de práctica</a></li>
-      <li><a href="/es/#programs">Programas</a></li>
-      <li><a href="/es/ciencia/" aria-current="page" style="color:var(--ink)">La ciencia</a></li>
-      <li><a href="/es/calmcorner/">Rincón de la Calma</a></li>
+    <ul class="aud">
+      <li><button class="mbtn" type="button" aria-expanded="false" aria-controls="m0">Docentes</button>
+        <div class="panel" id="m0"><div class="cols" style="--n:4">
+          <div class="col" style="--c:var(--mint)"><b>Kínder a 2.º</b><small>Dibujos, movimiento y juego</small><a href="/es/diapositivas/">Diapositivas: ¿cómo te sientes?</a><a href="/es/primera-semana/">Primera semana con calma</a></div>
+          <div class="col" style="--c:var(--sky)"><b>3.º a 5.º grado</b><small>Prácticas cortas para aprender</small><a href="/es/5-4-3-2-1-para-ninos/">5-4-3-2-1 para imprimir</a><a href="https://teachkidsmeditation.gumroad.com/l/tarjetas-rincon-de-la-calma">24 tarjetas de calma <i>· $4</i></a></div>
+          <div class="col" style="--c:var(--lilac)"><b>6.º a 8.º grado</b><small>Sencillo, para los más grandes</small><a href="https://teachkidsmeditation.gumroad.com/l/inhala-exhala">Póster: Inhala. Exhala. <i>· $3</i></a><a href="https://teachkidsmeditation.gumroad.com/l/una-cosa-a-la-vez">Póster: Una cosa a la vez <i>· $3</i></a></div>
+          <div class="col" style="--c:var(--peach)"><b>Todos los grados</b><small>Empieza por aquí</small><a href="/es/calmcorner/">Arma un rincón de la calma</a><a href="/es/ciencia/">Lo que dice la ciencia</a><a href="/educators/">Curso para docentes <i>· $49, en inglés</i></a></div>
+        </div></div></li>
+      <li><button class="mbtn" type="button" aria-expanded="false" aria-controls="m1">Consejeros</button>
+        <div class="panel" id="m1"><div class="cols" style="--n:3">
+          <div class="col" style="--c:var(--mint)"><b>Para tu puerta</b><small>Que los niños te encuentren</small><a href="/counselors/">Póster Need to Talk? <i>· en inglés</i></a><a href="/counselor-week/">Semana de la consejería <i>· en inglés</i></a></div>
+          <div class="col" style="--c:var(--sky)"><b>Para grupos pequeños</b><small>Listo para usar</small><a href="/es/diapositivas/">Diapositivas: ¿cómo te sientes?</a><a href="https://teachkidsmeditation.gumroad.com/l/termometro-de-emociones">¿Qué tan grande es la emoción? <i>· $3</i></a></div>
+          <div class="col" style="--c:var(--lilac)"><b>Para un solo niño</b><small>Cuando está en tu oficina</small><a href="/es/calmcorner/">Arma un rincón de la calma</a><a href="/es/tdah-autismo/">TDAH y autismo</a><a href="/es/5-4-3-2-1-para-ninos/">5-4-3-2-1 para la preocupación</a></div>
+        </div></div></li>
+      <li><button class="mbtn" type="button" aria-expanded="false" aria-controls="m2">Familias</button>
+        <div class="panel" id="m2"><div class="cols" style="--n:3">
+          <div class="col" style="--c:var(--peach)"><b>Ahora mismo</b><small>En medio de un momento difícil</small><a href="/es/ahora-mismo/">¿Qué le digo?</a><a href="/app/es/">Respiren juntos en la app</a></div>
+          <div class="col" style="--c:var(--lilac)"><b>A la hora de dormir</b><small>Cuando no logra calmarse</small><a href="https://teachkidsmeditation.gumroad.com/l/recorrido-del-cuerpo-para-dormir">Recorrido del cuerpo para dormir <i>· $4</i></a></div>
+          <div class="col" style="--c:var(--mint)"><b>Cada día en casa</b><small>Pequeños hábitos que ayudan</small><a href="/es/#gift">Folleto gratis Respira Cinco</a><a href="/es/tdah-autismo/">TDAH y autismo</a><a href="/parents/">Curso para familias <i>· desde $19, en inglés</i></a></div>
+        </div></div></li>
+      <li><a href="/free/#spanish">Gratis</a></li>
       <li><a href="/es/tienda/">Tienda</a></li>
       <li><a class="langtg" href="/first-week-back/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a></li>
     </ul>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<script src="/menu.js"></script>
 <script>
 (function(){var n=document.querySelector('nav'),b=n.querySelector('.menu-btn');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');});
