@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App gratis de respiración para niños, con temporizador | Teach Kids Meditation</title>
-<meta name="description" content="Una app gratuita para practicar con niños: respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Sin registro, sin anuncios, funciona en cualquier navegador.">
+<meta name="description" content="Una app gratuita para niños: respiraciones con dibujos, sonidos de lluvia, mar y pájaros de 1 a 30 minutos, y un temporizador tranquilo. Sin registro, sin anuncios, funciona en cualquier navegador.">
 <meta property="og:title" content="Práctica — Teach Kids Meditation">
-<meta property="og:description" content="Respiraciones que se ven y se escuchan, los cinco sentidos y un temporizador tranquilo. Gratis, sin registro.">
+<meta property="og:description" content="Respiraciones que se ven, sonidos tranquilos con tiempo y un temporizador. Gratis, sin registro.">
 <meta property="og:url" content="https://teachkidsmeditation.com/app/es/">
 <meta property="og:image" content="https://teachkidsmeditation.com/img/share/es.jpg">
 <meta property="og:image:width" content="1200">
@@ -47,14 +47,34 @@ main{max-width:1040px;margin:0 auto;padding:10px 22px 60px}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weight:800;margin-top:10px}
 .lede{font-family:var(--body);font-size:clamp(18px,2.4vw,21px);color:var(--soft);max-width:620px;margin-top:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:34px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;border-radius:26px;padding:22px 22px 20px;min-height:176px;transition:transform .18s}
+/* the title, over a morning landscape */
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:38px 40px 34px;background:var(--butter)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}.hero>*{position:relative}.hero>svg{position:absolute}
+.hero .eyebrow,.hero .lede{color:#39425a}.hero .lede{max-width:520px}.hero .jump{margin-top:12px}
+.ways{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.ways a{display:flex;align-items:center;gap:12px;height:100%;background:rgba(255,253,248,.94);border-radius:20px;padding:10px 14px 10px 10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.15;transition:transform .18s}
+.ways a:hover{transform:translateY(-2px)}
+.ways i{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;display:block}.ways svg{display:block;width:100%;height:100%}
+.ways span{display:block;font-weight:600;font-size:13.5px;letter-spacing:0;color:var(--soft);margin-top:2px}
+.part{margin-top:46px;scroll-margin-top:16px}
+.part h2.ph{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.part>p{font-family:var(--body);font-size:17.5px;color:var(--soft);margin-top:6px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.grid.five{grid-template-columns:repeat(5,1fr)}.grid.two{grid-template-columns:1fr 1fr}
+.tile{display:flex;flex-direction:column;text-align:left;border-radius:26px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .18s}
 .tile:hover{transform:translateY(-3px)}
-.tile .mark{width:54px;height:54px;border-radius:50%;background:var(--paper);display:grid;place-items:center;margin-bottom:8px}
-.tile .mark svg{width:30px;height:30px}
-.tile h2{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.tile p{font-family:var(--body);font-size:15.5px;line-height:1.4}
-.tile .len{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.tile .pic{display:block;flex:none;width:100%;aspect-ratio:8/5;overflow:hidden}
+.tile .pic svg{display:block;width:100%;height:100%}.tile .pic.obj{padding:16px 0 4px}
+.tile .txt{display:flex;flex-direction:column;flex:1;gap:5px;padding:14px 18px 18px}
+.tile h3{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.tile p{font-family:var(--body);font-size:15px;line-height:1.38}
+.tile .len{margin-top:auto;padding-top:7px;font-size:13.5px;font-weight:700}
+.grid.five .tile,.grid.two .tile{background:var(--wash)}
+.five .txt{padding:13px 15px 16px}.five .tile h3{font-size:18.5px}.five .tile p{font-size:14.5px}
+.tile.big{grid-column:span 2;flex-direction:row;align-items:stretch}.tile.big .pic{width:46%;aspect-ratio:auto;min-height:150px;position:relative}.tile.big .pic svg{position:absolute;inset:0}.tile.big .pic.obj svg{inset:8%;width:84%;height:84%}
+.tile.big .txt{justify-content:center;padding:20px 22px}.tile.big .len{margin-top:0}.tile.big h3{font-size:25px}.two .tile.big{grid-column:auto}
+@media(max-width:900px){.grid{gap:12px}.grid.five{grid-template-columns:repeat(4,1fr)}.five .tile:first-child{grid-column:1/-1;flex-direction:row}.five .tile:first-child .pic{width:46%;min-height:140px;position:relative;aspect-ratio:auto}.five .tile:first-child .pic svg{position:absolute;inset:0}.five .tile:first-child .pic.obj svg{inset:8%;width:84%;height:84%}.five .tile:first-child .txt{justify-content:center}.five .tile:first-child .len{margin-top:0}.ways{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid,.grid.five{grid-template-columns:1fr 1fr;gap:12px}.grid.two{grid-template-columns:1fr}.grid .big{grid-column:1/-1}.hero{padding:26px 20px 20px;border-radius:26px;margin:0 -8px}.hero h1{font-size:38px}.hero .lede{font-size:17px;line-height:1.42;margin-top:12px}.ways{gap:8px;margin-top:20px}.ways a{padding:8px;gap:9px;font-size:16px;border-radius:17px}.ways i{width:42px;height:42px;border-radius:11px}.ways span{font-size:12.5px}.part{margin-top:36px}.tile{border-radius:22px}.tile .txt{padding:12px 14px 15px}.tile h3{font-size:18px}.tile p,.five .tile p{font-size:14.5px}.tile.big .txt{padding:16px}.tile.big h3{font-size:21px}}
 .pass{margin-top:34px}
 .note{margin-top:34px;font-size:14.5px;color:var(--soft);max-width:640px}
 .note a{color:var(--ink)}
@@ -124,7 +144,37 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
 @media(max-height:430px){#player.run #soundrow{display:none}.phase{font-size:28px}}
 @supports(container-type:size){.stage{container-type:size}.viz{--t:190px;--k:1;--w:clamp(70px,(100cqh - var(--t))/var(--k),min(68vw,420px))}.viz.wide{--k:1.2}
 @media(max-height:700px){.viz{--t:140px}}@media(max-height:620px){.viz{--t:78px}}}
-@media (prefers-reduced-motion:reduce){.tile{transition:none}.step{transition:none}}
+@media (prefers-reduced-motion:reduce){.tile,.ways a{transition:none}.step{transition:none}}
+/* the practice's own picture breathes inside the circle */
+.rings svg{inset:15%!important;width:70%!important;height:70%!important}
+/* a sound fills the screen with its weather */
+#player .bg svg{display:block;width:100%;height:100%}
+#player.listen .bg{opacity:1}
+#player.listen .phase{font-size:clamp(46px,11vw,92px)}
+#player.listen .stage{justify-content:flex-start;padding-top:10px}#player.listen #kinds{flex-basis:auto}
+@media(max-width:520px){#lens .chip{padding:10px 7px}}
+#player.listen .words{gap:0;background:rgba(255,253,248,.82);border-radius:34px;padding:22px 34px 20px}
+#player.listen .hint{min-height:0;color:#39425a;margin:8px auto 0}#player.listen .count:empty{display:none}
+#player.listen .ptitle{background:rgba(255,253,248,.85);border-radius:999px;padding:6px 16px}
+#player.listen .setlabel{color:var(--ink);background:rgba(255,253,248,.85);border-radius:999px;padding:5px 11px}
+#player.listen #kinds .chip{background:rgba(255,253,248,.85);border-color:transparent}#player.listen #kinds .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#player.listen .bar{background:rgba(255,253,248,.7)}
+.words{display:flex;flex-direction:column;align-items:center;gap:inherit;max-width:100%}
+@media (prefers-reduced-motion:no-preference){
+.live .drop{animation:drop 2s linear infinite}.live .ring{animation:ring 3.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.live .sway{animation:sway 13s linear infinite}.live .sway.back{animation-duration:19s;animation-direction:reverse}
+.live .bend{animation:bend 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.live .gust{stroke-dasharray:600;animation:gust 7s ease-in-out infinite}
+.live .hop{animation:hop 6s ease-in-out infinite}.live .hum{animation:hum 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#player.still .bg *{animation-play-state:paused}
+}
+@keyframes drop{from{transform:translateY(calc(var(--go)*-.45));opacity:0}15%{opacity:1}80%{opacity:1}to{transform:translateY(calc(var(--go)*.55));opacity:0}}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+@keyframes sway{to{transform:translateX(var(--len))}}
+@keyframes bend{from{transform:rotate(-2deg)}to{transform:rotate(3.5deg)}}
+@keyframes gust{0%{stroke-dashoffset:600}55%,70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hop{0%,38%,46%,100%{transform:none}42%{transform:translateY(-5px)}}
+@keyframes hum{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
 .langtg{display:inline-flex!important;align-items:center;border:1.5px solid var(--hair,#e7e2d6);border-radius:999px;padding:2px;gap:2px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none!important;line-height:1;vertical-align:middle}.langtg b,.langtg i{font-style:normal;padding:5px 9px;border-radius:999px}.langtg b{background:var(--ink,#1d2433);color:var(--paper,#fffdf8)}.langtg i{color:var(--ink-soft,#4a5468)}.langtg:hover i{color:var(--ink,#1d2433)}
 </style>
 </head>
@@ -138,12 +188,18 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <nav><a class="langtg" href="/app/" lang="en" hreflang="en" aria-label="View this page in English"><i>EN</i><b>ES</b></a><a href="/">Inicio</a></nav>
 </header>
 <main>
-  <div class="eyebrow">Práctica</div>
-  <h1>Elige una.<br>Pruébala un minuto.</h1>
-  <p class="lede">Respiraciones que se ven y se escuchan, un ejercicio de los cinco sentidos y un temporizador con campana. Toca empezar y sigue el ritmo, a solas o con toda la clase.</p>
-  <p class="jump" id="jump" hidden><a href="#get">Ponla en tu teléfono</a></p>
-  <p class="ready" id="ready" role="status" hidden></p>
-  <div class="grid" id="grid"></div>
+  <div class="hero" id="hero">
+    <div class="eyebrow">App de práctica gratis</div>
+    <h1>Elige una.<br>Pruébala un minuto.</h1>
+    <p class="lede">Respira siguiendo el dibujo, pon un sonido tranquilo o usa un temporizador. A solas o con toda la clase.</p>
+    <p class="jump" id="jump" hidden><a href="#get">Ponla en tu teléfono</a></p>
+    <p class="ready" id="ready" role="status" hidden></p>
+    <ul class="ways" id="ways"></ul>
+  </div>
+  <section class="part" id="to-breathe"><h2 class="ph">Respira</h2><p>Sigue el dibujo mientras crece y se hace pequeño. Hay siete maneras, para que cada quien encuentre su favorita.</p><div class="grid" id="g-breathe"></div></section>
+  <section class="part" id="to-listen"><h2 class="ph">Escucha</h2><p>Elige un sonido y cuánto tiempo quieres que suene. Una campana suave suena al empezar y al terminar.</p><div class="grid five" id="g-listen"></div></section>
+  <section class="part" id="to-time"><h2 class="ph">Pon un temporizador</h2><p>Los niños ven cuánto tiempo queda. Los temporizadores del clima se abren en su propia página, en inglés.</p><div class="grid five" id="g-time"></div></section>
+  <section class="part" id="to-look"><h2 class="ph">Mira a tu alrededor</h2><p>Vuelve al momento presente, o vayan juntos a un lugar tranquilo.</p><div class="grid two" id="g-look"></div></section>
   <section class="get" id="get" hidden>
     <img src="/app/icons/icon-192.png" alt="" width="72" height="72">
     <div><h2>Ponla en tu teléfono</h2><p>Tiene su propio ícono, se abre en pantalla completa y funciona sin wifi. Es gratis y no necesitas ninguna tienda de apps.</p></div>
@@ -173,9 +229,11 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   <div class="stage">
     <div class="viz" id="viz"></div>
     <div class="steps" id="steps" hidden></div>
-    <div class="phase" id="phase" aria-live="polite"></div>
-    <div class="hint" id="hint"></div>
-    <div class="count" id="count"></div>
+    <div class="words">
+      <div class="phase" id="phase" aria-live="polite"></div>
+      <div class="hint" id="hint"></div>
+      <div class="count" id="count"></div>
+    </div>
   </div>
   <div class="pbot">
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -193,6 +251,7 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1;letter-spacing:-.04em;font-weigh
   </div>
 </section>
 
+<script src="/app/art.js"></script>
 <script>
 (function(){
 'use strict';
@@ -218,12 +277,19 @@ var EX=[
   phases:[['in',4,'Inhala','Lento y profundo, como un oso que se acomoda.'],['hold',2,'Descansa','Solo un momento.'],['out',8,'Exhala','Largo y pesado. Deja que tu cuerpo se hunda.']]},
  {id:'ground',name:'5-4-3-2-1',tile:'sky',rings:['sky','mint','butter'],blurb:'Usa tus sentidos para volver al momento presente.',len:'Unos 2 minutos',kind:'steps',
   steps:[[5,'cosas que puedes ver','Mira a tu alrededor despacio. Nombra cada una.','butter'],[4,'cosas que puedes tocar','Tu manga, el piso, la silla.','peach'],[3,'cosas que puedes oír','Primero los sonidos cercanos, luego los lejanos.','mint'],[2,'cosas que puedes oler','O dos olores que te gusta recordar.','sky'],[1,'respiración lenta','Inhala por la nariz. Exhala despacio.','lilac']]},
- {id:'quiet',name:'Temporizador tranquilo',tile:'mint',rings:['mint','butter','sky'],blurb:'Una campana para empezar y otra para terminar. Entre las dos: siéntate, descansa o lee.',len:'De 1 a 10 minutos',kind:'timer',lens:[1,3,5,10]}
+ {id:'quiet',name:'Temporizador tranquilo',tile:'mint',rings:['mint','butter','sky'],blurb:'Una campana para empezar y otra para terminar. Entre las dos: siéntate, descansa o lee.',len:'De 1 a 20 minutos',kind:'timer',lens:[1,3,5,10,15,20],sound:'off'}
 ];
+// The sounds, each played on its own for as long as you like. Their pictures are in art.js.
+var LISTEN=[["rain", "Lluvia", "En la ventana, desde el techo o en los charcos."], ["ocean", "Mar", "Playa de noche, burbujas o piedritas."], ["wind", "Viento", "Entre los árboles o el pasto alto."], ["birds", "Pájaros", "Pájaros de la mañana, sin prisa."], ["tone", "Tonos suaves", "Un sonido continuo: cálido, grave o agudo."]];
+LISTEN.forEach(function(l){EX.push({id:l[0],name:l[1],blurb:l[2],len:"De 1 a 30 minutos",kind:'listen',sound:l[0],lens:[1,3,5,10,20,30],rings:['sky','mint','butter']});});
+// Tiles that open another page: section, address, picture, name, words, length.
+var LINKS=[["time", "/timers/#1", "clearing", "Lluvia que se despeja", "Respira con la nube hasta que el cielo esté azul.", "De 1 a 5 minutos · en inglés"], ["time", "/timers/#cleanup-5", "leaves", "Viento, para recoger", "Las hojas se van volando mientras pasa el tiempo.", "De 2 a 10 minutos · en inglés"], ["time", "/timers/#reading-10", "snow", "Nieve, para leer", "Un muñeco de nieve crece poco a poco.", "De 2 a 20 minutos · en inglés"], ["time", "/timers/#test-10", "fog", "Niebla, para exámenes", "La niebla se levanta poco a poco, sin sonido.", "De 2 a 20 minutos · en inglés"], ["look", "/calm-island/", "island", "Calm Island", "Un juego tranquilo para jugar juntos en la pantalla grande.", "Abre el juego · en inglés"]];
+var WAYS=[["to-breathe", "balloon", "butter", "Respira", "7 ejercicios"], ["to-listen", "@ocean", "", "Escucha", "5 tipos de sonido"], ["to-time", "quiet", "mint", "Temporizador", "De 1 a 20 minutos"], ["to-look", "ground", "lilac", "Mira", "Sentidos y un juego"]];
 
 /* ---------- audio: rain, ocean and wind are recordings in /app/sounds/; bells and tones are synthesized ---------- */
-var ac=null,master=null,bed=null,bedGain=null,muted=false,sound='rain';
+var ac=null,master=null,bed=null,bedGain=null,muted=false,sound='rain',pref,prefMuted;
 try{sound=localStorage.getItem('tkm-sound')||'rain';muted=localStorage.getItem('tkm-muted')==='1';}catch(e){}
+pref=sound;prefMuted=muted; // what this person likes under the breathing; a sound or the quiet timer sets its own
 function audio(){
   if(ac){if(ac.state!=='running')ac.resume().catch(function(){});return ac;} // iPhones stop the sound when you leave the app
   var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
@@ -277,7 +343,7 @@ function synthBed(){
     var lfo=ac.createOscillator();lfo.frequency.value=0.085;var lg=ac.createGain();lg.gain.value=0.42;lfo.connect(lg);lg.connect(wg.gain);
     var lf2=ac.createOscillator();lf2.frequency.value=0.085;var lg2=ac.createGain();lg2.gain.value=420;lf2.connect(lg2);lg2.connect(lp2.frequency);
     o.connect(lp2);lp2.connect(wg);wg.connect(g);o.start();lfo.start();lf2.start();nodes.push(lp2,wg,lfo,lg,lf2,lg2);target=0.5;
-  }else if(sound==='wind'){
+  }else if(sound==='wind'||sound==='birds'){
     var p=src('pink'),bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=0.7;
     var l=ac.createOscillator();l.frequency.value=0.06;var lgg=ac.createGain();lgg.gain.value=220;l.connect(lgg);lgg.connect(bp.frequency);
     var wg2=ac.createGain();wg2.gain.value=0.7;var l2=ac.createOscillator();l2.frequency.value=0.11;var lg3=ac.createGain();lg3.gain.value=0.25;l2.connect(lg3);lg3.connect(wg2.gain);
@@ -311,36 +377,46 @@ function endCue(){if(!cue)return;try{var t=ac.currentTime;cue.g.gain.cancelSched
 
 /* ---------- ui ---------- */
 var $=function(id){return document.getElementById(id);};
-var grid=$('grid'),player=$('player'),viz=$('viz'),stepsEl=$('steps'),phaseEl=$('phase'),hintEl=$('hint'),countEl=$('count'),bar=$('bar'),go=$('go'),nextB=$('next'),againB=$('again');
-var MARK='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="%1"/><circle cx="32" cy="32" r="20" fill="%2"/><circle cx="32" cy="32" r="10" fill="%3"/><circle cx="32" cy="32" r="3.5" fill="#1d2433"/></svg>';
+var player=$('player'),viz=$('viz'),stepsEl=$('steps'),phaseEl=$('phase'),hintEl=$('hint'),countEl=$('count'),bar=$('bar'),go=$('go'),nextB=$('next'),againB=$('again');
+var A=window.tkmArt||{scene:function(){return '';},thing:function(){return '';},has:function(){return false;}}; // without the pictures, the words still work
+function tile(where,el,art,bg,big,t){
+  el.className='tile'+(big?' big':'');if(bg)el.style.background=bg;
+  el.innerHTML='<span class="pic'+(A.has(art)?' obj"'+(bg?'':' style="background:'+C.mint+'"'):'"')+'>'+(A.has(art)?A.thing(art):A.scene(art,320,200))+'</span><span class="txt"><h3>'+t[0]+'</h3><p>'+t[1]+'</p><span class="len">'+t[2]+'</span></span>';
+  $(where).appendChild(el);
+}
 EX.forEach(function(x){
-  var b=document.createElement('button');b.className='tile';b.style.background=C[x.tile];
-  b.innerHTML='<span class="mark">'+MARK.replace('%1',C[x.rings[0]]).replace('%2',C[x.rings[1]]).replace('%3',C[x.rings[2]])+'</span><h2>'+x.name+'</h2><p>'+x.blurb+'</p><span class="len">'+x.len+'</span>';
-  b.addEventListener('click',function(){open(x);});grid.appendChild(b);
+  var b=document.createElement('button');b.type='button';b.addEventListener('click',function(){open(x);});
+  var where=x.kind==='listen'?'g-listen':x.kind==='timer'?'g-time':x.kind==='steps'?'g-look':'g-breathe';
+  tile(where,b,x.id,where==='g-breathe'||x.kind==='steps'?C[x.tile]:'',x.id==='balloon'||x.kind==='steps',[x.name,x.blurb,x.len]);
 });
+LINKS.forEach(function(l){var a=document.createElement('a');a.href=l[1];tile('g-'+l[0],a,l[2],'',l[0]==='look',[l[3],l[4],l[5]]);});
+WAYS.forEach(function(w){var li=document.createElement('li');li.innerHTML='<a href="#'+w[0]+'"><i style="background:'+(C[w[2]]||'none')+'">'+(w[1][0]==='@'?A.scene(w[1].slice(1),100,100):A.thing(w[1]))+'</i><b>'+w[3]+'<span>'+w[4]+'</span></b></a>';$('ways').appendChild(li);});
+(function(){var h=$('hero');h.insertAdjacentHTML('afterbegin',A.scene('dawn',h.offsetWidth||1000,h.offsetHeight||420));})();
 
 var cur=null,state='idle',mins=1,raf=0,t0=0,paused=0,pauseAt=0,lastPhase=-1,lastRound=-1,stepI=0,wake=null,lastFocus=null;
 var SOUNDS=[['rain','Lluvia'],['ocean','Mar'],['wind','Viento'],['tone','Tono suave'],['off','Solo campanas']];
 var KINDS={rain:[['window','Ventana'],['drops','Gotas'],['puddles','Charcos']],ocean:[['night','De noche'],['bubbles','Burbujas'],['pebbles','Piedritas']],
-  wind:[['garden','Jardín'],['field','Campo abierto'],['grass','Pasto alto']],tone:[['warm','Cálido'],['low','Grave'],['high','Agudo']]};
+  wind:[['garden','Jardín'],['field','Campo abierto'],['grass','Pasto alto']],tone:[['warm','Cálido'],['low','Grave'],['high','Agudo']],birds:[['morning','De mañana']]};
 
 function chips(el,items,val,cb){
   el.innerHTML='';items.forEach(function(it){var c=document.createElement('button');c.className='chip';c.textContent=it[1];c.setAttribute('aria-pressed',String(it[0]===val));
     c.addEventListener('click',function(){[].forEach.call(el.children,function(k){k.setAttribute('aria-pressed','false');});c.setAttribute('aria-pressed','true');cb(it[0]);});el.appendChild(c);});
 }
 function kindChips(){
-  var el=$('kinds');el.hidden=sound==='off';if(el.hidden){el.innerHTML='';return;}
+  var el=$('kinds');el.hidden=sound==='off'||KINDS[sound].length<2;if(el.hidden){el.innerHTML='';return;}
   chips(el,KINDS[sound],kindOf(sound),function(v){kind[sound]=v;try{localStorage.setItem('tkm-kind-'+sound,v);}catch(e){} preload();if(state==='run')startBed();});
 }
-function ringsHTML(x){var r=x.rings;return '<div class="rings" id="rings"><i style="width:100%;height:100%;background:'+C[r[0]]+'"></i><i style="width:72%;height:72%;background:'+C[r[1]]+'"></i><i style="width:45%;height:45%;background:'+C[r[2]]+'"></i><i style="width:19%;height:19%;background:'+C.paper+'"></i><i style="width:6%;height:6%;background:'+C.ink+'"></i></div>';}
+function ringsHTML(x){var r=x.rings;return '<div class="rings" id="rings"><i style="width:100%;height:100%;background:'+C[r[0]]+'"></i><i style="width:72%;height:72%;background:'+C[r[1]]+'"></i><i style="width:45%;height:45%;background:'+C[r[2]]+'"></i>'+(A.has(x.id)?A.thing(x.kind==='timer'?'bell':x.id):'')+'</div>';}
+function setMuted(m){muted=m;if(master)master.gain.setTargetAtTime(m?0:1,ac.currentTime,0.05);}
 function muteIcon(){
   $('muteic').innerHTML=muted?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19.5 5.5a9 9 0 010 13"/>';
   $('mute').setAttribute('aria-label',muted?'Sonido apagado':'Sonido activado');$('mute').setAttribute('aria-pressed',String(muted));
 }
 function open(x){
   cur=x;state='idle';lastFocus=document.activeElement;
-  $('ptitle').textContent=x.name;$('pbg').style.background='linear-gradient(160deg,'+C[x.rings[0]]+','+C[x.rings[1]]+' 55%,'+C[x.rings[2]]+')';
-  viz.hidden=x.kind==='steps';viz.classList.toggle('wide',x.kind==='breath');stepsEl.hidden=x.kind!=='steps';document.querySelector('.stage').classList.toggle('sm',x.kind==='steps');
+  var li=x.kind==='listen';sound=x.sound||pref;setMuted(li?false:prefMuted);player.classList.toggle('listen',li);
+  $('ptitle').textContent=x.name;$('pbg').style.background='linear-gradient(160deg,'+C[x.rings[0]]+','+C[x.rings[1]]+' 55%,'+C[x.rings[2]]+')';$('pbg').innerHTML=li?A.scene(x.id,window.innerWidth,window.innerHeight):'';$('pbg').classList.toggle('live',li);
+  viz.hidden=x.kind==='steps'||li;viz.classList.toggle('wide',x.kind==='breath');stepsEl.hidden=x.kind!=='steps';document.querySelector('.stage').classList.toggle('sm',x.kind==='steps');
   if(x.kind==='square'){
     viz.innerHTML='<div class="rings" id="rings" style="inset:26%"><i style="width:100%;height:100%;background:'+C.paper+'"></i><i style="width:60%;height:60%;background:'+C.sky+'"></i><i style="width:16%;height:16%;background:'+C.ink+'"></i></div>'+
     '<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="2" fill="none" stroke="'+C.ink+'" stroke-width="1.6" stroke-dasharray="3.2 3.2"/><path id="sqp" d="M10 90 L10 10 L90 10 L90 90 Z" fill="none" stroke="'+C.ink+'" stroke-width="3" pathLength="400" stroke-dasharray="0 400" stroke-linecap="round" stroke-linejoin="round"/><circle id="dot" cx="10" cy="90" r="5.2" fill="'+C.ink+'"/></svg>';
@@ -350,26 +426,26 @@ function open(x){
   }else if(x.kind==='timer'){
     viz.innerHTML=ringsHTML(x)+'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(29,36,51,.14)" stroke-width="2.4"/><circle id="arc" cx="50" cy="50" r="48" fill="none" stroke="'+C.ink+'" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/></svg>';
     var rg=$('rings');if(rg)rg.style.transform='scale(.86)';
-  }else if(x.kind!=='steps'){viz.innerHTML=ringsHTML(x);}
+  }else if(x.kind!=='steps'&&!li){viz.innerHTML=ringsHTML(x);}
   if(x.kind==='steps'){stepsEl.innerHTML=x.steps.map(function(s){return '<div class="step" style="background:'+C[s[3]]+'"><b>'+s[0]+'</b><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>';}).join('');}
   var lens=x.lens||[1,3,5];mins=lens[0];
   $('setrow').hidden=!!(x.fixed||x.kind==='steps');
-  chips($('lens'),lens.map(function(m){return [m,m+' min'];}),mins,function(v){mins=v;});
-  chips($('sounds'),SOUNDS,sound,function(v){sound=v;try{localStorage.setItem('tkm-sound',v);}catch(e){} kindChips();preload();if(state==='run')startBed();});kindChips();preload();
-  muteIcon();reset();player.classList.add('on');document.body.style.overflow='hidden';go.focus();
+  chips($('lens'),lens.map(function(m){return [m,m+' min'];}),mins,function(v){mins=v;if(li&&state==='idle')phaseEl.textContent=mins+" min";});
+  chips($('sounds'),SOUNDS,sound,function(v){sound=v;if(!x.sound){pref=v;try{localStorage.setItem('tkm-sound',v);}catch(e){}} kindChips();preload();if(state==='run')startBed();});kindChips();preload();
+  $('sounds').hidden=li;$('soundrow').hidden=li&&$('kinds').hidden;muteIcon();reset();player.classList.add('on');document.body.style.overflow='hidden';go.focus();
 }
 function reset(){
   cancelAnimationFrame(raf);state='idle';paused=0;lastPhase=-1;lastRound=-1;stepI=0;bar.style.width='0';
   go.hidden=false;go.textContent='Empezar';nextB.hidden=true;againB.hidden=true;
-  player.classList.remove('run');
-  phaseEl.textContent=cur.kind==='steps'?'¿Listos?':cur.kind==='timer'?'Ponte cómodo':'¿Listos?';
+  player.classList.remove('run','still');
+  phaseEl.textContent=cur.kind==='steps'?'¿Listos?':cur.kind==='listen'?mins+" min":cur.kind==='timer'?'Ponte cómodo':'¿Listos?';
   hintEl.textContent=cur.blurb;countEl.textContent='';
-  var r=$('rings');if(r&&cur.kind==='breath')r.style.transform='scale('+(RM?.72:SMALL)+')';
+  var r=$('rings');if(r&&cur.kind==='breath'){r.style.transition='';r.style.transform='scale('+(RM?.72:.86)+')';}
   if(cur.kind==='steps')[].forEach.call(stepsEl.children,function(s){s.className='step';});
   if(cur.kind==='five')[].forEach.call(viz.querySelectorAll('.finger'),function(f){f.firstChild.style.height='0';f.lastChild.style.opacity=0;});
 }
 function close(){
-  cancelAnimationFrame(raf);endCue();if(ac)stopBed();state='idle';releaseWake();
+  clearTimeout(late);$('pbg').innerHTML='';cancelAnimationFrame(raf);endCue();if(ac)stopBed();state='idle';releaseWake();
   player.classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
 function keepAwake(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});}catch(e){}}
@@ -384,10 +460,15 @@ function start(){
   player.classList.add('run');
   go.textContent='Pausa';againB.hidden=true;
   if(cur.kind==='steps'){go.hidden=true;nextB.hidden=false;stepI=0;showStep();return;}
-  t0=performance.now()+(cur.kind==='timer'?0:1400);paused=0;lastPhase=-1;lastRound=-1;
-  if(cur.kind!=='timer'){phaseEl.textContent='Vamos';hintEl.textContent='';}
-  raf=requestAnimationFrame(tick);
+  t0=performance.now()+(clock()?0:1400);paused=0;lastPhase=-1;lastRound=-1;
+  if(!RM&&cur.kind==='breath'){var r0=$('rings');r0.style.transition='transform 1.3s ease-in-out';r0.style.transform='scale('+SMALL+')';}
+  if(!clock()){phaseEl.textContent='Vamos';hintEl.textContent='';}
+  raf=requestAnimationFrame(tick);ringLater();
 }
+function clock(){return cur.kind==='timer'||cur.kind==='listen';}
+// Pictures stop when another tab is in front, so a sound also keeps a plain timer to end on time.
+var late=0;
+function ringLater(){clearTimeout(late);if(cur.kind==='listen')late=setTimeout(function(){if(state==='run')tick(performance.now());},Math.max(0,mins*60000-(performance.now()-t0-paused))+30);}
 function showStep(){
   var s=cur.steps[stepI];[].forEach.call(stepsEl.children,function(el,i){el.className='step'+(i<stepI?' done':i===stepI?' now':'');});
   phaseEl.textContent=s[0]+' '+s[1];hintEl.textContent=s[2]+' Tómate tu tiempo y luego toca Siguiente.';countEl.textContent='Paso '+(stepI+1)+' de '+cur.steps.length;
@@ -395,22 +476,24 @@ function showStep(){
   if(stepI===cur.steps.length-1)breathCue('in',4);
 }
 function finish(){
-  cancelAnimationFrame(raf);endCue();state='done';bell(528,0.5);setTimeout(function(){if(state==='done')bell(396,0.35);},900);
+  clearTimeout(late);cancelAnimationFrame(raf);endCue();state='done';bell(528,0.5);setTimeout(function(){if(state==='done')bell(396,0.35);},900);
   setTimeout(function(){if(state==='done'&&ac)stopBed();},3500);releaseWake();
-  bar.style.width='100%';phaseEl.textContent='Buen trabajo';hintEl.textContent='Nota cómo te sientes ahora mismo. Esa es toda la práctica.';countEl.textContent='';
+  if(cur.kind==='listen')player.classList.add('still');
+  bar.style.width='100%';phaseEl.textContent='Buen trabajo';hintEl.textContent='Nota cómo te sientes ahora mismo. Esa es toda la práctica.';countEl.textContent='';if(cur.kind==='listen'){phaseEl.textContent="Se acabó el tiempo";hintEl.textContent="Respira despacio una vez antes de seguir.";}
   go.hidden=true;nextB.hidden=true;againB.hidden=false;player.classList.remove('run');againB.focus();
-  var r=$('rings');if(r&&cur.kind!=='square'&&cur.kind!=='timer')r.style.transform='scale(.72)';
+  var r=$('rings');if(r)r.style.transition='';if(r&&cur.kind!=='square'&&cur.kind!=='timer')r.style.transform='scale(.72)';
 }
 function ease(p){return 0.5-0.5*Math.cos(Math.PI*p);}
 function tick(now){
   if(state!=='run')return;
+  cancelAnimationFrame(raf);
   var el=(now-t0-paused)/1000;
   if(el<0){raf=requestAnimationFrame(tick);return;}
-  if(cur.kind==='timer'){
+  if(clock()){
     var tot=mins*60,left=Math.max(0,tot-el);
-    $('arc').setAttribute('stroke-dasharray',(el/tot*100).toFixed(2)+' 100');bar.style.width=(el/tot*100)+'%';
+    if(cur.kind==='timer')$('arc').setAttribute('stroke-dasharray',(el/tot*100).toFixed(2)+' 100');bar.style.width=(el/tot*100)+'%';
     var m=Math.floor(left/60),s=Math.ceil(left%60);if(s===60){m+=1;s=0;}
-    phaseEl.textContent=m+':'+(s<10?'0':'')+s;hintEl.textContent='Siéntate, descansa o lee. La campana te avisará.';countEl.textContent='';
+    phaseEl.textContent=m+':'+(s<10?'0':'')+s;hintEl.textContent=cur.kind==='listen'?"Solo escucha. La campana te avisará.":'Siéntate, descansa o lee. La campana te avisará.';countEl.textContent='';
     if(!RM){var rr=$('rings');if(rr)rr.style.transform='scale('+(0.84+0.04*Math.sin(el*Math.PI/5))+')';}
     if(el>=tot){finish();return;}
     raf=requestAnimationFrame(tick);return;
@@ -421,6 +504,7 @@ function tick(now){
   while(pi<cur.phases.length-1&&tin>=acc+cur.phases[pi][1]){acc+=cur.phases[pi][1];pi++;}
   var ph=cur.phases[pi],pp=Math.min(1,(tin-acc)/ph[1]);
   if(pi!==lastPhase||round!==lastRound){
+    if(lastPhase<0&&$('rings'))$('rings').style.transition='';
     lastPhase=pi;lastRound=round;phaseEl.textContent=ph[2];hintEl.textContent=ph[3];
     countEl.textContent=(cur.fixed?'Respiración ':'Ronda ')+(round+1)+' de '+rounds;
     breathCue(ph[0],ph[1]-(tin-acc),cur.hum);
@@ -449,17 +533,19 @@ function tick(now){
 }
 go.addEventListener('click',function(){
   if(state==='idle'||state==='done'){reset();start();}
-  else if(state==='run'){state='pause';pauseAt=performance.now();cancelAnimationFrame(raf);endCue();if(ac&&bedGain)bedGain.gain.setTargetAtTime(0,ac.currentTime,0.2);go.textContent='Seguir';releaseWake();}
-  else if(state==='pause'){paused+=performance.now()-pauseAt;state='run';lastPhase=-1;startBed();keepAwake();go.textContent='Pausa';raf=requestAnimationFrame(tick);}
+  else if(state==='run'){state='pause';clearTimeout(late);player.classList.toggle('still',cur.kind==='listen');pauseAt=performance.now();cancelAnimationFrame(raf);endCue();if(ac&&bedGain)bedGain.gain.setTargetAtTime(0,ac.currentTime,0.2);go.textContent='Seguir';releaseWake();}
+  else if(state==='pause'){paused+=performance.now()-pauseAt;state='run';player.classList.remove('still');ringLater();lastPhase=-1;startBed();keepAwake();go.textContent='Pausa';raf=requestAnimationFrame(tick);}
 });
 nextB.addEventListener('click',function(){if(stepI>=cur.steps.length-1){[].forEach.call(stepsEl.children,function(el){el.className='step done';});finish();}else{stepI++;bell(660,0.22);showStep();}});
 againB.addEventListener('click',function(){reset();start();});
 $('close').addEventListener('click',close);
-$('mute').addEventListener('click',function(){muted=!muted;try{localStorage.setItem('tkm-muted',muted?'1':'0');}catch(e){} if(master)master.gain.setTargetAtTime(muted?0:1,ac.currentTime,0.05);muteIcon();});
+$('mute').addEventListener('click',function(){setMuted(!muted);if(cur.kind!=='listen'){prefMuted=muted;try{localStorage.setItem('tkm-muted',muted?'1':'0');}catch(e){}}muteIcon();});
 document.addEventListener('keydown',function(e){if(!player.classList.contains('on'))return;if(e.key==='Escape')close();
   if(e.key==='Tab'){var f=[].filter.call(player.querySelectorAll('button'),function(b){return !b.hidden&&b.offsetParent!==null;});if(!f.length)return;var first=f[0],last=f[f.length-1];
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
-document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='run')go.click();});
+document.addEventListener('visibilitychange',function(){if(state!=='run')return;
+  if(cur.kind!=='listen'){if(document.hidden)go.click();return;} // a sound keeps playing while the teacher shows something else
+  if(!document.hidden){audio();keepAwake();raf=requestAnimationFrame(tick);}});
 var want=location.hash.replace('#','');if(want){var hit=EX.filter(function(x){return x.id===want;})[0];if(hit)open(hit);}
 })();
 </script>

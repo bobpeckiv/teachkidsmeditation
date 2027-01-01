@@ -1,6 +1,6 @@
 # Where these recordings come from
 
-All nine are from Freesound under Creative Commons 0 (free for commercial use, no credit required). Each was cut to a 40 second loop with half a second repeated at the end, filtered, and set to the same loudness.
+All ten are from Freesound under Creative Commons 0 (free for commercial use, no credit required). Each was cut to a 40 second loop with half a second repeated at the end, filtered, and set to the same loudness.
 
 | File | Freesound page | Recorded by |
 | --- | --- | --- |
@@ -13,5 +13,6 @@ All nine are from Freesound under Creative Commons 0 (free for commercial use, n
 | wind-garden | https://freesound.org/s/376443/ | BeeProductive |
 | wind-field | https://freesound.org/s/656680/ | Kinoton |
 | wind-grass | https://freesound.org/s/666175/ | felix.blume |
+| birds-morning | https://freesound.org/s/578523/ | SamsterBirdies |
 
-The timers page also uses `/timers/birds.mp3`, made the same way from https://freesound.org/s/578523/ by SamsterBirdies (Creative Commons 0).
+The timers page has its own copy of the birds at `/timers/birds.mp3`.
