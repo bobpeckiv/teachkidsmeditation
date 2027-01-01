@@ -143,6 +143,7 @@ section{padding:72px 0}
 @media(max-width:640px){.shophead{padding:40px 0 30px}.jump{gap:10px}.jump a{padding:18px 18px}.jump b{font-size:19px}.jump span{font-size:14px}section{padding:52px 0}.group{margin-top:40px;font-size:22px}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -186,7 +187,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');});});})();
 </script>
 
-<header class="shophead" id="top">
+<header class="shophead pa-head" id="top">
+  <div class="pa-sky" data-sky="dusk" data-on="bag:.9:.56" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">La tienda</div>
     <h1>Descárgalo ahora o recíbelo en casa.</h1>
@@ -422,5 +424,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </footer>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

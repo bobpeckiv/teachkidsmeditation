@@ -142,6 +142,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .wrap h2+.sub{margin-top:8px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -185,7 +186,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="mint" data-on="ball:.9:.5 teddy:.77:.95" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow fade">For parents and teachers</div>
     <h1 class="fade">When sitting still doesn't work.</h1>
@@ -199,12 +201,12 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Six things to try</h2>
     <p class="sub fade">One at a time, on a calm day, for about a minute. Watch what happens.</p>
     <ul class="cards">
-      <li class="fade"><b>Walk it</b>Walk slowly to the door and back. Feel your heel land, then your toes.</li>
-      <li class="fade"><b>Push the wall</b>Hands flat, push hard while you count to five. Rest. Do it three times.</li>
-      <li class="fade"><b>Squeeze and let go</b>Make fists, count to three, open them. Then shoulders, then toes.</li>
-      <li class="fade"><b>Trace a hand</b>Slide a finger up and down each finger of the other hand. Breathing along is optional.</li>
-      <li class="fade"><b>Find one sound</b>Ring a bell or tap a glass. Raise a finger when you can't hear it any more.</li>
-      <li class="fade"><b>Hold something</b>A smooth stone or a soft toy. Say what it feels like: cool, bumpy, soft.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="feet" aria-hidden="true"></i><b>Walk it</b>Walk slowly to the door and back. Feel your heel land, then your toes.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="push" aria-hidden="true"></i><b>Push the wall</b>Hands flat, push hard while you count to five. Rest. Do it three times.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="ball" aria-hidden="true"></i><b>Squeeze and let go</b>Make fists, count to three, open them. Then shoulders, then toes.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="five" aria-hidden="true"></i><b>Trace a hand</b>Slide a finger up and down each finger of the other hand. Breathing along is optional.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="bell" aria-hidden="true"></i><b>Find one sound</b>Ring a bell or tap a glass. Raise a finger when you can't hear it any more.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>Hold something</b>A smooth stone or a soft toy. Say what it feels like: cool, bumpy, soft.</li>
     </ul>
   </div>
 </section>
@@ -212,18 +214,19 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 <section class="wash">
   <div class="wrap">
     <h2 class="fade">What can make it worse</h2>
-    <ul class="plain">
-      <li class="fade">Asking for stillness or eye contact.</li>
-      <li class="fade">"Take a deep breath" in the middle of an upset.</li>
-      <li class="fade">Closing their eyes or noticing the inside of their body. Some children find this frightening.</li>
-      <li class="fade">Noise, bright light, a surprise touch or too many words.</li>
-      <li class="fade">Doing it after they've said no.</li>
+    <ul class="plain pa-list">
+      <li class="fade c3"><i class="pa" data-thing="stop" aria-hidden="true"></i>Asking for stillness or eye contact.</li>
+      <li class="fade c4"><i class="pa" data-thing="breath" aria-hidden="true"></i>"Take a deep breath" in the middle of an upset.</li>
+      <li class="fade c5"><i class="pa" data-thing="closed" aria-hidden="true"></i>Closing their eyes or noticing the inside of their body. Some children find this frightening.</li>
+      <li class="fade c1"><i class="pa" data-thing="storm" aria-hidden="true"></i>Noise, bright light, a surprise touch or too many words.</li>
+      <li class="fade c2"><i class="pa" data-thing="door" aria-hidden="true"></i>Doing it after they've said no.</li>
     </ul>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-scene="clearing" aria-hidden="true"></i>
     <h2 class="fade">In a meltdown</h2>
     <p class="sub fade">Make the space quieter and dimmer. Use very few words and give them time, as the <a href="https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences" target="_blank" rel="noopener">National Autistic Society</a> suggests. Stay where they can see you. Talk about it later, or not at all.</p>
     <p class="sub fade">Something a child loves can help one day and wind them up the next. Repeating a song or a movement may be how they settle, so let them.</p>
@@ -231,7 +234,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="wash">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c1" data-thing="sprout" aria-hidden="true"></i>
     <h2 class="fade">What we know, and what we don't</h2>
     <p class="sub fade">Studies of mindfulness for ADHD are mixed, and <a href="https://chadd.org/attention-article/mindfulness-interventions-for-adhd/" target="_blank" rel="noopener">one review from CHADD</a> found little sign that it adds anything beyond good behavior therapy. Treat these as small extras. They don't treat ADHD or autism.</p>
     <p class="sub fade">We teach mindfulness. We aren't ADHD or autism specialists. The doctors, therapists and teachers who know your child will know more than a web page can. If a child hurts themselves or others, or hard moments are getting worse, talk with their doctor.</p>
@@ -253,5 +257,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

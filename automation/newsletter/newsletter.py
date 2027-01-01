@@ -36,13 +36,17 @@ def send_day(today):
             return d
 
 
-def send_time(now):
-    """8:15 am Central, however early the job runs. A late job sends in 15 minutes, or next morning if it's evening."""
-    morning = now.astimezone(CENTRAL).replace(hour=8, minute=15, second=0, microsecond=0)
-    soon = now.astimezone(CENTRAL) + timedelta(minutes=15)
+def send_time(now, day):
+    """8:15 am Central on the day. A late job sends in 15 minutes, or next morning if it's evening."""
+    now = now.astimezone(CENTRAL)
+    morning = datetime(day.year, day.month, day.day, 8, 15, tzinfo=CENTRAL)
+    soon = now + timedelta(minutes=15)
     if soon <= morning:
         return morning
-    return soon if soon < morning.replace(hour=18, minute=0) else morning + timedelta(days=1)
+    if 8 <= soon.hour < 18:
+        return soon
+    next_day = soon.date() if soon.hour < 8 else soon.date() + timedelta(days=1)
+    return datetime(next_day.year, next_day.month, next_day.day, 8, 15, tzinfo=CENTRAL)
 
 
 def step(joined, day):
@@ -78,14 +82,14 @@ def body(key, links):
         return re.sub(r"\{\{([\w-]+)\}\}", fill, f.read())
 
 
-def schedule(name, key, email, people, links):
+def schedule(name, key, email, people, links, day, tag=None):
     """Schedule one email to these people."""
     print(f"{name}: {len(people)} people")
     if DRY or not people:
         return
-    tid = tag_id(f"tips-{key}")
+    tid = tag_id(tag or f"tips-{key}")
     retag(tid, people)
-    send_at = send_time(datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    send_at = send_time(datetime.now(timezone.utc), day).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     call("POST", "/broadcasts", {
         "subject": email["subject"], "preview_text": email["preview"], "content": body(key, links),
         "description": name, "public": False,
@@ -93,6 +97,20 @@ def schedule(name, key, email, people, links):
         "subscriber_filter": [{"all": [{"type": "tag", "ids": [tid]}], "any": None, "none": None}],
     })
     print(f"{name}: scheduled for {send_at}")
+
+
+def late_signups(name, key, email, people, links, day):
+    """People who confirmed after this email was scheduled. They get it once the main one has gone out."""
+    if datetime.now(timezone.utc) < datetime(day.year, day.month, day.day, 8, 30, tzinfo=CENTRAL):
+        return
+    tid = tag_id(f"tips-{key}")
+    late = people - {s["id"] for s in pages(f"/tags/{tid}/subscribers?status=all", "subscribers")}
+    if late:
+        schedule(f"{name} late", key, email, late, links, day, tag=f"tips-{key}-late")
+        if not DRY:
+            for sid in late:
+                call("POST", f"/tags/{tid}/subscribers/{sid}", {})
+                time.sleep(0.6)
 
 
 def specials(today, done, links):
@@ -112,11 +130,12 @@ def specials(today, done, links):
         if name in done:
             print(f"{name}: already scheduled")
         else:
-            schedule(name, email["key"], email, people, links)
+            schedule(name, email["key"], email, people, links, date.fromisoformat(email["date"]))
 
 
 def main():
-    today = datetime.now(timezone.utc).astimezone(CENTRAL).date()
+    # From noon on, work on tomorrow's emails, so a timer that runs hours late still makes 8:15.
+    today = (datetime.now(timezone.utc).astimezone(CENTRAL) + timedelta(hours=12)).date()
     with open(os.path.join(HERE, "emails.json")) as f:
         emails = json.load(f)
     with open(os.path.join(HERE, "links.json")) as f:
@@ -154,8 +173,9 @@ def main():
         name = f"Tips {key} {day}"
         if name in done:
             print(f"{name}: already scheduled")
+            late_signups(name, key, emails[key], people, links, day)
             continue
-        schedule(name, key, emails[key], people, links)
+        schedule(name, key, emails[key], people, links, day)
 
 
 if __name__ == "__main__":

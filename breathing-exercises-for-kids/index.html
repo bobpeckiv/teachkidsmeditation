@@ -168,6 +168,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(prefers-reduced-motion:reduce){.orb .rings,.orb.in .rings{transform:scale(.85);transition:none}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -211,7 +212,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dawn" data-on="hotair:.82:1:.55" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>Breathing exercises <em>for kids.</em></h1>
@@ -241,14 +243,14 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Pick the breath that fits the moment.</h2>
     <p class="sub fade">Three to five rounds is plenty. The "good for" notes are our own suggestions, so go with whatever your kids like.</p>
     <ol class="steps">
-      <li class="fade" id="balloon"><span class="n" style="background:var(--butter)">1</span><div><h3>Balloon</h3><p>Hands on your belly. Breathe in through the nose and fill it up like a balloon. Breathe out slowly and feel it shrink.</p><p class="tip"><b>Good for:</b> learning the basics, and starting the day.</p></div></li>
-      <li class="fade" id="flower-candle"><span class="n" style="background:var(--peach)">2</span><div><h3>Flower and candle</h3><p>Hold up one finger as a flower and smell it. Hold up another as a candle and blow it out, softly enough that the flame only wobbles.</p><p class="tip"><b>Good for:</b> little kids, and tears. Two pictures are easy to remember when they're upset.</p></div></li>
-      <li class="fade" id="bumblebee"><span class="n" style="background:var(--lilac)">3</span><div><h3>Bumblebee</h3><p>Close your lips and breathe in through the nose. Hum the whole way out, and feel the buzz in your face.</p><p class="tip"><b>Good for:</b> noisy rooms and kids who can't stand being quiet.</p></div></li>
-      <li class="fade" id="snake"><span class="n" style="background:var(--sky)">4</span><div><h3>Snake</h3><p>Breathe in through the nose. Let it out with a long, quiet "ssssss." See how long you can make your snake.</p><p class="tip"><b>Good for:</b> frustration. The hiss slows the out-breath without anyone having to count.</p></div></li>
-      <li class="fade" id="breathing-buddy"><span class="n" style="background:var(--mint)">5</span><div><h3>Breathing buddy</h3><p>Lie down and put a small stuffed animal on your belly. Give it a slow ride up, and a slow ride down.</p><p class="tip"><b>Good for:</b> ages 3 to 6, and bedtime. They get to watch the breath instead of being told about it.</p></div></li>
-      <li class="fade" id="five-finger"><span class="n" style="background:var(--butter)">6</span><div><h3>Five finger breathing</h3><p>Hold up one hand like a star. With a finger from the other hand, trace up your thumb as you breathe in and down as you breathe out. Keep going until you've traced all five.</p><p class="tip"><b>Good for:</b> anywhere. It's quiet, it needs nothing, and it ends by itself.</p></div></li>
-      <li class="fade" id="square"><span class="n" style="background:var(--peach)">7</span><div><h3>Box breathing</h3><p>Trace a square in the air or on a desk. Breathe in for four along the first side, hold for four, breathe out for four, hold for four. Go around three times. It's also called square breathing.</p><p class="tip"><b>Good for:</b> ages 8 and up, before a test or a game. If holding feels bad, skip the holds and just go in and out.</p></div></li>
-      <li class="fade" id="sleepy-bear"><span class="n" style="background:var(--lilac)">8</span><div><h3>Sleepy bear</h3><p>Breathe in for three and rest for three. Breathe out for three and rest for three. Pretend you're a bear settling in for the winter.</p><p class="tip"><b>Good for:</b> after recess and lights-out. For the littlest ones, drop the counting and just breathe slowly like a sleeping bear.</p></div></li>
+      <li class="fade pa-st c4" id="balloon"><i class="pa" data-thing="balloon" aria-hidden="true"></i><span class="n" style="background:var(--butter)">1</span><div><h3>Balloon</h3><p>Hands on your belly. Breathe in through the nose and fill it up like a balloon. Breathe out slowly and feel it shrink.</p><p class="tip"><b>Good for:</b> learning the basics, and starting the day.</p></div></li>
+      <li class="fade pa-st c5" id="flower-candle"><i class="pa" data-thing="flower" aria-hidden="true"></i><span class="n" style="background:var(--peach)">2</span><div><h3>Flower and candle</h3><p>Hold up one finger as a flower and smell it. Hold up another as a candle and blow it out, softly enough that the flame only wobbles.</p><p class="tip"><b>Good for:</b> little kids, and tears. Two pictures are easy to remember when they're upset.</p></div></li>
+      <li class="fade pa-st c1" id="bumblebee"><i class="pa" data-thing="bee" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">3</span><div><h3>Bumblebee</h3><p>Close your lips and breathe in through the nose. Hum the whole way out, and feel the buzz in your face.</p><p class="tip"><b>Good for:</b> noisy rooms and kids who can't stand being quiet.</p></div></li>
+      <li class="fade pa-st c2" id="snake"><i class="pa" data-thing="snake" aria-hidden="true"></i><span class="n" style="background:var(--sky)">4</span><div><h3>Snake</h3><p>Breathe in through the nose. Let it out with a long, quiet "ssssss." See how long you can make your snake.</p><p class="tip"><b>Good for:</b> frustration. The hiss slows the out-breath without anyone having to count.</p></div></li>
+      <li class="fade pa-st c3" id="breathing-buddy"><i class="pa" data-thing="teddy" aria-hidden="true"></i><span class="n" style="background:var(--mint)">5</span><div><h3>Breathing buddy</h3><p>Lie down and put a small stuffed animal on your belly. Give it a slow ride up, and a slow ride down.</p><p class="tip"><b>Good for:</b> ages 3 to 6, and bedtime. They get to watch the breath instead of being told about it.</p></div></li>
+      <li class="fade pa-st c4" id="five-finger"><i class="pa" data-thing="five" aria-hidden="true"></i><span class="n" style="background:var(--butter)">6</span><div><h3>Five finger breathing</h3><p>Hold up one hand like a star. With a finger from the other hand, trace up your thumb as you breathe in and down as you breathe out. Keep going until you've traced all five.</p><p class="tip"><b>Good for:</b> anywhere. It's quiet, it needs nothing, and it ends by itself.</p></div></li>
+      <li class="fade pa-st c5" id="square"><i class="pa" data-thing="square" aria-hidden="true"></i><span class="n" style="background:var(--peach)">7</span><div><h3>Box breathing</h3><p>Trace a square in the air or on a desk. Breathe in for four along the first side, hold for four, breathe out for four, hold for four. Go around three times. It's also called square breathing.</p><p class="tip"><b>Good for:</b> ages 8 and up, before a test or a game. If holding feels bad, skip the holds and just go in and out.</p></div></li>
+      <li class="fade pa-st c1" id="sleepy-bear"><i class="pa" data-thing="bear" aria-hidden="true"></i><span class="n" style="background:var(--lilac)">8</span><div><h3>Sleepy bear</h3><p>Breathe in for three and rest for three. Breathe out for three and rest for three. Pretend you're a bear settling in for the winter.</p><p class="tip"><b>Good for:</b> after recess and lights-out. For the littlest ones, drop the counting and just breathe slowly like a sleeping bear.</p></div></li>
     </ol>
   </div>
 </section>
@@ -282,17 +284,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">How to teach one</div>
     <h2 class="fade">Four things that help.</h2>
     <ul class="short">
-      <li class="fade"><b>Practice when nobody's upset.</b>Morning meeting, the car, the end of a bath. A breath they already know is easier to find on a hard day.</li>
-      <li class="fade"><b>Go first.</b>"I'm going to do my snake breath" gets further than "Take a deep breath," which can sound like being told off.</li>
-      <li class="fade"><b>Slow beats deep.</b>Big gulps of air can make a child dizzy. Ask for small, easy breaths, with a long, soft way out.</li>
-      <li class="fade"><b>Let them pick.</b>Two choices are enough: "Bumblebee or balloon?" Choosing gives them back a little control.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Practice when nobody's upset.</b>Morning meeting, the car, the end of a bath. A breath they already know is easier to find on a hard day.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="raise" aria-hidden="true"></i><b>Go first.</b>"I'm going to do my snake breath" gets further than "Take a deep breath," which can sound like being told off.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="snail" aria-hidden="true"></i><b>Slow beats deep.</b>Big gulps of air can make a child dizzy. Ask for small, easy breaths, with a long, soft way out.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="dice" aria-hidden="true"></i><b>Let them pick.</b>Two choices are enough: "Bumblebee or balloon?" Choosing gives them back a little control.</li>
     </ul>
     <p class="fine fade">Setting up a place to practice? Here's <a href="/calmcorner/">how to make a calm corner</a>. If you'd like a longer practice to read aloud, try the <a href="/how-to-teach-meditation/#script">three-minute meditation script</a> or a <a href="/body-scan-for-kids/">body scan</a>. For kids who don't like focusing on their breath, there's <a href="/5-4-3-2-1-grounding-for-kids/">5-4-3-2-1 grounding</a>. Can’t decide which one to do? <a href="/roll-a-calm-moment/">Roll a die</a>.</p>
   </div>
 </section>
 
 <section id="evidence">
-  <div class="wrap">
+  <div class="wrap pa-duo">
+    <i class="pa pa-fig c5" data-thing="heart" aria-hidden="true"></i>
     <div class="eyebrow fade">Does it work?</div>
     <h2 class="fade">What two studies found.</h2>
     <p class="sub fade">In one study of 342 children, about seven years old on average, a one-minute video that led them through a few slow breaths lowered their heart rates. A similar video without the breathing did not. The children weren't upset to begin with, so it doesn't tell us how well this works mid-meltdown. <a href="https://doi.org/10.1002/dev.22214" target="_blank" rel="noopener">Obradović et al., 2021</a>.</p>
@@ -362,5 +365,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

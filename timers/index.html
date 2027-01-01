@@ -194,6 +194,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 @media(max-width:350px){.stage:not(.fill):not(:fullscreen){margin-bottom:112px}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -237,7 +238,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="snow" data-on="snowman:.8:.95 pine:.93:.9" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Free classroom timers</div>
     <h1>A timer with <em>a breath built in.</em></h1>
@@ -281,18 +283,18 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Match the minutes to the moment.</h2>
     <p class="sub fade">These are our suggestions, so use whichever fits your day. The rain timers have the breathing. If your class is new to it, start with one minute.</p>
     <ul class="when">
-      <li class="fade" style="background:var(--butter)"><b>1 minute</b><p>Before a test, or when the room needs to land.</p><button type="button" data-look="rain" data-min="1" data-jump aria-label="Choose the 1 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--peach)"><b>2 minutes</b><p>Coming in from recess, or switching subjects.</p><button type="button" data-look="rain" data-min="2" data-jump aria-label="Choose the 2 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--lilac)"><b>3 minutes</b><p>The start of the day, or a reset after lunch.</p><button type="button" data-look="rain" data-min="3" data-jump aria-label="Choose the 3 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--sky)"><b>4 minutes</b><p>Morning arrival, or a visit to the calm corner.</p><button type="button" data-look="rain" data-min="4" data-jump aria-label="Choose the 4 minute timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--mint)"><b>5 minutes</b><p>Morning meeting, quiet time, or the end of the day.</p><button type="button" data-look="rain" data-min="5" data-jump aria-label="Choose the 5 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--butter)"><i class="pa" data-thing="pencil" aria-hidden="true"></i><b>1 minute</b><p>Before a test, or when the room needs to land.</p><button type="button" data-look="rain" data-min="1" data-jump aria-label="Choose the 1 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--peach)"><i class="pa" data-thing="ball" aria-hidden="true"></i><b>2 minutes</b><p>Coming in from recess, or switching subjects.</p><button type="button" data-look="rain" data-min="2" data-jump aria-label="Choose the 2 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--lilac)"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>3 minutes</b><p>The start of the day, or a reset after lunch.</p><button type="button" data-look="rain" data-min="3" data-jump aria-label="Choose the 3 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--sky)"><i class="pa" data-thing="cushion" aria-hidden="true"></i><b>4 minutes</b><p>Morning arrival, or a visit to the calm corner.</p><button type="button" data-look="rain" data-min="4" data-jump aria-label="Choose the 4 minute timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--mint)"><i class="pa" data-thing="book" aria-hidden="true"></i><b>5 minutes</b><p>Morning meeting, quiet time, or the end of the day.</p><button type="button" data-look="rain" data-min="5" data-jump aria-label="Choose the 5 minute timer">Choose this one</button></li>
     </ul>
     <h3 class="more fade">And three for getting things done.</h3>
     <p class="sub fade">These have a big clock and no breathing to follow. Kids can see how much is left from the weather alone.</p>
     <ul class="when three">
-      <li class="fade" style="background:var(--peach)"><b>Wind, for clean-up</b><p>Leaves blow off the hills until the last one is gone. Two, five or ten minutes.</p><button type="button" data-look="cleanup" data-min="5" data-jump aria-label="Choose the 5 minute clean-up timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--sky)"><b>Snow, for quiet reading</b><p>The hills turn white while a snowman slowly grows. Two to twenty minutes.</p><button type="button" data-look="reading" data-min="10" data-jump aria-label="Choose the 10 minute quiet reading timer">Choose this one</button></li>
-      <li class="fade" style="background:var(--lilac)"><b>Fog, for tests</b><p>The fog lifts to show trees, then mountains, then the sun. It barely moves, so it's easy to ignore. Two to twenty minutes.</p><button type="button" data-look="test" data-min="10" data-jump aria-label="Choose the 10 minute test timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--peach)"><i class="pa" data-thing="leaf" aria-hidden="true"></i><b>Wind, for clean-up</b><p>Leaves blow off the hills until the last one is gone. Two, five or ten minutes.</p><button type="button" data-look="cleanup" data-min="5" data-jump aria-label="Choose the 5 minute clean-up timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--sky)"><i class="pa" data-thing="snowman" aria-hidden="true"></i><b>Snow, for quiet reading</b><p>The hills turn white while a snowman slowly grows. Two to twenty minutes.</p><button type="button" data-look="reading" data-min="10" data-jump aria-label="Choose the 10 minute quiet reading timer">Choose this one</button></li>
+      <li class="fade" style="background:var(--lilac)"><i class="pa" data-thing="pine" aria-hidden="true"></i><b>Fog, for tests</b><p>The fog lifts to show trees, then mountains, then the sun. It barely moves, so it's easy to ignore. Two to twenty minutes.</p><button type="button" data-look="test" data-min="10" data-jump aria-label="Choose the 10 minute test timer">Choose this one</button></li>
     </ul>
   </div>
 </section>
@@ -302,10 +304,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">How to use it</div>
     <h2 class="fade">Four things that help.</h2>
     <ul class="short">
-      <li class="fade"><b>Put it up before you ask for quiet.</b>Let them walk in and find the rain already falling. Fewer words from you, less to push against. Practice it once on an easy day, so they know what it means. Then wait for it, don't talk over them, and thank the ones who are ready.</li>
-      <li class="fade"><b>Do it with them.</b>Stand still and breathe with the cloud yourself. They'll notice that more than an instruction.</li>
-      <li class="fade"><b>Let watching count.</b>Nobody has to close their eyes or match the pace. Some kids will just look at the sky, and that's fine.</li>
-      <li class="fade"><b>Leave a beat at the end.</b>When the sky is blue, wait one more breath before you talk. Then start with something easy.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="clock" aria-hidden="true"></i><b>Put it up before you ask for quiet.</b>Let them walk in and find the rain already falling. Fewer words from you, less to push against. Practice it once on an easy day, so they know what it means. Then wait for it, don't talk over them, and thank the ones who are ready.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="group" aria-hidden="true"></i><b>Do it with them.</b>Stand still and breathe with the cloud yourself. They'll notice that more than an instruction.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="eye" aria-hidden="true"></i><b>Let watching count.</b>Nobody has to close their eyes or match the pace. Some kids will just look at the sky, and that's fine.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="bell" aria-hidden="true"></i><b>Leave a beat at the end.</b>When the sky is blue, wait one more breath before you talk. Then start with something easy.</li>
     </ul>
     <p class="fine fade">Want other patterns, or a longer quiet timer? The free <a href="/app/">practice app</a> has both. You can also teach <a href="/breathing-exercises-for-kids/">eight breathing exercises</a> with no screen at all.</p>
   </div>
@@ -358,5 +360,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

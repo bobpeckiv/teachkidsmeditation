@@ -116,6 +116,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .fine a,.sub a,details p a{color:var(--ink);font-weight:600}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -159,7 +160,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="mint" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <p class="eyebrow">Free for school counselors</p>
@@ -176,10 +178,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <h2 class="fade">A few ways to use it.</h2>
     <ul class="short">
-      <li class="fade"><b>On your door</b>Fill in your name and room, then hang it where a child can read it.</li>
-      <li class="fade"><b>In every classroom</b>Give teachers a copy, so kids can find you without having to ask out loud.</li>
-      <li class="fade"><b>On your first class visit</b>Read the five reasons together, then show kids how to ask for you.</li>
-      <li class="fade"><b>While they wait</b>The poster ends with three slow breaths. The code in the corner opens our <a href="/app/">free practice app</a>.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="door" aria-hidden="true"></i><b>On your door</b>Fill in your name and room, then hang it where a child can read it.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="board" aria-hidden="true"></i><b>In every classroom</b>Give teachers a copy, so kids can find you without having to ask out loud.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="group" aria-hidden="true"></i><b>On your first class visit</b>Read the five reasons together, then show kids how to ask for you.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="clock" aria-hidden="true"></i><b>While they wait</b>The poster ends with three slow breaths. The code in the corner opens our <a href="/app/">free practice app</a>.</li>
     </ul>
     <p class="fine fade">The poster doesn't promise that everything stays private, so you can explain that in your own words.</p>
   </div>
@@ -210,10 +212,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Running a small group?</h2>
     <p class="sub fade">Kids stay with it longer when there's something to do. These are free, and they work for a first check-in, a middle and an ending.</p>
     <ul class="short">
-      <li class="fade"><b>To check in</b><a href="/feelings-check-in-slides/">Feelings check-in slides</a>, with ten picture questions kids answer with their fingers.</li>
-      <li class="fade"><b>To play</b><a href="/roll-a-calm-moment/">Roll a Calm Moment</a>, a dice game with six short practices and a die to cut out.</li>
-      <li class="fade"><b>To make</b><a href="/calmcorner/#jar">A glitter jar</a> they can shake and watch settle.</li>
-      <li class="fade"><b>To close</b><a href="/meditation-scripts/">Six scripts to read aloud</a>, about four minutes each. Anyone can skip.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="weather" aria-hidden="true"></i><b>To check in</b><a href="/feelings-check-in-slides/">Feelings check-in slides</a>, with ten picture questions kids answer with their fingers.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="dice" aria-hidden="true"></i><b>To play</b><a href="/roll-a-calm-moment/">Roll a Calm Moment</a>, a dice game with six short practices and a die to cut out.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="crayons" aria-hidden="true"></i><b>To make</b><a href="/calmcorner/#jar">A glitter jar</a> they can shake and watch settle.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="moon" aria-hidden="true"></i><b>To close</b><a href="/meditation-scripts/">Six scripts to read aloud</a>, about four minutes each. Anyone can skip.</li>
     </ul>
     <p class="sub fade" style="margin-top:36px">Want the whole thing planned? Mind Muscle Small Group is six 30-minute sessions for grades 3 to 5, with the words to say, a page for each student, a permission letter and a check-in for before and after.</p>
     <div class="btns fade"><a class="btn solid" href="https://teachkidsmeditation.gumroad.com/l/mind-muscle-small-group" target="_blank" rel="noopener">Download the group plan · $9</a></div>
@@ -235,5 +237,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

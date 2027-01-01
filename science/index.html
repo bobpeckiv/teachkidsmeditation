@@ -332,6 +332,7 @@ footer a{text-decoration:none;font-weight:600}
 section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-weight:800;margin:12px 0 14px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -375,7 +376,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="tree:.8:1.05 tree:.92:.8" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">The science</div>
     <h1>What the research says, <em>honestly.</em></h1>
@@ -394,10 +396,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">The short version</div>
     <h2 class="fade">Four things the evidence supports.</h2>
     <ul class="short">
-      <li class="fade"><b>It helps, a little, and that counts.</b>Across dozens of randomized trials, kids who practice show small gains in attention, stress and behavior.</li>
-      <li class="fade"><b>The adults show the clearest change.</b>Teachers who practice report less stress and burnout, and their classrooms are rated warmer.</li>
-      <li class="fade"><b>Younger and struggling kids may gain the most.</b>In preschool and upper elementary trials, children who started behind made the biggest jumps.</li>
-      <li class="fade"><b>Focus moves the most.</b>In school-based studies, the biggest gains showed up in attention and working memory.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="sprout" aria-hidden="true"></i><b>It helps, a little, and that counts.</b>Across dozens of randomized trials, kids who practice show small gains in attention, stress and behavior.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="raise" aria-hidden="true"></i><b>The adults show the clearest change.</b>Teachers who practice report less stress and burnout, and their classrooms are rated warmer.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="star" aria-hidden="true"></i><b>Younger and struggling kids may gain the most.</b>In preschool and upper elementary trials, children who started behind made the biggest jumps.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="target" aria-hidden="true"></i><b>Focus moves the most.</b>In school-based studies, the biggest gains showed up in attention and working memory.</li>
     </ul>
   </div>
 </section>
@@ -444,10 +446,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
         <div class="eyebrow fade">How this shapes what we make</div>
         <h2 class="fade">Built around what held up.</h2>
         <ul class="short" style="grid-template-columns:1fr">
-          <li class="fade"><b>Adults first.</b>The Aware Educator and The Mindful Parent build the grown-up's practice before they teach a child.</li>
-          <li class="fade"><b>Short and often.</b>One- to five-minute practices that fit between math and lunch, every day, not a unit that ends.</li>
-          <li class="fade"><b>An invitation, every time.</b>Eyes can stay open, and sitting quietly counts. No child has to join in.</li>
-          <li class="fade"><b>Not therapy.</b>These are everyday tools. A child who is struggling deserves a counselor, doctor or therapist.</li>
+          <li class="fade pa-li c1"><i class="pa" data-thing="group" aria-hidden="true"></i><b>Adults first.</b>The Aware Educator and The Mindful Parent build the grown-up's practice before they teach a child.</li>
+          <li class="fade pa-li c2"><i class="pa" data-thing="clock" aria-hidden="true"></i><b>Short and often.</b>One- to five-minute practices that fit between math and lunch, every day, not a unit that ends.</li>
+          <li class="fade pa-li c3"><i class="pa" data-thing="door" aria-hidden="true"></i><b>An invitation, every time.</b>Eyes can stay open, and sitting quietly counts. No child has to join in.</li>
+          <li class="fade pa-li c4"><i class="pa" data-thing="heart" aria-hidden="true"></i><b>Not therapy.</b>These are everyday tools. A child who is struggling deserves a counselor, doctor or therapist.</li>
         </ul>
       </div>
     </div>
@@ -458,7 +460,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   <div class="wrap">
     <div class="eyebrow fade">Further reading</div>
     <h2 class="fade">Books worth your time.</h2>
-    <div class="books"><div class="book fade"><span class="spine" style="background:var(--butter)"></span><div><h3>Altered Traits</h3><div class="by">Daniel Goleman and Richard J. Davidson</div><p>What decades of meditation research hold up, and what they don't, from a science writer and a neuroscientist.</p></div></div><div class="book fade"><span class="spine" style="background:var(--mint)"></span><div><h3>The Way of Mindful Education</h3><div class="by">Daniel Rechtschaffen</div><p>A practical guide to bringing mindfulness into classrooms, starting with the teacher's own practice.</p></div></div><div class="book fade"><span class="spine" style="background:var(--sky)"></span><div><h3>Mindfulness for Teachers</h3><div class="by">Patricia A. Jennings</div><p>From the researcher behind the CARE trial above, on staying calm and connected in the classroom.</p></div></div><div class="book fade"><span class="spine" style="background:var(--peach)"></span><div><h3>Happy Teachers Change the World</h3><div class="by">Thich Nhat Hanh and Katherine Weare</div><p>Simple practices for teachers, with a school-ready approach to mindful education.</p></div></div><div class="book fade"><span class="spine" style="background:var(--lilac)"></span><div><h3>Sitting Still Like a Frog</h3><div class="by">Eline Snel</div><p>Short, child-friendly exercises for ages five to twelve, with guided audio.</p></div></div><div class="book fade"><span class="spine" style="background:var(--butter)"></span><div><h3>The Mindful Child</h3><div class="by">Susan Kaiser Greenland</div><p>How to teach attention, balance and kindness to children through games and play.</p></div></div><div class="book fade"><span class="spine" style="background:var(--mint)"></span><div><h3>Mindful Teaching and Teaching Mindfulness</h3><div class="by">Deborah Schoeberlein David</div><p>A guide for anyone who teaches anything, with practices for the teacher and the class.</p></div></div><div class="book fade"><span class="spine" style="background:var(--sky)"></span><div><h3>Handbook of Mindfulness in Education</h3><div class="by">Kimberly A. Schonert-Reichl and Robert W. Roeser, editors</div><p>The research reference, gathering the scientists behind many of the studies on this page.</p></div></div></div>
+    <div class="books"><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="mountain" aria-hidden="true"></i></span><div><h3>Altered Traits</h3><div class="by">Daniel Goleman and Richard J. Davidson</div><p>What decades of meditation research hold up, and what they don't, from a science writer and a neuroscientist.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="school" aria-hidden="true"></i></span><div><h3>The Way of Mindful Education</h3><div class="by">Daniel Rechtschaffen</div><p>A practical guide to bringing mindfulness into classrooms, starting with the teacher's own practice.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="flowers" aria-hidden="true"></i></span><div><h3>Mindfulness for Teachers</h3><div class="by">Patricia A. Jennings</div><p>From the researcher behind the CARE trial above, on staying calm and connected in the classroom.</p></div></div><div class="book fade"><span class="spine pa-spine c2" style="background:var(--pc)"><i class="pa" data-thing="sun" aria-hidden="true"></i></span><div><h3>Happy Teachers Change the World</h3><div class="by">Thich Nhat Hanh and Katherine Weare</div><p>Simple practices for teachers, with a school-ready approach to mindful education.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="frog" aria-hidden="true"></i></span><div><h3>Sitting Still Like a Frog</h3><div class="by">Eline Snel</div><p>Short, child-friendly exercises for ages five to twelve, with guided audio.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="sprout" aria-hidden="true"></i></span><div><h3>The Mindful Child</h3><div class="by">Susan Kaiser Greenland</div><p>How to teach attention, balance and kindness to children through games and play.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="board" aria-hidden="true"></i></span><div><h3>Mindful Teaching and Teaching Mindfulness</h3><div class="by">Deborah Schoeberlein David</div><p>A guide for anyone who teaches anything, with practices for the teacher and the class.</p></div></div><div class="book fade"><span class="spine pa-spine c1" style="background:var(--pc)"><i class="pa" data-thing="book" aria-hidden="true"></i></span><div><h3>Handbook of Mindfulness in Education</h3><div class="by">Kimberly A. Schonert-Reichl and Robert W. Roeser, editors</div><p>The research reference, gathering the scientists behind many of the studies on this page.</p></div></div></div>
     <div class="btns fade"><a class="btn ghost" href="/books/">See our full book list, for kids and grown-ups</a></div>
     <p class="fine fade">Study summaries are written in plain language from each paper's published abstract and findings. Follow the links for the full papers. The practices on this site are educational and are not a substitute for medical or psychological care.</p>
     <div class="btns fade"><a class="btn solid" href="/how-to-teach-meditation/">How to teach a child to meditate</a><a class="btn ghost" href="/app/">Try a practice now</a></div>
@@ -479,5 +481,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

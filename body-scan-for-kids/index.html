@@ -151,6 +151,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .steps a{color:var(--ink);font-weight:600}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -194,7 +195,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="mint" data-on="snail:.8:1 flowers:.94:.55" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>A body scan <em>for kids.</em></h1>
@@ -208,7 +210,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Read this aloud</div>
     <h2 class="fade">The Slow Snail.</h2>
     <p class="sub fade">About four minutes, for ages 4 to 10. Read it more slowly than feels natural, and wait a breath or two between parts. It works lying in bed, on a rug, or in a chair.</p>
-    <div class="script fade">
+    <div class="script fade"><i class="pa" data-thing="snail" aria-hidden="true"></i>
       <p>Get as comfortable as you can. You can close your eyes, or look at one spot. Let the floor or the bed hold you up. That's its job.</p>
       <i>Two slow breaths</i>
       <p>Imagine a tiny, friendly snail. It's the slowest snail in the world, and it's going for a walk, from your toes all the way up to the top of your head. Wherever the snail stops, that's the part we notice.</p>
@@ -242,7 +244,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">For the classroom</div>
     <h2 class="fade">A one-minute body scan, sitting up.</h2>
     <p class="sub fade">For after recess, before a test, or any time the room needs to land. Eyes can stay open.</p>
-    <div class="script fade" style="background:linear-gradient(135deg,var(--butter),var(--peach))">
+    <div class="script fade" style="background:linear-gradient(135deg,var(--butter),var(--peach))"><i class="pa" data-thing="chair" aria-hidden="true"></i>
       <p>Sit in a way that feels steady. Look down at your desk, or close your eyes if you'd like to.</p>
       <p>Feel your feet on the floor. Press them down a little, then let them rest.</p>
       <i>One breath</i>
@@ -271,10 +273,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
   </div>
   <div class="wrap">
     <ul class="short">
-      <li class="fade"><b>For wiggly kids: squeeze and let go.</b>Squeeze your fists tight for three seconds, then let them go soft. Do the same with shoulders, face and toes. It's often easier to feel a muscle after it's been working.</li>
-      <li class="fade"><b>For ages 3 to 5: go shorter.</b>Toes, belly, nose, done. Let them touch each part as you name it.</li>
-      <li class="fade"><b>For ages 9 and up: drop the snail.</b>Name the parts in a plain voice, add a few more, like ankles, ribs and jaw, and leave longer pauses.</li>
-      <li class="fade"><b>For naming feelings: ask where.</b>"Where in your body do you feel nervous?" A tight belly or hot cheeks can be the first clue that a feeling has arrived.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="ball" aria-hidden="true"></i><b>For wiggly kids: squeeze and let go.</b>Squeeze your fists tight for three seconds, then let them go soft. Do the same with shoulders, face and toes. It's often easier to feel a muscle after it's been working.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>For ages 3 to 5: go shorter.</b>Toes, belly, nose, done. Let them touch each part as you name it.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="backpack" aria-hidden="true"></i><b>For ages 9 and up: drop the snail.</b>Name the parts in a plain voice, add a few more, like ankles, ribs and jaw, and leave longer pauses.</li>
+      <li class="fade pa-li c5"><i class="pa" data-thing="weather" aria-hidden="true"></i><b>For naming feelings: ask where.</b>"Where in your body do you feel nervous?" A tight belly or hot cheeks can be the first clue that a feeling has arrived.</li>
     </ul>
   </div>
 </section>
@@ -322,5 +324,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

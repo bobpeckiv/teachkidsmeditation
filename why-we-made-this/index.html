@@ -229,6 +229,7 @@ section.part{padding:60px 0}
 @media(max-width:700px){section.part{padding:44px 0}.tale p{font-size:18.5px}}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -272,7 +273,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dusk" aria-hidden="true"></div>
   <div class="wrap top">
     <div>
       <h1>Why we made this.</h1>
@@ -286,7 +288,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </header>
 
 <section class="part">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c1" data-thing="call" aria-hidden="true"></i>
     <div class="when">2020</div>
     <h2>The kids weren’t okay.</h2>
     <p>We’d been leading meditation for our coworkers, and helping some local nonprofits. One of them mentors kids. That spring, with everybody stuck at home, someone who ran its programs told us how bad things were getting for them.</p>
@@ -295,7 +297,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="part wash">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c5" data-thing="couch" aria-hidden="true"></i>
     <div class="when">Spring 2022</div>
     <h2>Then we met some eighth graders.</h2>
     <p>The room had string lights around the whiteboard and a big leather couch. The kids were on their phones. “Just TikTok,” one of them said. Another had tried a meditation app at some point and deleted it.</p>
@@ -305,7 +307,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="part">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c2" data-thing="speech" aria-hidden="true"></i>
     <div class="when">That same month</div>
     <h2>Kids are honest reviewers.</h2>
     <p>Mentors at a few middle schools had been trying our first videos with their groups. They sent back what the kids thought:</p>
@@ -316,7 +318,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="part wash">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c1" data-thing="question" aria-hidden="true"></i>
     <div class="when">2022 and 2023</div>
     <h2>Teachers asked us a good question.</h2>
     <p>Teachers and parents were kind about the videos. Then a lot of them said some version of, “This is great, but how do I use it?”</p>
@@ -325,7 +327,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="part">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c1" data-thing="mats" aria-hidden="true"></i>
     <div class="when">2024</div>
     <h2>A school staff sat on the floor.</h2>
     <p>An elementary school principal in New York City took the teachers through it at the end of the day, after the kids had gone home. The lights went down. The laptops and tables were gone, and people sat on the floor on yoga mats.</p>
@@ -335,7 +337,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
 </section>
 
 <section class="part wash">
-  <div class="wrap"><div class="tale">
+  <div class="wrap"><div class="tale pa-duo"><i class="pa pa-fig c1" data-scene="birds" aria-hidden="true"></i>
     <div class="when">Now</div>
     <h2>Who’s behind this.</h2>
     <p>We’re certified mindfulness trainers with backgrounds in rhetoric and writing, religious studies, and independent media. We’ve been teaching mindfulness meditation to adults and students since 2019.</p>
@@ -411,5 +413,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

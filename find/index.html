@@ -274,6 +274,7 @@ section{padding:72px 0}.hero{padding:64px 0 72px}
 .quiz .set{margin-top:8px}.quiz .tip{font-size:16.5px;margin-top:20px}.quiz h2:focus{outline:none}.quiz{scroll-margin-top:84px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -317,7 +318,7 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');});});})();
 </script>
 
-<main class="find" id="find"><div class="wrap">
+<main class="find pa-find" id="find"><div class="pa-sky" data-sky="dawn" data-on="hotair:.9:.8:1.4 tree:.06:.9" aria-hidden="true"></div><div class="wrap">
 <h1>Quick question: how can we help?</h1><p class="lede">Four taps. You’ll get one free thing to do now and one tool for next time.</p>
 <section class="quiz" id="quiz" aria-live="polite"><p>This page needs JavaScript. You can also <a href="/right-now/">find help for a hard moment</a> or <a href="/shop/">see the shop</a>.</p></section>
 </div></main>
@@ -407,5 +408,7 @@ childhelp:'If you’re afraid you might hurt your child, call or text Childhelp 
 }</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script>
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

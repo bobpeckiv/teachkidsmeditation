@@ -164,6 +164,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .card p{font-family:var(--font-body);font-size:15px;line-height:1.45}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -207,7 +208,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="day" data-on="hotair:.72:.7:.9 teddy:.86:.95" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">For parents, teachers and counselors</div>
     <h1>Meditation for kids, <em>by age.</em></h1>
@@ -222,9 +224,9 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <h2 class="fade">Shorter than you think.</h2>
     <p class="sub fade">Stop while it's still fun. One good minute they'd like to do again beats five they had to sit through.</p>
     <div class="ages">
-      <div class="age fade"><b>Ages 2 and 3</b><span class="t" style="background:var(--butter)">A few breaths</span><p>Use something they can see or hold, and do it together. If they wander off after ten seconds, you're done. <a href="#toddlers">Try one with a toddler</a></p></div>
-      <div class="age fade"><b>Ages 3 to 5</b><span class="t" style="background:var(--mint)">About 1 minute</span><p>Make it a listening game or a pretend game. Eyes can stay open, and wiggling is fine. <a href="#preschoolers">Try one with a preschooler</a></p></div>
-      <div class="age fade"><b>Ages 6 to 11</b><span class="t" style="background:var(--sky)">2 to 5 minutes</span><p>They can follow a few steps and tell you what they noticed. Add time when they ask for it. <a href="#elementary">Try one with an older kid</a></p></div>
+      <div class="age fade pa-top c1"><i class="pa" data-thing="teddy" aria-hidden="true"></i><b>Ages 2 and 3</b><span class="t" style="background:var(--butter)">A few breaths</span><p>Use something they can see or hold, and do it together. If they wander off after ten seconds, you're done. <a href="#toddlers">Try one with a toddler</a></p></div>
+      <div class="age fade pa-top c2"><i class="pa" data-thing="rabbit" aria-hidden="true"></i><b>Ages 3 to 5</b><span class="t" style="background:var(--mint)">About 1 minute</span><p>Make it a listening game or a pretend game. Eyes can stay open, and wiggling is fine. <a href="#preschoolers">Try one with a preschooler</a></p></div>
+      <div class="age fade pa-top c3"><i class="pa" data-thing="backpack" aria-hidden="true"></i><b>Ages 6 to 11</b><span class="t" style="background:var(--sky)">2 to 5 minutes</span><p>They can follow a few steps and tell you what they noticed. Add time when they ask for it. <a href="#elementary">Try one with an older kid</a></p></div>
     </div>
     <p class="fine fade">Those times are our suggestions for starting out. For comparison, the American Academy of Pediatrics suggests <a href="https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/Just-Breathe-The-Importance-of-Meditation-Breaks-for-Kids.aspx" target="_blank" rel="noopener">a few minutes a day for preschoolers and 3 to 10 minutes twice a day for grade schoolers</a>.</p>
   </div>
@@ -235,7 +237,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Ages 2 and 3</div>
     <h2 class="fade">Meditation for toddlers.</h2>
     <p class="sub fade">Toddlers won't sit and follow their breath, and they don't need to. Lie down on the floor together, put a soft toy on your belly and another on theirs, and watch.</p>
-    <div class="script fade" style="background:linear-gradient(135deg,var(--butter),var(--peach))">
+    <div class="script fade" style="background:linear-gradient(135deg,var(--butter),var(--peach))"><i class="pa" data-thing="bear" aria-hidden="true"></i>
       <h3>Bear Goes Up</h3>
       <p>Bear is on your belly. Hi, Bear.</p>
       <p>Look. Bear goes up.</p>
@@ -247,8 +249,8 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p>Night-night, Bear. All done.</p>
     </div>
     <ul class="short">
-      <li class="fade"><b>No bear handy?</b>Hum together with a hand on your chest and feel the buzz. Or ring a bell and point to where the sound went.</li>
-      <li class="fade"><b>Pick an easy time.</b>After a bath or before a book works better than the middle of a tantrum. For that moment, here's <a href="/right-now/">what to say to an upset child</a>.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="cushion" aria-hidden="true"></i><b>No bear handy?</b>Hum together with a hand on your chest and feel the buzz. Or ring a bell and point to where the sound went.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="sun" aria-hidden="true"></i><b>Pick an easy time.</b>After a bath or before a book works better than the middle of a tantrum. For that moment, here's <a href="/right-now/">what to say to an upset child</a>.</li>
     </ul>
   </div>
 </section>
@@ -258,7 +260,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Ages 3 to 5</div>
     <h2 class="fade">Meditation for preschoolers.</h2>
     <p class="sub fade">Listening is often easier than breathing at this age, because there's something to find. This one takes about a minute, on the rug or at home.</p>
-    <div class="script fade">
+    <div class="script fade"><i class="pa" data-thing="ear" aria-hidden="true"></i>
       <h3>Mouse Ears</h3>
       <p>Let's put on our mouse ears. Cup your hands behind your ears. Mice are very small, so they have to be very good at listening.</p>
       <p>Be a quiet mouse. What can you hear?</p>
@@ -272,10 +274,10 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
       <p>Okay, mice. Paws down. What did you hear?</p>
     </div>
     <ul class="short">
-      <li class="fade"><b>In a classroom:</b>Do it at the same time every day, like right before snack. By the second week, somebody will remind you.</li>
-      <li class="fade"><b>If they giggle:</b>Giggling is a sound, too. Ask the mice if they heard it, and keep going.</li>
-      <li class="fade"><b>If one won't join in:</b>Let them watch. Plenty of kids listen for days before they try it.</li>
-      <li class="fade"><b>Want more like this?</b>Try <a href="/breathing-exercises-for-kids/">breathing exercises for kids</a>, like balloon breath, or print the free <a href="/downloads/Take-Five-Booklet.pdf" download>Take Five booklet</a> for ages 4 to 10.</li>
+      <li class="fade pa-li c1"><i class="pa" data-thing="board" aria-hidden="true"></i><b>In a classroom:</b>Do it at the same time every day, like right before snack. By the second week, somebody will remind you.</li>
+      <li class="fade pa-li c2"><i class="pa" data-thing="bubbles" aria-hidden="true"></i><b>If they giggle:</b>Giggling is a sound, too. Ask the mice if they heard it, and keep going.</li>
+      <li class="fade pa-li c3"><i class="pa" data-thing="door" aria-hidden="true"></i><b>If one won't join in:</b>Let them watch. Plenty of kids listen for days before they try it.</li>
+      <li class="fade pa-li c4"><i class="pa" data-thing="book" aria-hidden="true"></i><b>Want more like this?</b>Try <a href="/breathing-exercises-for-kids/">breathing exercises for kids</a>, like balloon breath, or print the free <a href="/downloads/Take-Five-Booklet.pdf" download>Take Five booklet</a> for ages 4 to 10.</li>
     </ul>
   </div>
 </section>
@@ -285,7 +287,7 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Ages 6 to 11</div>
     <h2 class="fade">Meditation for elementary students.</h2>
     <p class="sub fade">About two minutes, sitting at a desk or on the floor. It works near a window, and it works without one.</p>
-    <div class="script fade" style="background:linear-gradient(135deg,var(--lilac),var(--sky))">
+    <div class="script fade" style="background:linear-gradient(135deg,var(--lilac),var(--sky))"><i class="pa" data-thing="window" aria-hidden="true"></i>
       <h3>One Square of Sky</h3>
       <p>Find a small piece of sky to look at. If you can't see any, close your eyes and picture some, or look at a blank spot on the wall.</p>
       <i>Two slow breaths</i>
@@ -359,5 +361,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

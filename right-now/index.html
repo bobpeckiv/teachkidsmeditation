@@ -90,6 +90,7 @@ details li a{color:var(--ink)}
 footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-height:2;color:var(--ink-soft)}
 </style>
 <script>document.documentElement.className='js';</script>
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 <header>
@@ -104,23 +105,23 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
     <h1 tabindex="-1">What do I say right now?</h1>
     <p class="sub">Tap what's happening. Read the words out loud.</p>
     <ul class="tiles">
-      <li><a href="#store" style="background:var(--butter)">Meltdown in the store</a></li>
-      <li><a href="#sleep" style="background:var(--peach)">Won't sleep</a></li>
-      <li><a href="#screens" style="background:var(--mint)">Screen time is over</a></li>
-      <li><a href="#dentist" style="background:var(--lilac)">Scared of the dentist</a></li>
-      <li><a href="#hitting" style="background:var(--sky)">Hitting or kicking</a></li>
-      <li><a href="#goodbye" style="background:var(--mint)">Won't let me leave</a></li>
-      <li><a href="#dream" style="background:var(--butter)">Bad dream</a></li>
-      <li><a href="#shot" style="background:var(--peach)">Scared of a shot</a></li>
-      <li><a href="#panic" style="background:var(--lilac)">Panic or big worry</a></li>
-      <li><a href="#me" style="background:var(--sky)">I'm about to lose it</a></li>
+      <li><a href="#store" style="background:var(--butter)"><i class="pa" data-thing="cart" aria-hidden="true"></i>Meltdown in the store</a></li>
+      <li><a href="#sleep" style="background:var(--peach)"><i class="pa" data-thing="moon" aria-hidden="true"></i>Won't sleep</a></li>
+      <li><a href="#screens" style="background:var(--mint)"><i class="pa" data-thing="tablet" aria-hidden="true"></i>Screen time is over</a></li>
+      <li><a href="#dentist" style="background:var(--lilac)"><i class="pa" data-thing="tooth" aria-hidden="true"></i>Scared of the dentist</a></li>
+      <li><a href="#hitting" style="background:var(--sky)"><i class="pa" data-thing="storm" aria-hidden="true"></i>Hitting or kicking</a></li>
+      <li><a href="#goodbye" style="background:var(--mint)"><i class="pa" data-thing="bye" aria-hidden="true"></i>Won't let me leave</a></li>
+      <li><a href="#dream" style="background:var(--butter)"><i class="pa" data-thing="bed" aria-hidden="true"></i>Bad dream</a></li>
+      <li><a href="#shot" style="background:var(--peach)"><i class="pa" data-thing="bandage" aria-hidden="true"></i>Scared of a shot</a></li>
+      <li><a href="#panic" style="background:var(--lilac)"><i class="pa" data-thing="wave" aria-hidden="true"></i>Panic or big worry</a></li>
+      <li><a href="#me" style="background:var(--sky)"><i class="pa" data-thing="kettle" aria-hidden="true"></i>I'm about to lose it</a></li>
     </ul>
     <p class="sos">In danger, or struggling to breathe? <a href="tel:911">Call 911</a></p>
   </div>
 
   <article class="card" id="store">
     <h2 tabindex="-1">Meltdown in the store</h2>
-    <div class="say" style="background:var(--butter)">
+    <div class="say" style="background:var(--butter)"><i class="pa" data-thing="cart" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>You're really upset.</p>
       <p>I'm right here.</p>
@@ -136,7 +137,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="sleep">
     <h2 tabindex="-1">Won't sleep</h2>
-    <div class="say" style="background:var(--peach)">
+    <div class="say" style="background:var(--peach)"><i class="pa" data-thing="moon" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>You don't have to fall asleep.</p>
       <p>Just let your body rest.</p>
@@ -152,7 +153,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="screens">
     <h2 tabindex="-1">Screen time is over</h2>
-    <div class="say" style="background:var(--mint)">
+    <div class="say" style="background:var(--mint)"><i class="pa" data-thing="tablet" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>Screens are done for today.</p>
       <p>You wanted more time. That's hard.</p>
@@ -168,7 +169,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="dentist">
     <h2 tabindex="-1">Scared of the dentist</h2>
-    <div class="say" style="background:var(--lilac)">
+    <div class="say" style="background:var(--lilac)"><i class="pa" data-thing="tooth" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>It's okay to feel scared.</p>
       <p>If you need a break, put your hand up.</p>
@@ -184,7 +185,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="hitting">
     <h2 tabindex="-1">Hitting or kicking</h2>
-    <div class="say" style="background:var(--sky)">
+    <div class="say" style="background:var(--sky)"><i class="pa" data-thing="storm" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>I won't let you hit.</p>
       <p>It's okay to be mad.</p>
@@ -200,7 +201,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="goodbye">
     <h2 tabindex="-1">Won't let me leave</h2>
-    <div class="say" style="background:var(--mint)">
+    <div class="say" style="background:var(--mint)"><i class="pa" data-thing="bye" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>I know it's hard to say goodbye.</p>
       <p>You're safe here.</p>
@@ -216,7 +217,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="dream">
     <h2 tabindex="-1">Bad dream</h2>
-    <div class="say" style="background:var(--butter)">
+    <div class="say" style="background:var(--butter)"><i class="pa" data-thing="bed" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>I'm here. You're safe.</p>
       <p>That was a bad dream, and it's over.</p>
@@ -232,7 +233,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="shot">
     <h2 tabindex="-1">Scared of a shot</h2>
-    <div class="say" style="background:var(--peach)">
+    <div class="say" style="background:var(--peach)"><i class="pa" data-thing="bandage" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>You'll feel a quick poke.</p>
       <p>I've got you.</p>
@@ -249,7 +250,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
   <article class="card" id="panic">
     <h2 tabindex="-1">Panic or big worry</h2>
     <p class="first"><b>Check first</b>If they're struggling for each breath, can barely speak, or seem confused, <a href="tel:911">call 911</a>.</p>
-    <div class="say" style="background:var(--lilac)">
+    <div class="say" style="background:var(--lilac)"><i class="pa" data-thing="wave" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>This feels really scary, and it will pass.</p>
       <p>I'm right here with you.</p>
@@ -265,7 +266,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 
   <article class="card" id="me">
     <h2 tabindex="-1">I'm about to lose it</h2>
-    <div class="say" style="background:var(--sky)">
+    <div class="say" style="background:var(--sky)"><i class="pa" data-thing="kettle" aria-hidden="true"></i>
       <h3>Say this, slowly</h3>
       <p>I'm getting too upset.</p>
       <p>You're safe. I need a minute.</p>
@@ -306,6 +307,8 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
     <footer><a href="/">Home</a> · <a href="/calmcorner/">Calm corner</a> · <a href="/app/">Practice app</a> · <a href="/privacy.html">Privacy</a><br><a href="mailto:hello@teachkidsmeditation.com">hello@teachkidsmeditation.com</a><br>© 2026 Teach Kids Meditation</footer>
   </div>
 </main>
+<div class="pa-land" aria-hidden="true"></div>
+
 <script>
 (function(){
   var main=document.querySelector('main'),lang=document.querySelector('.langtg'),other=lang.getAttribute('href'),last=null,y=0;
@@ -340,5 +343,7 @@ footer{border-top:1px solid var(--hair);padding-top:20px;font-size:15px;line-hei
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>

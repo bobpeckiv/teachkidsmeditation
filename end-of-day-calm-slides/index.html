@@ -183,6 +183,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.08;font-we
 .trio h3{margin-top:14px}
 </style>
 <link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/page-art.css">
 </head>
 <body>
 
@@ -226,7 +227,8 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
 </script>
 
-<header class="shero" id="top">
+<header class="shero pa-head" id="top">
+  <div class="pa-sky" data-sky="dusk" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Free for teachers</div>
@@ -265,9 +267,9 @@ n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',functi
     <div class="eyebrow fade">Google Slides</div>
     <h2 class="fade">Make it yours in a minute.</h2>
     <ol class="steps">
-      <li class="fade"><span class="n" style="background:var(--butter)">1</span><div><h3>Download the slides</h3><p><a href="/downloads/End-of-the-Day-Calm-Slides.pptx" download>Save the file</a> to your computer. If you use PowerPoint, just open it and you’re done.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--mint)">2</span><div><h3>Add it to your Google Drive</h3><p>In <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>, press New, then File upload, and choose the file.</p></div></li>
-      <li class="fade"><span class="n" style="background:var(--sky)">3</span><div><h3>Open it and change anything</h3><p>Double-click the file and it opens in Google Slides. Every word can be edited, and each goodbye has a short tip in the speaker notes.</p></div></li>
+      <li class="fade pa-st c1"><i class="pa" data-thing="download" aria-hidden="true"></i><span class="n" style="background:var(--butter)">1</span><div><h3>Download the slides</h3><p><a href="/downloads/End-of-the-Day-Calm-Slides.pptx" download>Save the file</a> to your computer. If you use PowerPoint, just open it and you’re done.</p></div></li>
+      <li class="fade pa-st c2"><i class="pa" data-thing="folder" aria-hidden="true"></i><span class="n" style="background:var(--mint)">2</span><div><h3>Add it to your Google Drive</h3><p>In <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>, press New, then File upload, and choose the file.</p></div></li>
+      <li class="fade pa-st c3"><i class="pa" data-thing="pencil" aria-hidden="true"></i><span class="n" style="background:var(--sky)">3</span><div><h3>Open it and change anything</h3><p>Double-click the file and it opens in Google Slides. Every word can be edited, and each goodbye has a short tip in the speaker notes.</p></div></li>
     </ol>
   </div>
 </section>
@@ -310,5 +312,7 @@ document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});})();
 <script src="/share.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec2811c9e184b6b840c248f9139fe7b"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/count.js" defer></script>
+<script src="/app/art.js"></script>
+<script src="/page-art.js"></script>
 </body>
 </html>
