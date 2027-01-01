@@ -7,6 +7,9 @@ on:
     # Repeat runs send nothing twice.
     - cron: "23 * * * *"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "Only save this email as a draft in Kit, like parents-02-tue (leave empty for a normal run)"
 
 concurrency: tips
 
@@ -21,4 +24,6 @@ jobs:
       - name: Schedule today's emails
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          PREVIEW: ${{ inputs.preview }}
+          ART: ${{ inputs.preview && format('https://raw.githubusercontent.com/{0}/{1}/email-art', github.repository, github.sha) || '' }}
         run: python automation/newsletter/newsletter.py
